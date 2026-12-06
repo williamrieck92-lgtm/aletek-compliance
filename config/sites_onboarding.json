@@ -1,0 +1,11 @@
+{
+  "_note": "Starting asset flags. Only BDG has evidence (Bundaberg fire audit FCFC000073: FDAS, hose reels, hydrants, extinguishers, emergency lighting answered Yes; sprinklers/pumps/lifts N/A). All other sites: asset survey pending - flags off until captured.",
+  "BDG": { "timezone": "Australia/Brisbane", "compliance_year_start_month": 7, "asset_flags": { "has_fdas": true, "has_hose_reels": true, "has_hydrants": true, "fdas_monitored": true }, "building_class": "5 (office) + 2 x commercial/industrial", "onboarding_complete": false },
+  "MKY": { "timezone": "Australia/Brisbane", "compliance_year_start_month": 7, "asset_flags": { "has_forklift": true }, "onboarding_complete": false },
+  "RUT": { "timezone": "Australia/Sydney", "compliance_year_start_month": 7, "asset_flags": {}, "onboarding_complete": false },
+  "PER": { "timezone": "Australia/Perth", "compliance_year_start_month": 7, "asset_flags": {}, "onboarding_complete": false },
+  "ELP": { "timezone": "America/Denver", "compliance_year_start_month": 1, "asset_flags": {}, "onboarding_complete": false },
+  "DEN": { "timezone": "America/Denver", "compliance_year_start_month": 1, "asset_flags": {}, "onboarding_complete": false },
+  "LAX": { "timezone": "America/Los_Angeles", "compliance_year_start_month": 1, "asset_flags": {}, "onboarding_complete": false },
+  "SFO": { "timezone": "America/Los_Angeles", "compliance_year_start_month": 1, "asset_flags": {}, "onboarding_complete": false }
+}

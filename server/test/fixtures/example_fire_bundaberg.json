@@ -1,0 +1,399 @@
+{
+ "site": "BDG",
+ "doc_no": "FCFC000073",
+ "conducted_on": "2026-06-05",
+ "prepared_by": "Fire Safety Advisor (example)",
+ "expected": {
+  "yes": 42,
+  "total": 45
+ },
+ "answers": [
+  {
+   "code": "1.1",
+   "answer": null,
+   "actions": []
+  },
+  {
+   "code": "2.1",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "2.2",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "2.3",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "3.1",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "3.2",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "3.3",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "4.1",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "4.2",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "5.1",
+   "answer": "N/A",
+   "actions": []
+  },
+  {
+   "code": "5.2",
+   "answer": "N/A",
+   "actions": []
+  },
+  {
+   "code": "5.3",
+   "answer": null,
+   "actions": []
+  },
+  {
+   "code": "6.1",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "6.2",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "7.1",
+   "answer": "N/A",
+   "actions": []
+  },
+  {
+   "code": "7.2",
+   "answer": "N/A",
+   "actions": []
+  },
+  {
+   "code": "8.1",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "8.2",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "9.1",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "10.1",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "10.2",
+   "answer": "No",
+   "actions": [
+    {
+     "priority": "Low",
+     "status": "To do",
+     "title": "Fire blanket in downstairs kitchen area to be mounted at 1500mm high with sign at 2100mm.",
+     "due": "2026-06-30"
+    }
+   ]
+  },
+  {
+   "code": "11.1",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "12.1",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "12.3",
+   "answer": "N/A",
+   "actions": []
+  },
+  {
+   "code": "12.4",
+   "answer": "N/A",
+   "actions": []
+  },
+  {
+   "code": "12.5",
+   "answer": "N/A",
+   "actions": []
+  },
+  {
+   "code": "13.1",
+   "answer": "N/A",
+   "actions": []
+  },
+  {
+   "code": "14.1",
+   "answer": "N/A",
+   "actions": []
+  },
+  {
+   "code": "15.1",
+   "answer": "Yes",
+   "actions": [
+    {
+     "priority": "Low",
+     "status": "To do",
+     "title": "Hydrant frame is rusted out and needs repair.",
+     "due": "2026-07-31"
+    }
+   ]
+  },
+  {
+   "code": "15.2",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "16.1",
+   "answer": "N/A",
+   "actions": []
+  },
+  {
+   "code": "17.0",
+   "answer": null,
+   "actions": []
+  },
+  {
+   "code": "18.0",
+   "answer": null,
+   "actions": []
+  },
+  {
+   "code": "19.0",
+   "answer": null,
+   "actions": []
+  },
+  {
+   "code": "20.0",
+   "answer": null,
+   "actions": []
+  },
+  {
+   "code": "MR.1",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "MR.2",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "MR.3",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "MR.4",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "MR.5",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "MR.6",
+   "answer": "N/A",
+   "actions": []
+  },
+  {
+   "code": "MR.7",
+   "answer": "N/A",
+   "actions": []
+  },
+  {
+   "code": "MR.8",
+   "answer": "N/A",
+   "actions": []
+  },
+  {
+   "code": "MR.9",
+   "answer": "N/A",
+   "actions": []
+  },
+  {
+   "code": "MR.10",
+   "answer": "N/A",
+   "actions": []
+  },
+  {
+   "code": "MR.11",
+   "answer": "N/A",
+   "actions": []
+  },
+  {
+   "code": "MR.12",
+   "answer": "N/A",
+   "actions": []
+  },
+  {
+   "code": "21.1",
+   "answer": "N/A",
+   "actions": []
+  },
+  {
+   "code": "21.2",
+   "answer": "N/A",
+   "actions": []
+  },
+  {
+   "code": "22.1",
+   "answer": "No",
+   "actions": [
+    {
+     "priority": "High",
+     "status": "To do",
+     "title": "Toasted sandwich maker stored on top of stove, potential fire risk.",
+     "due": "2026-06-30"
+    },
+    {
+     "priority": "Medium",
+     "status": "To do",
+     "title": "Air conditioning vent hanging out of ceiling upstairs in kitchen area, requires repair.",
+     "due": "2026-06-30"
+    }
+   ]
+  },
+  {
+   "code": "23.1",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "23.2",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "23.3",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "23.4",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "23.5",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "23.6",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "23.7",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "23.8",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "23.9",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "23.10",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "23.11",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "23.12",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "23.13",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "23.14",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "23.15",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "23.15b",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "23.16",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "24.1",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "24.2",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "25.1",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "26.1",
+   "answer": "Yes",
+   "actions": []
+  },
+  {
+   "code": "26.2",
+   "answer": "Yes",
+   "actions": []
+  }
+ ]
+}

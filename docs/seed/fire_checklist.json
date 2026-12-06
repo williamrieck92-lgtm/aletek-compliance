@@ -1,0 +1,526 @@
+{
+ "template": "fire_audit",
+ "title": "Building Fire Safety Compliance Audit",
+ "source": "Extracted from reference/ example report text; question wording lightly cleaned (typos), codes made unique.",
+ "consistency_rules": [],
+ "sections": [
+  {
+   "id": "1",
+   "title": "Building details",
+   "group": "Building details",
+   "questions": [
+    {
+     "code": "1.1",
+     "text": "Building class and other building details (record class, floor area, number of buildings)",
+     "kind": "info"
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "title": "Previous audit",
+   "group": "Previous audit",
+   "questions": [
+    {
+     "code": "2.1",
+     "text": "Has there been a previous audit?"
+    },
+    {
+     "code": "2.2",
+     "text": "Has the last audit been reviewed?"
+    },
+    {
+     "code": "2.3",
+     "text": "Are there any outstanding actions?",
+     "note": "Polarity as in example: Yes = outstanding actions exist yet scores as compliant. Review wording."
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "title": "Evacuation routes",
+   "group": "Means of escape from buildings",
+   "questions": [
+    {
+     "code": "3.1",
+     "text": "Are evacuation routes clear of obstructions?"
+    },
+    {
+     "code": "3.2",
+     "text": "Are final exits clear of obstructions for two metres?"
+    },
+    {
+     "code": "3.3",
+     "text": "Are the final exits of any adjoining properties clear?"
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "title": "Exit doors",
+   "group": "Means of escape from buildings",
+   "questions": [
+    {
+     "code": "4.1",
+     "text": "Is the hardware the correct type?",
+     "note": "Shown as \"4.\" in example"
+    },
+    {
+     "code": "4.2",
+     "text": "Are the doors along the evacuation route unlocked and unobstructed?"
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "title": "Fire/smoke doors and walls",
+   "group": "Means of escape from buildings",
+   "questions": [
+    {
+     "code": "5.1",
+     "text": "Are the fire/smoke doors unobstructed and undamaged?",
+     "asset_flag": "has_fire_doors"
+    },
+    {
+     "code": "5.2",
+     "text": "Can current maintenance records for fire/smoke doors be produced upon request?",
+     "asset_flag": "has_fire_doors"
+    },
+    {
+     "code": "5.3",
+     "text": "Are fire/smoke walls free from unprotected penetration?",
+     "note": "Unanswered in example; counted against the score (0/1)"
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "title": "Evacuation signs/diagrams - general",
+   "group": "Means of escape from buildings",
+   "questions": [
+    {
+     "code": "6.1",
+     "text": "Do the evacuation signs/diagrams contain the required information?"
+    },
+    {
+     "code": "6.2",
+     "text": "Are the evacuation signs/diagrams securely fastened and orientated for the building?"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "title": "Evacuation signs - accommodation units",
+   "group": "Means of escape from buildings",
+   "questions": [
+    {
+     "code": "7.1",
+     "text": "Are accommodation unit evacuation sign/s securely fastened and orientated for the building?",
+     "asset_flag": "has_accommodation_units"
+    },
+    {
+     "code": "7.2",
+     "text": "Do the evacuation sign/s contain the required information for the accommodation units?",
+     "asset_flag": "has_accommodation_units"
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "title": "Obligations",
+   "group": "Occupancy limits for buildings",
+   "questions": [
+    {
+     "code": "8.1",
+     "text": "Have steps been taken to ensure the building is not overcrowded?"
+    },
+    {
+     "code": "8.2",
+     "text": "If an Occupancy Notice has been issued by the Commissioner, is the building compliant?"
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "title": "Exit signs/emergency lighting",
+   "group": "Maintenance of fire safety installations",
+   "questions": [
+    {
+     "code": "9.1",
+     "text": "Are the exit signs/emergency lighting undamaged?",
+     "scored": false,
+     "note": "Not scored in example"
+    }
+   ]
+  },
+  {
+   "id": "10",
+   "title": "Fire extinguishers",
+   "group": "Maintenance of fire safety installations",
+   "questions": [
+    {
+     "code": "10.1",
+     "text": "Are all fire extinguishers correctly maintained?",
+     "scored": false,
+     "note": "Not scored in example"
+    }
+   ]
+  },
+  {
+   "id": "10.2",
+   "title": "Fire blanket",
+   "group": "Maintenance of fire safety installations",
+   "questions": [
+    {
+     "code": "10.2",
+     "text": "Are all fire blankets correctly maintained?"
+    }
+   ]
+  },
+  {
+   "id": "11",
+   "title": "Fire hose reels",
+   "group": "Maintenance of fire safety installations",
+   "questions": [
+    {
+     "code": "11.1",
+     "text": "Are all fire hose reels correctly maintained?",
+     "asset_flag": "has_hose_reels"
+    }
+   ]
+  },
+  {
+   "id": "12",
+   "title": "Fire detection and alarm systems",
+   "group": "Maintenance of fire safety installations",
+   "questions": [
+    {
+     "code": "12.1",
+     "text": "Is the fire detection and alarm system operating with no isolations or faults?",
+     "asset_flag": "has_fdas"
+    },
+    {
+     "code": "12.3",
+     "text": "If the fire detection and alarm system is not connected to QFRS are MCPs signed 'Ring 000'?",
+     "note": "12.2 absent in example"
+    },
+    {
+     "code": "12.4",
+     "text": "Is the number of unwanted alarms below the prescribed average?"
+    },
+    {
+     "code": "12.5",
+     "text": "If a class 2 accommodation building, are smoke alarms installed in the sole occupancy units?",
+     "asset_flag": "has_accommodation_units"
+    }
+   ]
+  },
+  {
+   "id": "13",
+   "title": "Evacuation system",
+   "group": "Maintenance of fire safety installations",
+   "questions": [
+    {
+     "code": "13.1",
+     "text": "Is the evacuation system in 'auto' mode with no zones isolated or in fault?",
+     "asset_flag": "has_ewis"
+    }
+   ]
+  },
+  {
+   "id": "14",
+   "title": "Sprinkler system",
+   "group": "Maintenance of fire safety installations",
+   "questions": [
+    {
+     "code": "14.1",
+     "text": "Is the sprinkler booster installation undamaged?",
+     "asset_flag": "has_sprinklers"
+    }
+   ]
+  },
+  {
+   "id": "15",
+   "title": "On-site hydrant system",
+   "group": "Maintenance of fire safety installations",
+   "questions": [
+    {
+     "code": "15.1",
+     "text": "Is the on-site fire hydrant booster installation undamaged?",
+     "asset_flag": "has_hydrants"
+    },
+    {
+     "code": "15.2",
+     "text": "Are the on-site fire hydrants undamaged?",
+     "asset_flag": "has_hydrants"
+    }
+   ]
+  },
+  {
+   "id": "16",
+   "title": "Hydrant/sprinkler pumpsets",
+   "group": "Maintenance of fire safety installations",
+   "questions": [
+    {
+     "code": "16.1",
+     "text": "Are the hydrant/sprinkler pumpsets correctly maintained?",
+     "asset_flag": "has_fire_pump"
+    }
+   ]
+  },
+  {
+   "id": "17",
+   "title": "Stairwell pressurisation",
+   "group": "Maintenance of fire safety installations",
+   "questions": [
+    {
+     "code": "17.0",
+     "text": "Stairwell pressurisation - information and photos",
+     "kind": "info"
+    }
+   ]
+  },
+  {
+   "id": "18",
+   "title": "Smoke and heat ventilation systems",
+   "group": "Maintenance of fire safety installations",
+   "questions": [
+    {
+     "code": "18.0",
+     "text": "Smoke and heat ventilation - information and photos",
+     "kind": "info"
+    }
+   ]
+  },
+  {
+   "id": "19",
+   "title": "Standby power supply",
+   "group": "Maintenance of fire safety installations",
+   "questions": [
+    {
+     "code": "19.0",
+     "text": "Standby power supply - information and photos",
+     "kind": "info"
+    }
+   ]
+  },
+  {
+   "id": "20",
+   "title": "Emergency lift - fire service control",
+   "group": "Maintenance of fire safety installations",
+   "questions": [
+    {
+     "code": "20.0",
+     "text": "Emergency lift - information and photos",
+     "kind": "info"
+    }
+   ]
+  },
+  {
+   "id": "MR",
+   "title": "Maintenance records available",
+   "group": "Maintenance of fire safety installations",
+   "questions": [
+    {
+     "code": "MR.1",
+     "text": "Maintenance records available: exit signs / emergency lighting?"
+    },
+    {
+     "code": "MR.2",
+     "text": "Maintenance records available: fire extinguishers?"
+    },
+    {
+     "code": "MR.3",
+     "text": "Maintenance records available: fire hose reels?"
+    },
+    {
+     "code": "MR.4",
+     "text": "Maintenance records available: fire detection and alarm systems?"
+    },
+    {
+     "code": "MR.5",
+     "text": "Maintenance records available: evacuation systems?",
+     "scored": false,
+     "note": "Example shows 5 Yes but 4/4 for this group; assumed this item unscored"
+    },
+    {
+     "code": "MR.6",
+     "text": "Maintenance records available: sprinkler system?",
+     "asset_flag": "has_sprinklers"
+    },
+    {
+     "code": "MR.7",
+     "text": "Maintenance records available: on-site hydrant system?"
+    },
+    {
+     "code": "MR.8",
+     "text": "Maintenance records available: hydrant/sprinkler pumpsets?",
+     "asset_flag": "has_fire_pump"
+    },
+    {
+     "code": "MR.9",
+     "text": "Maintenance records available: stairwell pressurisation?",
+     "asset_flag": "has_stairwell_pressurisation"
+    },
+    {
+     "code": "MR.10",
+     "text": "Maintenance records available: smoke and heat ventilation systems?",
+     "asset_flag": "has_smoke_exhaust"
+    },
+    {
+     "code": "MR.11",
+     "text": "Maintenance records available: standby power supply?",
+     "asset_flag": "has_generator"
+    },
+    {
+     "code": "MR.12",
+     "text": "Maintenance records available: emergency lift - fire service control?",
+     "asset_flag": "has_lift"
+    }
+   ]
+  },
+  {
+   "id": "21",
+   "title": "Critical defects",
+   "group": "Maintenance of fire safety installations",
+   "questions": [
+    {
+     "code": "21.1",
+     "text": "If a critical defect notice has been received, has action been taken to rectify within one month?"
+    },
+    {
+     "code": "21.2",
+     "text": "If a critical defect notice has been received, have interim measures been put in place?"
+    }
+   ]
+  },
+  {
+   "id": "22",
+   "title": "Miscellaneous",
+   "group": "Miscellaneous",
+   "questions": [
+    {
+     "code": "22.1",
+     "text": "Is housekeeping acceptable?"
+    }
+   ]
+  },
+  {
+   "id": "23",
+   "title": "Evacuation planning, instruction & practice",
+   "group": "Miscellaneous",
+   "questions": [
+    {
+     "code": "23.1",
+     "text": "Is there a fire and evacuation plan in place for each building?"
+    },
+    {
+     "code": "23.2",
+     "text": "Is there a managing entity and secondary occupiers' fire & evacuation plan for multi-occupancy buildings?"
+    },
+    {
+     "code": "23.3",
+     "text": "Are all the fire and evacuation plans kept in the specified form?"
+    },
+    {
+     "code": "23.4",
+     "text": "Do fire and evacuation plans reflect alternative building solutions?"
+    },
+    {
+     "code": "23.5",
+     "text": "Is there a procedure in place to evacuate persons with special needs?"
+    },
+    {
+     "code": "23.6",
+     "text": "Are all fire and evacuation plans available upon request?"
+    },
+    {
+     "code": "23.7",
+     "text": "Are all fire and evacuation plans current and reviewed annually?"
+    },
+    {
+     "code": "23.8",
+     "text": "Have general evacuation instructions been given?"
+    },
+    {
+     "code": "23.9",
+     "text": "Are records for general evacuation instructions kept and available upon request?"
+    },
+    {
+     "code": "23.10",
+     "text": "Have first response evacuation instructions been given?"
+    },
+    {
+     "code": "23.11",
+     "text": "Are records for first response evacuation instructions kept and available upon request?"
+    },
+    {
+     "code": "23.12",
+     "text": "Have evacuation coordination instructions been given?"
+    },
+    {
+     "code": "23.13",
+     "text": "Are records for evacuation coordination instructions kept and available upon request?"
+    },
+    {
+     "code": "23.14",
+     "text": "Has evacuation practice been conducted annually?"
+    },
+    {
+     "code": "23.15",
+     "text": "Are evacuation practice records kept and available upon request?"
+    },
+    {
+     "code": "23.15b",
+     "text": "Has a Fire Safety Adviser been appointed?",
+     "note": "Numbered 23.15 (duplicate) in example; recoded for uniqueness"
+    },
+    {
+     "code": "23.16",
+     "text": "Is there a procedure in place to provide 'adequate instruction' to prescribed persons?"
+    }
+   ]
+  },
+  {
+   "id": "24",
+   "title": "Approval documents",
+   "group": "Record keeping",
+   "questions": [
+    {
+     "code": "24.1",
+     "text": "Are approval documents obtained and kept?"
+    },
+    {
+     "code": "24.2",
+     "text": "Is the certificate of classification for the building displayed?"
+    }
+   ]
+  },
+  {
+   "id": "25",
+   "title": "Occupier's statement (annual)",
+   "group": "Record keeping",
+   "questions": [
+    {
+     "code": "25.1",
+     "text": "Can an annual occupier's statement be produced upon request?"
+    }
+   ]
+  },
+  {
+   "id": "26",
+   "title": "Record security",
+   "group": "Record keeping",
+   "questions": [
+    {
+     "code": "26.1",
+     "text": "Are records kept in a way that is reasonably safe from the effects of fire?"
+    },
+    {
+     "code": "26.2",
+     "text": "Is a copy of all prescribed documents kept in another place?"
+    }
+   ]
+  }
+ ]
+}

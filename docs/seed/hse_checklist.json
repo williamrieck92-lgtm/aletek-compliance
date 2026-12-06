@@ -1,0 +1,772 @@
+{
+ "template": "hse_audit",
+ "title": "HSE Compliance Audit",
+ "source": "Extracted from reference/ example report text; question wording lightly cleaned (typos), codes made unique.",
+ "consistency_rules": [
+  {
+   "if": {
+    "code": "10.1",
+    "answer": "Yes"
+   },
+   "then_not_na": "10.3",
+   "message": "Chemicals are registered (10.1 = Yes) so risk assessments (10.3) cannot be N/A."
+  },
+  {
+   "if": {
+    "code": "10.2",
+    "answer": "Yes"
+   },
+   "then_not_na": "10.3",
+   "message": "SDSs exist (10.2 = Yes) so chemical risk assessments (10.3) cannot be N/A."
+  }
+ ],
+ "sections": [
+  {
+   "id": "1.0",
+   "title": "Safety inspection",
+   "group": "Safety inspection",
+   "questions": [
+    {
+     "code": "1.0.1",
+     "text": "Has there been a previous safety and health inspection?"
+    },
+    {
+     "code": "1.0.2",
+     "text": "Has the previous inspection been reviewed?"
+    },
+    {
+     "code": "1.0.3",
+     "text": "Are there no outstanding actions?"
+    }
+   ]
+  },
+  {
+   "id": "1.1",
+   "title": "Site signage",
+   "group": "Site signage",
+   "questions": [
+    {
+     "code": "1.1.1",
+     "text": "Is there signage directing visitors to the site office?"
+    },
+    {
+     "code": "1.1.2",
+     "text": "Where required are no entry signs installed?"
+    },
+    {
+     "code": "1.1.3",
+     "text": "Are high risk areas controlled with signage? (Forklift, mobile plant, overhead cranes)"
+    },
+    {
+     "code": "1.1.4",
+     "text": "Are mandatory PPE signs installed in designated areas?"
+    },
+    {
+     "code": "1.1.5",
+     "text": "Relevant warning information displayed upon entry with requirements?"
+    }
+   ]
+  },
+  {
+   "id": "1.2",
+   "title": "Safety management plan",
+   "group": "Safety management plan",
+   "questions": [
+    {
+     "code": "1.2.1",
+     "text": "Does the company have a Safety and Health Management Plan?"
+    },
+    {
+     "code": "1.2.2",
+     "text": "Does the company have a Safety and Health Policy?"
+    },
+    {
+     "code": "1.2.3",
+     "text": "Is the Safety and Health Policy displayed?"
+    },
+    {
+     "code": "1.2.4",
+     "text": "Is there a document control system in place?"
+    },
+    {
+     "code": "1.2.5",
+     "text": "Are current versions of documents being used by employees?"
+    },
+    {
+     "code": "1.2.6",
+     "text": "Does the company have Safe Work Procedures for tasks that pose a risk to health and safety?"
+    },
+    {
+     "code": "1.2.7",
+     "text": "Does the company have an incident / hazard reporting process?"
+    },
+    {
+     "code": "1.2.8",
+     "text": "Does the company have workers compensation (WorkCover) insurance?"
+    },
+    {
+     "code": "1.2.9",
+     "text": "Does the company hold prestart work / toolbox meetings?"
+    },
+    {
+     "code": "1.2.10",
+     "text": "Are records maintained of safety and health matters?"
+    }
+   ]
+  },
+  {
+   "id": "TM",
+   "title": "Traffic management plan",
+   "group": "Traffic management plan",
+   "questions": [
+    {
+     "code": "TM.1",
+     "text": "Does the company have a Traffic Management Plan?"
+    },
+    {
+     "code": "TM.2",
+     "text": "Qld Gov risk assessment audit been completed?",
+     "note": "Meaning unclear - see HS-021 verify note"
+    },
+    {
+     "code": "TM.3",
+     "text": "Are delivery drivers / customers aware of the traffic management plan?"
+    },
+    {
+     "code": "TM.4",
+     "text": "Are traffic management signs installed for traffic management?"
+    }
+   ]
+  },
+  {
+   "id": "EN",
+   "title": "Environment management plan, policies and procedures",
+   "group": "Environment management",
+   "questions": [
+    {
+     "code": "EN.1",
+     "text": "Does the company have an Environmental Management Plan (where required)?"
+    },
+    {
+     "code": "EN.2",
+     "text": "Does the company have an Environmental Policy?"
+    },
+    {
+     "code": "EN.3",
+     "text": "Is the company working towards managing environmental impacts and aspects?"
+    },
+    {
+     "code": "EN.4",
+     "text": "Are procedures in place for site waste management / recycling?"
+    },
+    {
+     "code": "EN.5",
+     "text": "Are procedures in place for chemical management and disposal?"
+    },
+    {
+     "code": "EN.6",
+     "text": "Are air emissions and fume management processes in place?"
+    },
+    {
+     "code": "EN.7",
+     "text": "Is monitoring required?"
+    },
+    {
+     "code": "EN.8",
+     "text": "Is storm water / water discharge management in place?"
+    }
+   ]
+  },
+  {
+   "id": "EM",
+   "title": "Emergency management",
+   "group": "Emergency management",
+   "questions": [
+    {
+     "code": "EM.1",
+     "text": "Does the company have an emergency contact list?"
+    },
+    {
+     "code": "EM.2",
+     "text": "Does the company have an Emergency Management Plan?"
+    },
+    {
+     "code": "EM.3",
+     "text": "Are emergency wardens appointed and trained?"
+    },
+    {
+     "code": "EM.4",
+     "text": "Is there a qualified first aider onsite?"
+    },
+    {
+     "code": "EM.5",
+     "text": "Are the first aiders' details displayed?"
+    }
+   ]
+  },
+  {
+   "id": "2.0",
+   "title": "Fire prevention",
+   "group": "Fire prevention",
+   "questions": [
+    {
+     "code": "2.1",
+     "text": "Evacuation plan displayed and understood by all employees?"
+    },
+    {
+     "code": "2.2",
+     "text": "Are staff trained in evacuation procedures?"
+    },
+    {
+     "code": "2.3",
+     "text": "Extinguishers in place, clearly marked for type of fire?"
+    },
+    {
+     "code": "2.4",
+     "text": "Extinguishers recently serviced? (Check 6 monthly punch mark on tabs.)"
+    },
+    {
+     "code": "2.5",
+     "text": "Extinguishers clear of obstructions?"
+    },
+    {
+     "code": "2.6",
+     "text": "Extinguisher no more than 1200 mm max height & base not lower than 100 mm?"
+    },
+    {
+     "code": "2.7",
+     "text": "Indicator signs 2.1 m above floor level?"
+    },
+    {
+     "code": "2.8",
+     "text": "Adequate direction notices for fire exits?"
+    },
+    {
+     "code": "2.9",
+     "text": "Exit doors easily opened from inside?"
+    },
+    {
+     "code": "2.10",
+     "text": "Exits clear of obstructions?"
+    },
+    {
+     "code": "2.11",
+     "text": "Fire alarm system functioning correctly?",
+     "asset_flag": "has_fdas"
+    },
+    {
+     "code": "2.12",
+     "text": "Is there an emergency assembly point sign?"
+    }
+   ]
+  },
+  {
+   "id": "3.0",
+   "title": "General lighting",
+   "group": "General lighting",
+   "questions": [
+    {
+     "code": "3.1",
+     "text": "Good natural lighting?"
+    },
+    {
+     "code": "3.2",
+     "text": "Reflected light from walls & ceilings not causing glare to employees?"
+    },
+    {
+     "code": "3.3",
+     "text": "Light fittings clean and in good condition?"
+    },
+    {
+     "code": "3.4",
+     "text": "Emergency exit lighting operable? (Building over 300 m2)"
+    }
+   ]
+  },
+  {
+   "id": "4.0",
+   "title": "Building safety",
+   "group": "Building safety",
+   "questions": [
+    {
+     "code": "4.1",
+     "text": "Floor surfaces even and uncluttered?"
+    },
+    {
+     "code": "4.2",
+     "text": "Entry and walkways kept clear?"
+    },
+    {
+     "code": "4.3",
+     "text": "Walkways adequately and clearly marked?"
+    },
+    {
+     "code": "4.4",
+     "text": "Intersections kept clear of boxes etc?"
+    },
+    {
+     "code": "4.5",
+     "text": "Stair and risers kept clear?"
+    },
+    {
+     "code": "4.6",
+     "text": "Are liquid spills removed quickly?"
+    },
+    {
+     "code": "4.7",
+     "text": "Are railings in good condition?"
+    },
+    {
+     "code": "4.8",
+     "text": "Are fall preventive measures in place and used where gaps occur in railings?"
+    },
+    {
+     "code": "4.9",
+     "text": "Are footpaths in good condition?"
+    },
+    {
+     "code": "4.10",
+     "text": "Furniture in sound condition?"
+    },
+    {
+     "code": "4.11",
+     "text": "Loading area clean and tidy?"
+    },
+    {
+     "code": "4.12",
+     "text": "Are external areas clean and tidy?"
+    }
+   ]
+  },
+  {
+   "id": "5.0",
+   "title": "Work areas",
+   "group": "Work areas",
+   "questions": [
+    {
+     "code": "5.1",
+     "text": "Clear of rubbish?"
+    },
+    {
+     "code": "5.2",
+     "text": "Tools not in use kept in place?"
+    },
+    {
+     "code": "5.3",
+     "text": "No damaged hand tools in use?"
+    },
+    {
+     "code": "5.4",
+     "text": "No damaged power tools in use?"
+    },
+    {
+     "code": "5.5",
+     "text": "Work height correct for the type of work and the employee?"
+    },
+    {
+     "code": "5.6",
+     "text": "No sharp edges?"
+    }
+   ]
+  },
+  {
+   "id": "6.0",
+   "title": "Storage design and use",
+   "group": "Storage design and use",
+   "questions": [
+    {
+     "code": "6.1",
+     "text": "Materials stored in racks and bins wherever possible?"
+    },
+    {
+     "code": "6.2",
+     "text": "Storage designed to minimise lifting problems?"
+    },
+    {
+     "code": "6.3",
+     "text": "Floors around racking clear of rubbish?"
+    },
+    {
+     "code": "6.4",
+     "text": "General condition of racks and pallets?"
+    }
+   ]
+  },
+  {
+   "id": "7.0",
+   "title": "Rubbish removal",
+   "group": "Rubbish removal",
+   "questions": [
+    {
+     "code": "7.1",
+     "text": "Bins located at suitable points around site?"
+    },
+    {
+     "code": "7.2",
+     "text": "Bins emptied regularly?"
+    },
+    {
+     "code": "7.3",
+     "text": "Oily rags and combustible refuse in covered metal containers?"
+    }
+   ]
+  },
+  {
+   "id": "8.0",
+   "title": "Machinery and equipment",
+   "group": "Machinery and equipment",
+   "questions": [
+    {
+     "code": "8.1",
+     "text": "Prestart inspections completed?"
+    },
+    {
+     "code": "8.1a",
+     "text": "Are maintenance records maintained?",
+     "note": "Unnumbered in example"
+    },
+    {
+     "code": "8.1b",
+     "text": "Where required are annual inspections completed?",
+     "note": "Unnumbered in example"
+    },
+    {
+     "code": "8.2",
+     "text": "Are the floors around the machines kept clean?"
+    },
+    {
+     "code": "8.3",
+     "text": "Guards in good condition?"
+    },
+    {
+     "code": "8.4",
+     "text": "Starting and stopping devices within easy reach of operator?"
+    },
+    {
+     "code": "8.5",
+     "text": "Waste/off cuts removed and stored safely?"
+    },
+    {
+     "code": "8.6",
+     "text": "Drip pans on floor to prevent spillage?"
+    },
+    {
+     "code": "8.7",
+     "text": "Adequate work space?"
+    },
+    {
+     "code": "8.8",
+     "text": "Is lighting adequate?"
+    },
+    {
+     "code": "8.9",
+     "text": "Noise levels controlled?"
+    },
+    {
+     "code": "8.10",
+     "text": "No bending or stooping required?"
+    },
+    {
+     "code": "8.11",
+     "text": "Access platforms in good condition?"
+    },
+    {
+     "code": "8.12",
+     "text": "Operators trained/inducted into the operation of the machines?"
+    },
+    {
+     "code": "8.13",
+     "text": "Is the training recorded?"
+    },
+    {
+     "code": "8.14",
+     "text": "Do operators comply with the training?"
+    },
+    {
+     "code": "8.15",
+     "text": "Are lockout procedures implemented and followed?"
+    },
+    {
+     "code": "8.16",
+     "text": "Are gas bottles secured?"
+    },
+    {
+     "code": "8.17",
+     "text": "Are maintenance records maintained?"
+    },
+    {
+     "code": "8.18",
+     "text": "Is lifting equipment inspected and tagged as per the RGBY system?",
+     "asset_flag": "has_lifting_equipment"
+    },
+    {
+     "code": "8.19",
+     "text": "If lifting attachments are used, are they engineered and certified?",
+     "asset_flag": "has_lifting_equipment"
+    },
+    {
+     "code": "8.20",
+     "text": "Are safe load and unload procedures in place?"
+    },
+    {
+     "code": "8.21",
+     "text": "Are mechanical aids (trolleys) in good condition?"
+    },
+    {
+     "code": "8.22",
+     "text": "Are air hose leads secured (pressed fittings)?"
+    },
+    {
+     "code": "8.23",
+     "text": "Are airlines able to be isolated near work area easily (lever type valve) in the event of hose whip?"
+    }
+   ]
+  },
+  {
+   "id": "9.0",
+   "title": "Electrical safety",
+   "group": "Electrical safety",
+   "questions": [
+    {
+     "code": "9.1",
+     "text": "Safety switches installed?"
+    },
+    {
+     "code": "9.2",
+     "text": "Safety switches tested every 12 months and tests recorded?"
+    },
+    {
+     "code": "9.3",
+     "text": "No double adapters in use?"
+    },
+    {
+     "code": "9.4",
+     "text": "Portable equipment tested and tagged?"
+    },
+    {
+     "code": "9.5",
+     "text": "No broken plugs, sockets or switches?"
+    },
+    {
+     "code": "9.6",
+     "text": "No power leads across walkways?"
+    },
+    {
+     "code": "9.7",
+     "text": "No frayed or damaged leads?"
+    },
+    {
+     "code": "9.8",
+     "text": "No strained leads?"
+    },
+    {
+     "code": "9.9",
+     "text": "Portable power tools in good condition?"
+    },
+    {
+     "code": "9.10",
+     "text": "Where required are emergency shut-down procedures in place?"
+    },
+    {
+     "code": "9.11",
+     "text": "Do workers know how to isolate during an electrical emergency?"
+    }
+   ]
+  },
+  {
+   "id": "10.0",
+   "title": "Chemical safety",
+   "group": "Chemical safety",
+   "questions": [
+    {
+     "code": "10.1",
+     "text": "Hazardous Substance Register complete and available?"
+    },
+    {
+     "code": "10.2",
+     "text": "Safety Data Sheets available for all chemicals?"
+    },
+    {
+     "code": "10.3",
+     "text": "Risk assessments completed for hazardous substances?"
+    },
+    {
+     "code": "10.4",
+     "text": "All containers labelled correctly?"
+    },
+    {
+     "code": "10.5",
+     "text": "Unused substances disposed of?"
+    },
+    {
+     "code": "10.6",
+     "text": "Do special storage conditions apply?"
+    },
+    {
+     "code": "10.7",
+     "text": "If applicable are special storage conditions followed?"
+    },
+    {
+     "code": "10.8",
+     "text": "Workers trained in the use of hazardous substances?"
+    },
+    {
+     "code": "10.9",
+     "text": "If required is PPE available?"
+    },
+    {
+     "code": "10.10",
+     "text": "Is adequate ventilation provided?"
+    },
+    {
+     "code": "10.11",
+     "text": "Are eye wash / showers easily accessed?"
+    }
+   ]
+  },
+  {
+   "id": "11.0",
+   "title": "Ladders",
+   "group": "Ladders",
+   "questions": [
+    {
+     "code": "11.1",
+     "text": "Are all ladders industrial strength? (Non household rated, check label.)"
+    },
+    {
+     "code": "11.2",
+     "text": "Are ladders in good condition?"
+    },
+    {
+     "code": "11.3",
+     "text": "If used for electrical work are they non conductive? (Wood or fibre glass.)"
+    },
+    {
+     "code": "11.4",
+     "text": "Used according to instructions?"
+    },
+    {
+     "code": "11.5",
+     "text": "For extension ladders are ropes, pulleys and treads in a good state of repair?"
+    }
+   ]
+  },
+  {
+   "id": "12.0",
+   "title": "First aid facilities",
+   "group": "First aid facilities",
+   "questions": [
+    {
+     "code": "12.1",
+     "text": "Are cabinets and contents clean and orderly?"
+    },
+    {
+     "code": "12.2",
+     "text": "Are contents regularly checked?"
+    },
+    {
+     "code": "12.3",
+     "text": "No contents past their expiry date?"
+    },
+    {
+     "code": "12.4",
+     "text": "Cabinets clearly labelled?"
+    },
+    {
+     "code": "12.5",
+     "text": "Is there easy access to cabinets?"
+    },
+    {
+     "code": "12.6",
+     "text": "Employees aware of location of first aid cabinet?"
+    },
+    {
+     "code": "12.7",
+     "text": "Are first aid officers accessible?"
+    },
+    {
+     "code": "12.8",
+     "text": "Are emergency numbers displayed?"
+    }
+   ]
+  },
+  {
+   "id": "13.0",
+   "title": "Office hazards",
+   "group": "Office hazards",
+   "questions": [
+    {
+     "code": "13.1",
+     "text": "Condition of filing cabinets?"
+    },
+    {
+     "code": "13.2",
+     "text": "Condition of chairs? (Five star bases.)"
+    },
+    {
+     "code": "13.3",
+     "text": "Desks in good condition? (No damage.)"
+    },
+    {
+     "code": "13.4",
+     "text": "Screen based equipment positioned to reduce glare from windows etc?"
+    },
+    {
+     "code": "13.5",
+     "text": "Photocopiers positioned to avoid fumes?"
+    },
+    {
+     "code": "13.6",
+     "text": "Tasks designed to prevent Occupational Overuse Syndrome? (Breaks included.)"
+    },
+    {
+     "code": "13.7",
+     "text": "Air conditioning systems in good condition / regularly maintained?"
+    },
+    {
+     "code": "13.8",
+     "text": "Stable non-slip floor coverings in good condition?"
+    }
+   ]
+  },
+  {
+   "id": "14.0",
+   "title": "Delivery / company vehicle condition",
+   "group": "Delivery / company vehicle condition",
+   "questions": [
+    {
+     "code": "14.1",
+     "text": "Schedule maintenance performed?"
+    },
+    {
+     "code": "14.2",
+     "text": "Condition of tyres?"
+    },
+    {
+     "code": "14.3",
+     "text": "Brake performance?"
+    },
+    {
+     "code": "14.4",
+     "text": "Lights? (Check operation of brake, indicator and reversing lights)"
+    },
+    {
+     "code": "14.5",
+     "text": "Condition of drivers seat?"
+    },
+    {
+     "code": "14.6",
+     "text": "Condition of other seats?"
+    },
+    {
+     "code": "14.7",
+     "text": "First aid kit supplied and adequate?"
+    },
+    {
+     "code": "14.8",
+     "text": "Storage provisions?"
+    }
+   ]
+  }
+ ]
+}

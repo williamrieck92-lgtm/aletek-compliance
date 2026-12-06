@@ -1,0 +1,296 @@
+Building Fire Safety Audit
+Aletek Building Fire Safety Compliance Audit Complete
+ Score 42 / 45 (93.33%) Flagged items 0 Actions 4
+ Aletek Building Fire Safety
+ Audit Title Compliance Audit
+ Document No. FCFC000073
+ Client / Site Bundaberg
+ Conducted on 05.06.2026 11:13 AEST
+ Prepared by Nick Shearer - Fire Safety Advisor
+ Location
+ Personnel
+ Will Rieck - Global Head of Quality and Continuous Improvement
+1.Actions
+ Actions 4 actions
+ Audit / Maintenance of Fire Safety Installations / 10.2 Fire Blanket
+ 10.2 Are all fire blankets correctly maintained? No
+ Photo 51 Photo 52 Photo 53
+ To do | Priority: Low | Due: 30.06.2026 16:39 AEST | Created by: Nick Shearer
+ Fire blanket in downstairs kitchen area to be mounted at 1500mm high with sign at 2100mm.
+ Audit / Maintenance of Fire Safety Installations / 15. On-site Hydrant System
+ 15.1 Is the on-site fire hydrant booster installation Yes
+ undamaged?
+ Photo 63 Photo 64
+ To do | Priority: Low | Due: 31.07.2026 16:40 AEST | Created by: Nick Shearer
+ Hydrant frame is rusted out and needs repair.
+ Audit / Miscellaneous / 22. Miscellaneous
+ 22.1 Is housekeeping acceptable? No
+ Photo 72 Photo 73
+ To do | Priority: High | Due: 30.06.2026 16:41 AEST | Created by: Nick Shearer
+ Toasted sandwich maker stored on top of stove, potential fire risk.
+ To do | Priority: Medium | Due: 30.06.2026 16:41 AEST | Created by: Nick Shearer
+ Air conditioning vent hanging out of ceiling upstairs in kitchen area, requires repair.
+2.Audit-42/45(93.33%)
+ Audit 4 actions, 42 / 45 (93.33%)
+2.1.1.BuildingDetails
+ 1. Building Details
+ 5 An office building used for
+ 1.1 building Class professional or commercial
+ purpose
+ Enter other building details here.
+ 2 x Commercial Industrial Buildings
+2.2.2.PreviousAudit-3/3(100%)
+ 2. Previous Audit 3 / 3 (100%)
+ 2.1 Has there been a previous audit? Yes
+ 2.2 Has the last audit been reviewed? Yes
+ 2.3 Are there any outstanding actions? Yes
+2.3.MeansofescapefromBuildings-7/8(87.5%)
+ Means of escape from Buildings 7 / 8 (87.5%)
+2.3.1.3.EvacuationRoutes-3/3(100%)
+ 3. Evacuation Routes 3 / 3 (100%)
+ 3.1 Are evacuation routes clear of obstructions? Yes
+ Photo 1 Photo 2 Photo 3 Photo 4 Photo 5 Photo 6
+ Photo 7 Photo 8
+ 3.2 Are final exits clear of obstructions for two metres? Yes
+ Photo 9 Photo 10 Photo 11 Photo 12 Photo 13 Photo 14
+ Photo 15 Photo 16
+ 3.3 Are the final exits of any adjoining properties clear? Yes
+2.3.2.4.ExitDoors-2/2(100%)
+ 4. Exit Doors 2 / 2 (100%)
+ 4. Is the hardware the correct type? Yes
+ Photo 17 Photo 18 Photo 19 Photo 20 Photo 21
+ 4.2 Are the doors along the evacuation route unlocked and Yes
+ unobstructed?
+2.3.3.5.Fire/smokedoorsandWalls-0/1(0%)
+ 5. Fire/smoke doors and Walls 0 / 1 (0%)
+ 5.1 Are the fire/smoke doors unobstructed and undamaged? N/A
+ 5.2 Can current maintenance records for fire/smoke doors N/A
+ be produced upon request?
+ 5.3 Are fire/smoke walls free from unprotected penetration?
+2.3.4.6.EvacuationSigns/Diagrams-General-2/2(100%)
+ 6. Evacuation Signs/Diagrams -General 2 / 2 (100%)
+ 6.1 Do the evacuation signs/diagrams contain the required Yes
+ information?
+ Photo 22 Photo 23 Photo 24 Photo 25 Photo 26 Photo 27
+ 6.2 Are the evacuation signs/diagrams securely fastened and Yes
+ orientated for the building?
+2.3.5.7.EvacuationSigns-AccommodationUnits
+ 7. Evacuation Signs -Accommodation Units
+ 7.1 Are accommodation unit evacuation sign/s securely N/A
+ fastened and orientated for the building?
+ 7.2 Do the evacuation sign/s contain the required N/A
+ information for the accommodation units?
+2.4.OccupancyLimitsforBuildings-2/2(100%)
+ Occupancy Limits for Buildings 2 / 2 (100%)
+2.4.1.8.Obligations-2/2(100%)
+ 8. Obligations 2 / 2 (100%)
+ 8.1 Have steps been taken to ensure the building is not Yes
+ overcrowded?
+ 8.2 If an Occupancy Notice has been issued by the Yes
+ Commissioner, is the building compliant?
+2.5.MaintenanceofFireSafetyInstallations-8/9(88.89%)
+ Maintenance of Fire Safety Installations 2 actions, 8 / 9 (88.89%)
+2.5.1.9.ExitSigns/EmergencyLighting
+ 9. Exit Signs/Emergency Lighting
+ 9.1 Are the exit signs/emergency lighting undamaged? Yes
+ Photo 28 Photo 29 Photo 30 Photo 31 Photo 32 Photo 33
+ Photos
+2.5.2.10.FireExtinguishers
+ 10. Fire Extinguishers
+ 10.1 Are all fire extinguishers correctly maintained? Yes
+ Photo 34 Photo 35 Photo 36 Photo 37 Photo 38 Photo 39
+ Photo 40 Photo 41 Photo 42 Photo 43 Photo 44 Photo 45
+ Photo 46 Photo 47 Photo 48 Photo 49 Photo 50
+ Photos
+2.5.3.10.2FireBlanket-0/1(0%)
+ 10.2 Fire Blanket 1 action, 0 / 1 (0%)
+ 10.2 Are all fire blankets correctly maintained? No
+ Photo 51 Photo 52 Photo 53
+ To do | Priority: Low | Due: 30.06.2026 16:39 AEST | Created by: Nick Shearer
+ Fire blanket in downstairs kitchen area to be mounted at 1500mm high with sign at 2100mm.
+2.5.4.11.FireHoseReels-1/1(100%)
+ 11. Fire Hose Reels 1 / 1 (100%)
+ 11.1 Are all fire hose reels correctly maintained? Yes
+ Photo 54 Photo 55 Photo 56 Photo 57 Photo 58
+ Photos
+2.5.5.12.FireDetectionandAlarmSystems-1/1(100%)
+ 12. Fire Detection and Alarm Systems 1 / 1 (100%)
+ 12.1 Is the fire detection and alarm system operating with Yes
+ no isolations or faults?
+ Photo 59 Photo 60 Photo 61 Photo 62
+ 12.3 If the fire detection ans alarm system is not connected N/A
+ to QFRS are MCPs signed 'Ring 000'?
+ 12.4 Is the number of unwanted alarms below the prescribed N/A
+ average?
+ 12.5 If a class 2 accommodation building, are smoke alarms N/A
+ installed in the sole occupancy units?
+ Photos
+2.5.6.13.EvacuationSystem
+ 13. Evacuation System
+ 13.1 Is the evacuation system in 'auto' mode with no zones N/A
+ isolated or in fault?
+ Photos
+2.5.7.14.SprinklerSystem
+ 14. Sprinkler System
+ 14.1 Is the sprinkler booster installation undamaged? N/A
+ Photos
+2.5.8.15.On-siteHydrantSystem-2/2(100%)
+ 15. On-site Hydrant System 1 action, 2 / 2 (100%)
+ 15.1 Is the on-site fire hydrant booster installation Yes
+ undamaged?
+ Photo 63 Photo 64
+ To do | Priority: Low | Due: 31.07.2026 16:40 AEST | Created by: Nick Shearer
+ Hydrant frame is rusted out and needs repair.
+ 15.2 Are the on-site fire hydrants undamaged? Yes
+ Photo 65 Photo 66 Photo 67 Photo 68
+ Photos
+2.5.9.16.Hydrant/SprinklerPumpsets
+ 16. Hydrant/Sprinkler Pumpsets
+ 16.1 Are the hydrant/sprinkler Pumpsets correctly N/A
+ maintained?
+ Photos
+2.5.10.17.StairwellPressurisation
+ 17. Stairwell Pressurisation
+ Information
+ Photos
+2.5.11.18.SmokeandHeatVentilationSystems
+ 18. Smoke and Heat Ventilation Systems
+ Information
+ Photos
+2.5.12.19.StandbyPowerSupply
+ 19. Standby Power Supply
+ Information
+ Photos
+2.5.13.20.EmergencyLift-FireServiceControl
+ 20. Emergency Lift -Fire Service Control
+ Information
+ Photos
+2.5.14.Arethemaintenancerecordsforthebelowavailable?-4/4(100%)
+ Are the maintenance records for the below available? 4 / 4 (100%)
+ Exit signs Emergency Lighting? Yes
+ Photo 69 Photo 70 Photo 71
+ Fire extinguishers? Yes
+ Fire Hose Reels? Yes
+ Fire Detection and Alarm Systems? Yes
+ Evacuation Systems? Yes
+ Sprinkler System? N/A
+ On site Hydrant System N/A
+ Hydrant/Sprinkler Pumpsets? N/A
+ Stairwell Pressurisation? N/A
+ Smoke and Heat Ventilation Systems? N/A
+ Standby Power Supply? N/A
+ Emergency Lift - Fire Service Control? N/A
+2.5.15.21.CriticalDefects
+ 21. Critical Defects
+ 21.1 If a critical defect notice has been received, has action N/A
+ been taken to rectify within one month?
+ 21.2 If a critical defect notice has been received, have N/A
+ interim measures been put in place?
+2.6.Miscellaneous-17/18(94.44%)
+ Miscellaneous 2 actions, 17 / 18 (94.44%)
+2.6.1.22.Miscellaneous-0/1(0%)
+ 22. Miscellaneous 2 actions, 0 / 1 (0%)
+ 22.1 Is housekeeping acceptable? No
+ Photo 72 Photo 73
+ To do | Priority: High | Due: 30.06.2026 16:41 AEST | Created by: Nick Shearer
+ Toasted sandwich maker stored on top of stove, potential fire risk.
+ To do | Priority: Medium | Due: 30.06.2026 16:41 AEST | Created by: Nick Shearer
+ Air conditioning vent hanging out of ceiling upstairs in kitchen area, requires repair.
+2.6.2.23.EvacuationPlanning,Instruction&Practice-17/17(100%)
+ 23. Evacuation Planning, Instruction & Practice 17 / 17 (100%)
+ 23.1 Is there a fire and evacuation plan in place in place or Yes
+ each building?
+ 23.2 Is there a managing entity and secondary occupiers' fire Yes
+ & evacuation plan for multi-occupancy buildings?
+ 23.3 Are all the fire and evacuation plans kept in the Yes
+ specified form?
+ 23.4 Do fire and evacuation plans reflect alternative building Yes
+ solutions?
+ 23.5 Is there a procedure in place to evacuate persons with Yes
+ special needs?
+ 23.6 Are all fire and evacuation plans available upon Yes
+ request?
+ 23.7 Are all fire and evacuation plans current and reviewed Yes
+ annually?
+ 23.8 Have general evacuation instructions been given? Yes
+ 23.9 Are records for general evacuation instructions kept Yes
+ and available upon request?
+ 23.10 Have first response evacuation instructions been Yes
+ given?
+ Photo 74 Photo 75
+ 23.11 Are records for first response evacuation instructions Yes
+ kept and available upon request?
+ 23.12 Have evacuation coordination instructions been given? Yes
+ 23.13 Are records for evacuation coordination instructions Yes
+ kept and available upon request?
+ 23.14 Has evacuation practice been conducted annually? Yes
+ 23.15 Are evacuation practice records kept and available Yes
+ upon request?
+ 23.15 Has a Fire Safety Adviser been appointed? Yes
+ 23.16 Is there a procedure in place to provide 'adequate Yes
+ instruction' to prescribed persons?
+2.7.RecordKeeping-5/5(100%)
+ Record Keeping 5 / 5 (100%)
+2.7.1.24.ApprovalDocuments-2/2(100%)
+ 24. Approval Documents 2 / 2 (100%)
+ 24.1 Are approval documents obtained and kept? Yes
+ 24.2 Is the certificate of classification for the building Yes
+ displayed?
+2.7.2.25.OccupiersStatement(Annual)-1/1(100%)
+ 25. Occupiers Statement (Annual) 1 / 1 (100%)
+ 25.1 Can an annual occupiers statement be produced upon Yes
+ request?
+2.7.3.26.RecordSecurity-2/2(100%)
+ 26. Record Security 2 / 2 (100%)
+ 26.1 Are records kept in a way that is reasonably safe from Yes
+ the effects of fire?
+ 26.2 Is a copy of all prescribed documents kept in another Yes
+ place?
+2.8.SignOff
+ Sign Off
+ On site representative
+ William Rieck - Global Head of Quality and Continuous Improvement
+ 05.06.2026 12:10 AEST
+ Auditor's signature
+ Nick Shearer - Fire Safety Advisor
+ 05.06.2026 12:09 AEST
+3.Mediasummary
+ Media summary
+ Photo 1 Photo 2
+ Photo 3 Photo 4
+Photo 5 Photo 6
+Photo 7 Photo 8
+Photo 9 Photo 10
+Photo 11 Photo 12
+Photo 13 Photo 14
+Photo 15 Photo 16
+Photo 17 Photo 18
+Photo 19 Photo 20
+Photo 21 Photo 22
+Photo 23 Photo 24
+Photo 25 Photo 26
+Photo 27 Photo 28
+Photo 29 Photo 30
+Photo 31 Photo 32
+Photo 33 Photo 34
+Photo 35 Photo 36
+Photo 37 Photo 38
+Photo 39 Photo 40
+Photo 41 Photo 42
+Photo 43 Photo 44
+Photo 45 Photo 46
+Photo 47 Photo 48
+Photo 49 Photo 50
+Photo 51 Photo 52
+Photo 53 Photo 54
+Photo 55 Photo 56
+Photo 57 Photo 58
+Photo 59 Photo 60
+Photo 61 Photo 62
+Photo 63 Photo 64
+Photo 65 Photo 66
+Photo 67 Photo 68
+Photo 69 Photo 70
+Photo 71 Photo 72
+Photo 73 Photo 74
+Photo 75

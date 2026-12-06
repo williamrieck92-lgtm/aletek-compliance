@@ -1,0 +1,74 @@
+[
+ {
+  "id": "BDG",
+  "name": "Bundaberg (Head Office)",
+  "country": "AU",
+  "jurisdiction": "QLD",
+  "type": "Office + 2 commercial/industrial buildings",
+  "address": "TBC",
+  "asset_flags": {}
+ },
+ {
+  "id": "MKY",
+  "name": "Mackay",
+  "country": "AU",
+  "jurisdiction": "QLD",
+  "type": "Branch / operations (John Vella Drive)",
+  "address": "TBC",
+  "asset_flags": {}
+ },
+ {
+  "id": "RUT",
+  "name": "Rutherford",
+  "country": "AU",
+  "jurisdiction": "NSW",
+  "type": "Operations",
+  "address": "TBC",
+  "asset_flags": {}
+ },
+ {
+  "id": "PER",
+  "name": "Perth",
+  "country": "AU",
+  "jurisdiction": "WA",
+  "type": "Operations",
+  "address": "TBC",
+  "asset_flags": {}
+ },
+ {
+  "id": "ELP",
+  "name": "El Paso",
+  "country": "US",
+  "jurisdiction": "TX_US_FED",
+  "type": "Only US manufacturing site",
+  "address": "TBC",
+  "asset_flags": {}
+ },
+ {
+  "id": "DEN",
+  "name": "Denver",
+  "country": "US",
+  "jurisdiction": "US_FED",
+  "type": "Office (state CO \u2013 verify)",
+  "address": "TBC",
+  "asset_flags": {}
+ },
+ {
+  "id": "LAX",
+  "name": "Los Angeles",
+  "country": "US",
+  "jurisdiction": "US_FED",
+  "type": "Office (state CA \u2013 verify Cal/OSHA)",
+  "address": "TBC",
+  "asset_flags": {}
+ },
+ {
+  "id": "SFO",
+  "name": "San Francisco",
+  "country": "US",
+  "jurisdiction": "US_FED",
+  "type": "Office (state CA \u2013 verify Cal/OSHA)",
+  "address": "TBC",
+  "asset_flags": {}
+ }
+]

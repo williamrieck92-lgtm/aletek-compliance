@@ -1,0 +1,534 @@
+Safety Health Environment Compliance Inspection 2026
+Aletek Mackay HSE Compliance Audit 2026 Complete
+ Score 145 / 145 (100%) Flagged items 0 Actions 18
+ Aletek Mackay HSE Compliance
+ Audit Title Audit 2026
+ Client / Site Aletek Mackay Branch
+ Conducted on 16.04.2026 07:44 AEST
+ Nick Shearer - HSE Compliance
+ Prepared by Manager
+ Location
+ John Vella Drive, Mackay Qld
+ Personnel
+ William Rieck
+ 1/42
+1.Actions
+ Actions 18 actions
+ Audit / 1.1 - Site Signage
+ Is there signage directing visitors to the site office? Yes
+ Photo 1 Photo 2 Photo 3
+ Done | Priority: Low | Due: 29.05.2026 11:20 AEST | Created by: Nick Shearer
+ Visitor sign in book in kitchen recommend moving to front foyer on a desk.
+ Audit / 1.1 - Site Signage
+ Are high risk areas controlled with signage? (Forklift, Mobile Yes
+ Plant, Overhead Cranes)
+ Photo 4 Photo 5 Photo 6
+ Done | Priority: Low | Due: 23.04.2026 07:47 AEST | Created by: Nick Shearer
+ Forklift in operations signage not yet installed.
+ Audit / 1.1 - Site Signage
+ Are mandatory PPE signs installed in designated areas? Yes
+ Photo 7
+ Done | Priority: Low | Due: 29.05.2026 11:20 AEST | Created by: Nick Shearer
+ No high visibility vest available for entry into warehouse area for visitors.
+ Audit / 1.2 - Safety Management Plan
+ Is the Safety and Health Policy displayed? Yes
+ Done | Priority: Low | Due: 29.05.2026 08:11 AEST | Created by: Nick Shearer
+ Updated policies to be displayed.
+ Audit / 2.0 - Fire Prevention
+ 2.1 - Evacuation plan displayed and understood by all Yes
+ employees?
+ 2/42
+Done | Assignee: Nick Shearer | Priority: Low | Due: 23.04.2026 08:19 AEST | Created by:
+Nick Shearer
+Evacuation Plans were developed but never installed.
+Audit / 2.0 - Fire Prevention
+2.7 - Indicator signs 2.1 m above floor level? Yes
+Photo 28 Photo 29
+Done | Priority: Low | Due: 29.05.2026 11:33 AEST | Created by: Nick Shearer
+Fire indicator sign near warehouse door need to be removed or covered.
+Audit / 2.0 - Fire Prevention
+2.8 - Adequate direction notices for fire exits? Yes
+Photo 30 Photo 31 Photo 32 Photo 33 Photo 34
+Done | Priority: Low | Due: 29.05.2026 08:21 AEST | Created by: Nick Shearer
+Require additional fire hose reel indicator sign for upstairs.
+In progress | Priority: Low | Due: 29.05.2026 07:49 AEST | Created by: Nick Shearer
+Fire door requires replacement and fire door do not obstruct signage on both doors.
+Audit / 4.0 - Building Safety
+4.12 - Are external areas clean and tidy? Yes
+Photo 57 Photo 58
+Done | Priority: Low | Due: 23.04.2026 07:51 AEST | Created by: Nick Shearer
+Bollards are still not discarded from 12 months ago, pallet requires removal and smoke but bin is
+rusted and in need of replacement.
+Audit / 8.0 - Machinery and Equipment
+8.21 - Are mechanical aids (trolleys) in good condition? Yes
+ 3/42
+Photo 70 Photo 71 Photo 72 Photo 73 Photo 74
+Done | Priority: Low | Due: 23.04.2026 08:35 AEST | Created by: Nick Shearer
+Trolley from last years audit not removed from service. Removed during audit.
+Audit / 9.0 - Electrical Safety
+9.2 - Safety switches tested every 12 months and tests Yes
+recorded?
+Photo 76 Photo 77
+Done | Priority: Low | Due: 29.05.2026 08:37 AEST | Created by: Nick Shearer
+RCDs are required to be annually inspected by electrician.
+Audit / 9.0 - Electrical Safety
+9.5 - No broken plugs, sockets or switches? Yes
+Photo 82 Photo 83 Photo 84
+Done | Priority: High | Due: 30.04.2026 11:38 AEST | Created by: Nick Shearer
+Charging lead for crown forklift damaged, requires immediate repair, no out of service tags
+onsite.
+Audit / 10.0 - Chemical Safety
+10.1 - Hazardous Substance Register complete and available? Yes
+In progress | Priority: Low | Due: 29.05.2026 11:14 AEST | Created by: Nick Shearer
+Haz sub register to be developed.
+Audit / 10.0 - Chemical Safety
+10.5 - Unused substances disposed of? Yes
+Photo 93 Photo 94
+ 4/42
+Done | Priority: Low | Due: 29.05.2026 11:16 AEST | Created by: Nick Shearer
+Excess waste to be taken to the dump.
+Done | Priority: Low | Due: 29.05.2026 11:13 AEST | Created by: Nick Shearer
+2 x batteries need to be recycled, battery has noticeable swelling.
+Audit / 10.0 - Chemical Safety
+10.6 - Do special storage conditions apply? Yes
+Photo 95
+Done | Priority: Low | Due: 29.05.2026 11:11 AEST | Created by: Nick Shearer
+Flammable gases stored in flammable liquids cabinet, need to re sticker cabinet to flammable
+gases.
+Audit / 13.0 - Office Hazards
+13.8 - Stable non-slip floor coverings in good condition? Yes
+Photo 105
+Done | Priority: Low | Due: 29.05.2026 08:55 AEST | Created by: Nick Shearer
+Recommend replacing front worn door mat.
+Audit / 14.0 - Delivery / Company Vehicle Condition
+14.5 - Condition of drivers seat? Yes
+Photo 110 Photo 111
+Done | Priority: Low | Due: 29.05.2026 08:57 AEST | Created by: Nick Shearer
+Hilux Ute 459 AI5 requires some housekeeping.
+ 5/42
+2.Audit-145/145(100%)
+ Audit 18 actions, 145 / 145 (100%)
+2.1.1.0-SafetyInspection-3/3(100%)
+ 1.0 - Safety Inspection 3 / 3 (100%)
+ 1.1 - Has the their been a previous safety and health Yes
+ inspection?
+ Has the previous inspection been reviewed? Yes
+ 1.2 - Are there no outstanding actions? Yes
+2.2.1.1-SiteSignage-5/5(100%)
+ 1.1 - Site Signage 3 actions, 5 / 5 (100%)
+ Is there signage directing visitors to the site office? Yes
+ Photo 1 Photo 2 Photo 3
+ Done | Priority: Low | Due: 29.05.2026 11:20 AEST | Created by: Nick Shearer
+ Visitor sign in book in kitchen recommend moving to front foyer on a desk.
+ Where required are no entry signs installed? Yes
+ Are high risk areas controlled with signage? (Forklift, Mobile Yes
+ Plant, Overhead Cranes)
+ Photo 4 Photo 5 Photo 6
+ Done | Priority: Low | Due: 23.04.2026 07:47 AEST | Created by: Nick Shearer
+ Forklift in operations signage not yet installed.
+ Are mandatory PPE signs installed in designated areas? Yes
+ Photo 7
+ Done | Priority: Low | Due: 29.05.2026 11:20 AEST | Created by: Nick Shearer
+ No high visibility vest available for entry into warehouse area for visitors.
+ 6/42
+ Relevant warning information displayed upon entry with Yes
+ requirements?
+ Photo 8
+2.3.1.2-SafetyManagementPlan-10/10(100%)
+ 1.2 - Safety Management Plan 1 action, 10 / 10 (100%)
+ Does the company have a Safety and Health Management Yes
+ Plan?
+ Does the company have a Safety and Health Policy? Yes
+ Photo 9 Photo 10
+ Is the Safety and Health Policy displayed? Yes
+ Done | Priority: Low | Due: 29.05.2026 08:11 AEST | Created by: Nick Shearer
+ Updated policies to be displayed.
+ Is there a document control system in place? Yes
+ Are current versions of documents being used by Yes
+ employees?
+ Does the company have Safe Work Procedures for tasks that Yes
+ pose a risk to health and safety?
+ Does the company have an incident / hazard reporting Yes
+ process?
+ Does the company have workcover insurance? Yes
+ Does the company hold prestart work / toolbox meetings? Yes
+ Are records maintained of safety and health matters? Yes
+ Photo 11
+2.4.TrafficManagementPlan-4/4(100%)
+ Traffic Management Plan 4 / 4 (100%)
+ 7/42
+ Does the company have a Traffic Management Plan? Yes
+ Qld Gov risk assessment audit been completed? Yes
+ Are delivery drivers / customers aware of the traffic Yes
+ management plan?
+ Are traffic management signs installed for traffic Yes
+ management?
+2.5.EnvironmentManagementPlan,PoliciesandProcedures-8/8(100%)
+ Environment Management Plan, Policies and Procedures 8 / 8 (100%)
+ Does the company have a Environmental Management Plan Yes
+ (where required)?
+ Does the company have an Environmental Policy? Yes
+ Is the company working towards managing environmental Yes
+ impacts and aspects?
+ Are procedures in place for site waste management / Yes
+ recycling in place?
+ Are procedures in place for chemical management and Yes
+ disposal?
+ Are air emissions and fume management processes in place? Yes
+ Is monitoring required? Yes
+ Is storm water / water discharge management processes in Yes
+ place?
+ Photo 12 Photo 13 Photo 14 Photo 15 Photo 16 Photo 17
+ Photo 18 Photo 19 Photo 20 Photo 21 Photo 22 Photo 23
+2.6.EmergencyManagement-5/5(100%)
+ Emergency Management 5 / 5 (100%)
+ Does the company have an Emergency contact list? Yes
+ Does the company have an Emergency Management Plan? Yes
+ 8/42
+ Are emergency wardens appointed and trained? Yes
+ Is there a qualified first aider onsite? Yes
+ Is the first aiders details displayed? Yes
+2.7.2.0-FirePrevention-11/11(100%)
+ 2.0 - Fire Prevention 4 actions, 11 / 11 (100%)
+ 2.1 - Evacuation plan displayed and understood by all Yes
+ employees?
+ Done | Assignee: Nick Shearer | Priority: Low | Due: 23.04.2026 08:19 AEST | Created by:
+ Nick Shearer
+ Evacuation Plans were developed but never installed.
+ 2.2 - Are staff trained in Evacuation procedures? Yes
+ 2.3 - Extinguishers in place, clearly marked for type of fire? Yes
+ Photo 24 Photo 25
+ 2.4 - Extinguishers recently serviced? (Check 6 monthly Yes
+ punch mark on tabs.)
+ Photo 26
+ 2.5 - Extinguishers clear of obstructions? Yes
+ Photo 27
+ 2.6 - Extinguisher no more than 1200 mm max height & base Yes
+ not lower that 100 mm?
+ 2.7 - Indicator signs 2.1 m above floor level? Yes
+ 9/42
+ Photo 28 Photo 29
+ Done | Priority: Low | Due: 29.05.2026 11:33 AEST | Created by: Nick Shearer
+ Fire indicator sign near warehouse door need to be removed or covered.
+ 2.8 - Adequate direction notices for fire exits? Yes
+ Photo 30 Photo 31 Photo 32 Photo 33 Photo 34
+ Done | Priority: Low | Due: 29.05.2026 08:21 AEST | Created by: Nick Shearer
+ Require additional fire hose reel indicator sign for upstairs.
+ In progress | Priority: Low | Due: 29.05.2026 07:49 AEST | Created by: Nick Shearer
+ Fire door requires replacement and fire door do not obstruct signage on both doors.
+ 2.9 - Exit doors easily opened from inside? Yes
+ 2.10 - Exits clear of obstructions? Yes
+ Photo 35 Photo 36 Photo 37
+ 2.11 - Fire alarm system functioning correctly? N/A
+ 2.12 Is there an emergency assembly point sign? Yes
+ Photo 38
+2.8.3.0-GeneralLighting-4/4(100%)
+ 3.0 - General Lighting 4 / 4 (100%)
+ 3.1 - Good natural lighting? Yes
+ 3.2 - Reflected light from walls & ceilings not causing glare to Yes
+ employees?
+ 10/42
+ 3.3 - Light fittings clean and in good condition? Yes
+ Photo 39 Photo 40 Photo 41 Photo 42
+ 3.4 - Emergency exit lighting operable? (Building over 300 Yes
+ m2)
+ Photo 43 Photo 44 Photo 45
+2.9.4.0-BuildingSafety-12/12(100%)
+ 4.0 - Building Safety 1 action, 12 / 12 (100%)
+ 4.1 - Floor surfaces even and uncluttered? Yes
+ Photo 46 Photo 47 Photo 48 Photo 49 Photo 50
+ 4.2 - Entry and walkways kept clear? Yes
+ Photo 51 Photo 52
+ 4.3 - Walkways adequately and clearly marked? Yes
+ 4.4 - Intersections kept clear of boxes etc? Yes
+ 4.5 - Stair and risers kept clear? Yes
+ Photo 53
+ 4.6 - Are liquid spills removed quickly? Yes
+ 4.7 - Are railings in good condition? Yes
+ 11/42
+ Photo 54
+ 4.8 - Are fall preventive measures in place and used where Yes
+ gaps occur in railings?
+ 4.9 - Are footpaths in good condition? Yes
+ 4.10 - Furniture in sound condition? Yes
+ 4.11 - Loading area clean and tidy? Yes
+ Photo 55 Photo 56
+ 4.12 - Are external areas clean and tidy? Yes
+ Photo 57 Photo 58
+ Done | Priority: Low | Due: 23.04.2026 07:51 AEST | Created by: Nick Shearer
+ Bollards are still not discarded from 12 months ago, pallet requires removal and smoke but bin is
+ rusted and in need of replacement.
+2.10.5.0-WorkAreas-6/6(100%)
+ 5.0 - Work Areas 6 / 6 (100%)
+ 5.1 - Clear of rubbish? Yes
+ 5.2 - Tools not in use kept in place? Yes
+ Photo 59 Photo 60 Photo 61
+ 5.3 - No damaged hand tools in use? Yes
+ 5.4 - No damaged power tools in use? Yes
+ 5.5 - Work height correct for the type of work and the Yes
+ employee?
+ 5.6 - No sharp edges? Yes
+2.11.6.0-StorageDesignandUse-4/4(100%)
+ 12/42
+ 6.0 - Storage Design and Use 4 / 4 (100%)
+ 6.1 - Materials stored in racks and bins wherever possible? Yes
+ Photo 62
+ 6.2 - Storage designed to minimise lifting problems? Yes
+ 6.3 - Floors around racking clear of rubbish? Yes
+ 6.4 - General condition of racks and pallets? Yes
+2.12.7.0-RubbishRemoval-3/3(100%)
+ 7.0 - Rubbish Removal 3 / 3 (100%)
+ 7.1 - Bins located at suitable points around site? Yes
+ Photo 63
+ 7.2 - Bins emptied regularly? Yes
+ 7.3 - Oily rags and combustible refuse in covered metal Yes
+ containers?
+2.13.8.0-MachineryandEquipment-21/21(100%)
+ 8.0 - Machinery and Equipment 1 action, 21 / 21 (100%)
+ 8.1 - Prestart inspections completed? Yes
+ Photo 64 Photo 65
+ Are maintenance records maintained? Yes
+ Where required are annual inspections completed? Yes
+ 8.2 - Are the floors around the machines kept clean? Yes
+ 8.3 - Guards in good condition? Yes
+ Photo 66
+ 13/42
+8.4 - Starting and stopping devices within easy reach of Yes
+operator?
+8.5 - Waste/off cuts removed and stored safely? Yes
+8.6 - Drip pans on floor to prevent spillage? Yes
+8.7 - Adequate work space? Yes
+8.8 - Is lighting adequate? Yes
+8.9 - Noise levels controlled? Yes
+8.10 - No bending or stooping required? Yes
+8.11 - Access platforms in good condition? Yes
+8.12 - Operators trained/inducted into the operation of the Yes
+machines?
+Photo 67
+8.13 - Is the training recorded? Yes
+8.14 - Do operators comply with the training? Yes
+8.15 - Are lockout procedures implemented and followed? Yes
+8.16 - Are gas bottles secured? Yes
+Photo 68 Photo 69
+8.17 - Are maintenance records maintained? Yes
+8.18 - Is lifting equipment inspected and tagged as per the N/A
+RGBY system?
+8.19 - If lifting attachments are used, are they engineered N/A
+and certified?
+8.20 - Are safe load and unload procedures in place? Yes
+ 14/42
+ 8.21 - Are mechanical aids (trolleys) in good condition? Yes
+ Photo 70 Photo 71 Photo 72 Photo 73 Photo 74
+ Done | Priority: Low | Due: 23.04.2026 08:35 AEST | Created by: Nick Shearer
+ Trolley from last years audit not removed from service. Removed during audit.
+ 8.22 - Are air hose leads secured (pressed fittings)? N/A
+ 8.23 - Are airlines able to be isolated near work area easily N/A
+ (lever type valve) in the event of hose whip?
+2.14.9.0-ElectricalSafety-11/11(100%)
+ 9.0 - Electrical Safety 2 actions, 11 / 11 (100%)
+ 9.1 - Safety switches installed? Yes
+ Damage to switchboard outer cover since last years audit, no incident report completed.
+ Photo 75
+ 9.2 - Safety switches tested every 12 months and tests Yes
+ recorded?
+ Photo 76 Photo 77
+ Done | Priority: Low | Due: 29.05.2026 08:37 AEST | Created by: Nick Shearer
+ RCDs are required to be annually inspected by electrician.
+ 9.3 - No double adapters in use? Yes
+ 9.4 - Portable equipment tested and tagged? Yes
+ Photo 78 Photo 79 Photo 80 Photo 81
+ 15/42
+ 9.5 - No broken plugs, sockets or switches? Yes
+ Photo 82 Photo 83 Photo 84
+ Done | Priority: High | Due: 30.04.2026 11:38 AEST | Created by: Nick Shearer
+ Charging lead for crown forklift damaged, requires immediate repair, no out of service tags
+ onsite.
+ 9.6 - No power leads across walkways? Yes
+ 9.7 - No frayed or damaged leads? Yes
+ 9.8 - No strained leads? Yes
+ 9.9 - Portable power tools in good condition? Yes
+ Photo 85 Photo 86 Photo 87
+ 9.10 - Where required are emergency shut-down procedures Yes
+ in place?
+ 9.11 - Do workers know how to isolate during an electrical Yes
+ emergency?
+2.15.10.0-ChemicalSafety-10/10(100%)
+ 10.0 - Chemical Safety 4 actions, 10 / 10 (100%)
+ 10.1 - Hazardous Substance Register complete and available? Yes
+ In progress | Priority: Low | Due: 29.05.2026 11:14 AEST | Created by: Nick Shearer
+ Haz sub register to be developed.
+ 10.2 - Safety Data Sheets available for all chemicals? Yes
+ 10.3 - Risk assessments completed for hazardous N/A
+ substances?
+ 10.4 - All containers labelled correctly? Yes
+ 16/42
+ Photo 88 Photo 89 Photo 90 Photo 91 Photo 92
+ 10.5 - Unused substances disposed of? Yes
+ Photo 93 Photo 94
+ Done | Priority: Low | Due: 29.05.2026 11:16 AEST | Created by: Nick Shearer
+ Excess waste to be taken to the dump.
+ Done | Priority: Low | Due: 29.05.2026 11:13 AEST | Created by: Nick Shearer
+ 2 x batteries need to be recycled, battery has noticeable swelling.
+ 10.6 - Do special storage conditions apply? Yes
+ Photo 95
+ Done | Priority: Low | Due: 29.05.2026 11:11 AEST | Created by: Nick Shearer
+ Flammable gases stored in flammable liquids cabinet, need to re sticker cabinet to flammable
+ gases.
+ 10.7 - If applicable are special storage conditions followed? Yes
+ 10.8 - Workers trained in the use of hazardous substances? Yes
+ 10.9 - If required is PPE available? Yes
+ 10.10 - Is adequate ventilation provided? Yes
+ 10.11 - Are eye wash / showers easily accessed? Yes
+ Photo 96 Photo 97
+2.16.11.0Ladders-4/4(100%)
+ 11.0 Ladders 4 / 4 (100%)
+ 17/42
+ 11.1 - Are all ladders Industrial strength? (Non Household Yes
+ rated, check label.)
+ Photo 98 Photo 99
+ 11.2 - Are ladders in good condition? Yes
+ 11.3 - If used for electrical work are they non conductive? Yes
+ (Wood or fibre glass.)
+ 11.4 - Used according to instructions? Yes
+ 11.5 - For extension ladders are ropes, pulleys and treads in a N/A
+ good state of repair?
+2.17.12.0-FirstAidFacilities-8/8(100%)
+ 12.0 - First Aid Facilities 8 / 8 (100%)
+ 12.1 - Are cabinets and contents clean and orderly? Yes
+ Photo 100
+ 12.2 - Are contents regularly checked? Yes
+ Photo 101 Photo 102
+ 12.3 - No contents past their expiry date? Yes
+ 12.4 - Cabinets clearly labelled? Yes
+ 12.5 - Is there easy access to cabinets? Yes
+ 12.6 - Employees aware of location of first aid cabinet? Yes
+ 12.7 - Are first aid officers accessible? Yes
+ Photo 103
+ 18/42
+ 12.8 - Are emergency numbers displayed? Yes
+2.18.13.0-OfficeHazards-8/8(100%)
+ 13.0 - Office Hazards 1 action, 8 / 8 (100%)
+ 13.1 - Condition of filing cabinets? Yes
+ 13.2 - Condition of chairs? (Five star bases.) Yes
+ Photo 104
+ 13.3 - Desks in good condition? (No damage.) Yes
+ 13.4 - Screen Based Equipment positioned to reduce glare Yes
+ from windows etc?
+ 13.5 - Photocopiers positioned to avoid fumes? Yes
+ 13.6 - Tasks designed to prevent Occupational Overuse Yes
+ Syndrome? (Breaks included.)
+ 13.7 - Air conditioning systems in good condition / regularly Yes
+ maintained?
+ 13.8 - Stable non-slip floor coverings in good condition? Yes
+ Photo 105
+ Done | Priority: Low | Due: 29.05.2026 08:55 AEST | Created by: Nick Shearer
+ Recommend replacing front worn door mat.
+2.19.14.0-Delivery/CompanyVehicleCondition-8/8(100%)
+ 14.0 - Delivery / Company Vehicle Condition 1 action, 8 / 8 (100%)
+ 14.1 - Schedule maintenance performed? Yes
+ Photo 106 Photo 107
+ 14.2 - Condition of tyres? Yes
+ 19/42
+ Photo 108 Photo 109
+ 14.3 - Brake performance? Yes
+ 14.4 - Lights? (Check operation of brake, indicator and Yes
+ reversing lights)
+ 14.5 - Condition of drivers seat? Yes
+ Photo 110 Photo 111
+ Done | Priority: Low | Due: 29.05.2026 08:57 AEST | Created by: Nick Shearer
+ Hilux Ute 459 AI5 requires some housekeeping.
+ 14.6 - Condition of other seats? Yes
+ 14.7 - First aid kit supplied and adequate? Yes
+ Photo 112
+ 14.8 - Storage provisions? Yes
+ Photo 113 Photo 114
+2.20.SignOff
+ Sign Off
+ On site representative name (signature if available)
+ James Bannerman - Warehouse Assistant
+ 16.04.2026 09:03 AEST
+ Auditor's name and signature
+ 20/42
+Nick Shearer - HSE Compliance Manager
+16.04.2026 09:01 AEST
+ 21/42
+3.Mediasummary
+ Media summary
+ Photo 1 Photo 2
+ Photo 3 Photo 4
+ Photo 5 Photo 6
+ 22/42
+Photo 7 Photo 8
+Photo 9 Photo 10
+Photo 11 Photo 12
+ 23/42
+Photo 13 Photo 14
+Photo 15 Photo 16
+ 24/42
+Photo 17 Photo 18
+Photo 19 Photo 20
+ 25/42
+Photo 21 Photo 22
+Photo 23 Photo 24
+ 26/42
+Photo 25 Photo 26
+Photo 27 Photo 28
+ 27/42
+Photo 29 Photo 30
+Photo 31 Photo 32
+Photo 33 Photo 34
+Photo 35 Photo 36
+ 28/42
+Photo 37 Photo 38
+Photo 39 Photo 40
+Photo 41 Photo 42
+ 29/42
+Photo 43 Photo 44
+Photo 45 Photo 46
+ 30/42
+Photo 47 Photo 48
+Photo 49 Photo 50
+Photo 51 Photo 52
+ 31/42
+Photo 53 Photo 54
+Photo 55 Photo 56
+Photo 57 Photo 58
+ 32/42
+Photo 59 Photo 60
+Photo 61 Photo 62
+Photo 63 Photo 64
+Photo 65 Photo 66
+ 33/42
+Photo 67 Photo 68
+Photo 69 Photo 70
+Photo 71 Photo 72
+ 34/42
+Photo 73 Photo 74
+Photo 75 Photo 76
+ 35/42
+Photo 77 Photo 78
+Photo 79 Photo 80
+Photo 81 Photo 82
+ 36/42
+Photo 83 Photo 84
+Photo 85 Photo 86
+Photo 87 Photo 88
+ 37/42
+Photo 89 Photo 90
+Photo 91 Photo 92
+Photo 93 Photo 94
+ 38/42
+Photo 95 Photo 96
+Photo 97 Photo 98
+ 39/42
+Photo 99 Photo 100
+Photo 101 Photo 102
+ 40/42
+Photo 103 Photo 104
+Photo 105 Photo 106
+Photo 107 Photo 108
+ 41/42
+Photo 109 Photo 110
+Photo 111 Photo 112
+Photo 113 Photo 114
+ 42/42
