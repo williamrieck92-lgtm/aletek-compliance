@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { api, openFile, post, upload } from '../api';
 import { useApp } from '../main';
-import { Drawer, Juris, Prio, Status, Verify, qs, today, useLoad, useRun } from '../ui';
+import { Drawer, FLAG_FREQS, FactBadge, Juris, Prio, Status, Verify, freqText, qs, today, useLoad, useRun } from '../ui';
 
-const STATUSES = ['Overdue', 'Due soon', 'Open', 'In progress', 'Awaiting evidence', 'Awaiting approval', 'Not started', 'Done', 'Not applicable'];
+const STATUSES = ['Pending configuration', 'Overdue', 'Due soon', 'Open', 'In progress', 'Awaiting evidence', 'Awaiting approval', 'Not started', 'Done', 'Not applicable'];
 
 export function Tasks() {
   const { site, module } = useApp();
@@ -22,7 +22,7 @@ export function Tasks() {
       <h1>Tasks</h1>
       <div className="row">
         <div><label>Status</label><select value={status} onChange={(e) => setStatus(e.target.value)}><option value="">Any</option>{STATUSES.map((s) => <option key={s}>{s}</option>)}</select></div>
-        <div><label>Frequency</label><select value={freq} onChange={(e) => setFreq(e.target.value)}><option value="">Any</option>{['D', 'W', 'M', 'Q', '6M', 'A', '3Y', '5Y', '6Y', 'EVENT'].map((f) => <option key={f}>{f}</option>)}</select></div>
+        <div><label>Frequency</label><select value={freq} onChange={(e) => setFreq(e.target.value)}><option value="">Any</option>{[...FLAG_FREQS, 'EVENT'].map((f) => <option key={f}>{f}</option>)}</select></div>
         <div><label>Due within</label><select value={range} onChange={(e) => setRange(e.target.value)}><option value="30">30 days</option><option value="90">90 days</option><option value="365">12 months</option><option value="">Any time</option></select></div>
         <div className="grow"><label>Search</label><input style={{ width: '100%' }} placeholder="Task ID or title" value={q} onChange={(e) => setQ(e.target.value)} /></div>
         <label style={{ display: 'flex', gap: 6, alignItems: 'center' }}><input type="checkbox" checked={mine} onChange={(e) => setMine(e.target.checked)} /> Assigned to me</label>
@@ -36,7 +36,7 @@ export function Tasks() {
           <tr key={r.id} className="click" onClick={() => setParams({ id: String(r.id) })}>
             <td style={{ whiteSpace: 'nowrap' }}>{r.due_date}</td>
             <td>{r.site_id}</td>
-            <td><span className="muted small">{r.template_id}</span> {r.title} {r.verify_flag ? <Verify note={r.verify_note} /> : null} {r.statutory ? <span className="badge statutory" title="Statutory: due date locked">Statutory</span> : null}</td>
+            <td><span className="muted small">{r.template_id}</span> {r.title} {r.verify_flag ? <Verify note={r.verify_note} /> : null} {r.missing_facts?.length ? <FactBadge keys={r.missing_facts} site={r.site_id} /> : null} {r.statutory ? <span className="badge statutory" title="Statutory: due date locked">Statutory</span> : null}</td>
             <td className="hide-sm">{r.frequency_code}</td>
             <td className="hide-sm small">{r.assignee_name}</td>
             <td><Status s={r.status} />{r.escalated && <span className="badge p-Critical" style={{ marginLeft: 4 }}>Escalated</span>}</td>
@@ -87,6 +87,7 @@ export function TaskDrawer({ id, onClose }: { id: number; onClose: () => void })
   if (err) return <Drawer onClose={onClose}><div className="err">{err}</div></Drawer>;
   if (!t) return <Drawer onClose={onClose}>Loading…</Drawer>;
   const closed = ['Done', 'Not applicable', 'Superseded'].includes(t.state);
+  const pending = t.state === 'Pending configuration';
   const send = (files: FileList | null) => files && run(async () => {
     for (const f of Array.from(files)) await upload(`/api/tasks/${id}/evidence`, f, { type: evType, expires_on: expires, serial_or_asset_ref: serial });
     reload();
@@ -97,12 +98,14 @@ export function TaskDrawer({ id, onClose }: { id: number; onClose: () => void })
       <h2 style={{ marginTop: 0 }}>{t.title}</h2>
       <p><Status s={t.status} /> <Juris j={t.jurisdiction} /> {t.verify_flag ? <Verify note={t.verify_note} /> : null} {t.statutory ? <span className="badge statutory">Statutory – due date locked</span> : null}</p>
       {t.verify_flag ? <div className="warn">Legal reference not yet verified: {t.verify_note}</div> : null}
+      {pending && <div className="warn"><b>Pending configuration.</b> This task waits on site facts: <FactBadge keys={t.missing_facts} site={t.site_id} />. It doesn't count in compliance % until the HSEQ Manager answers them on the Site facts screen, or marks the task N/A.</div>}
+      {t.guidance && <div className="small muted" style={{ margin: '6px 0' }}><b>Compliance note:</b> {t.guidance}</div>}
       <dl className="kv">
         <dt>Site</dt><dd>{t.site_id} – {t.site_name}</dd>
         <dt>Period</dt><dd>{t.period_label}</dd>
         <dt>Window opens</dt><dd>{t.window_open_date}</dd>
         <dt>Due</dt><dd><b>{t.due_date}</b>{t.due_changed_reason && <span className="muted small"> (moved: {t.due_changed_reason})</span>}</dd>
-        <dt>Frequency</dt><dd>{t.frequency_code} {t.anchor === 'service' ? '(rolls from last service)' : t.anchor === 'fixed' ? '(fixed statutory date)' : ''}</dd>
+        <dt>Frequency</dt><dd>{t.frequency_code}{t.frequency_code !== t.base_frequency || JSON.parse(t.additional_intervals || '[]').length || t.frequency_from_site_setting ? <span className="muted small"> (this series; task runs {freqText(t)})</span> : null} {t.anchor === 'service' ? '(rolls from last service)' : t.anchor === 'fixed' ? '(fixed statutory date)' : ''}</dd>
         <dt>Legal / standard</dt><dd>{t.legal_ref}</dd>
         <dt>Role</dt><dd>{t.role_code} · {t.assignee_name ?? 'unassigned'}</dd>
         <dt>Evidence needed</dt><dd>{t.evidence_required} (min {t.evidence_min_files}{t.certificate_required ? ', certificate with expiry' : ''})</dd>
@@ -123,8 +126,8 @@ export function TaskDrawer({ id, onClose }: { id: number; onClose: () => void })
         </div>
       ))}
       {!t.evidence.length && <p className="muted small">No evidence yet.</p>}
-      {t.evidence_problems.length > 0 && !closed && <div className="warn">{t.evidence_problems.join(' · ')}</div>}
-      {!closed && t.state !== 'Awaiting approval' && (
+      {t.evidence_problems.length > 0 && !closed && !pending && <div className="warn">{t.evidence_problems.join(' · ')}</div>}
+      {!closed && !pending && t.state !== 'Awaiting approval' && (
         <>
           <div className="row">
             <div><label>Type</label><select value={evType} onChange={(e) => setEvType(e.target.value)}>{['photo', 'report', 'certificate', 'record'].map((x) => <option key={x}>{x}</option>)}</select></div>
@@ -139,7 +142,7 @@ export function TaskDrawer({ id, onClose }: { id: number; onClose: () => void })
         </>
       )}
 
-      {!closed && t.state !== 'Awaiting approval' && (
+      {!closed && !pending && t.state !== 'Awaiting approval' && (
         <>
           <h2>Complete</h2>
           <div className="row">

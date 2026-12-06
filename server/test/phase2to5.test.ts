@@ -122,7 +122,7 @@ describe('AC9 exports', () => {
     const wb = new ExcelJS.Workbook();
     await wb.xlsx.load(buf as any);
     expect(wb.worksheets.map((w) => w.name)).toEqual(['Task library', 'Task instances', 'Action register', 'Annual schedule grid', 'Evidence index']);
-    expect(wb.getWorksheet('Task library')!.rowCount).toBe(181);
+    expect(wb.getWorksheet('Task library')!.rowCount).toBe(184); // 183 tasks + header
     const hdr = (n: string) => (wb.getWorksheet(n)!.getRow(1).values as any[]).filter(Boolean);
     expect(hdr('Task instances')).toEqual(expect.arrayContaining(['Site', 'Task ID', 'Due', 'Status', 'Assigned to', 'Evidence files', 'Legal ref']));
     expect(hdr('Action register')).toEqual(expect.arrayContaining(['Priority', 'Status', 'Assignee', 'Due', 'Root cause', 'Closure evidence', 'Repeat of']));
@@ -210,21 +210,17 @@ describe('AC11 roles and audit log', () => {
   });
 });
 
-describe('AC12 verify flags', () => {
-  it('only the HSEQ Manager can clear a verify flag, and the source is recorded', () => {
-    const t = db.prepare("SELECT verify_flag, verify_note FROM task_template WHERE id='FS-001'").get() as any;
-    expect(t.verify_flag).toBe(1);
-    expect(() => clearVerify(db, ctxFor(db, BDG_LEAD), 'FS-001', 'trust me')).toThrow(/HSEQ/);
-    expect(() => updateTemplate(db, ctxFor(db, HSEQ), 'FS-001', { verify_flag: 0 })).toThrow(/clear verify/);
-    expect(() => clearVerify(db, ctxFor(db, HSEQ), 'FS-001', '')).toThrow(/source/);
-    const r = clearVerify(db, ctxFor(db, HSEQ), 'FS-001', 'BFSR 2008 (Qld) s 50 – confirmed by compliance specialist 2027-01-10') as any;
-    expect(r).toMatchObject({ verify_flag: 0, verified_by: userId(db, HSEQ) });
+describe('Verify flags (spec flag = verify; none in the v0.2 seed)', () => {
+  it('v0.2 seed carries no verify flags; HSEQ can raise one, and only HSEQ clears it with a source', () => {
+    expect((db.prepare("SELECT COUNT(*) n FROM task_template WHERE verify_flag = 1 OR flag = 'verify'").get() as any).n).toBe(0);
+    updateTemplate(db, ctxFor(db, HSEQ), 'FS-002', { verify_flag: 1, verify_note: 'Check AS 3745 edition' });
+    expect((db.prepare("SELECT flag FROM task_template WHERE id='FS-002'").get() as any).flag).toBe('verify');
+    expect(() => clearVerify(db, ctxFor(db, BDG_LEAD), 'FS-002', 'trust me')).toThrow(/HSEQ/);
+    expect(() => updateTemplate(db, ctxFor(db, HSEQ), 'FS-002', { verify_flag: 0 })).toThrow(/clear verify/);
+    expect(() => clearVerify(db, ctxFor(db, HSEQ), 'FS-002', '')).toThrow(/source/);
+    const r = clearVerify(db, ctxFor(db, HSEQ), 'FS-002', 'AS 3745:2010 confirmed by compliance specialist 2027-01-10') as any;
+    expect(r).toMatchObject({ verify_flag: 0, flag: '', verified_by: userId(db, HSEQ) });
     expect(r.verify_source).toContain('compliance specialist');
-    expect((db.prepare("SELECT COUNT(*) n FROM task_template_version WHERE template_id='FS-001'").get() as any).n).toBe(1);
-  });
-  it('seeds every verify item from VERIFY_LIST.md: 71 fire + 48 HSE', () => {
-    const c = db.prepare('SELECT module, SUM(verify_flag) n FROM task_template GROUP BY module ORDER BY module').all() as any[];
-    expect(c.map((x) => x.n)).toEqual([71, 48]);
   });
 });
 

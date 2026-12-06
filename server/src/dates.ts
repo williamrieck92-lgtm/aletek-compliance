@@ -52,7 +52,7 @@ export function isoWeek(d: ISODate): string {
 }
 
 export function todayISO(): ISODate {
-  return process.env.TODAY ?? new Date().toISOString().slice(0, 10);
+  return process.env.TODAY || new Date().toISOString().slice(0, 10);
 }
 
 export function minDate(a: ISODate, b: ISODate) {

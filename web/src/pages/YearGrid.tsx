@@ -2,7 +2,7 @@ import { Fragment, useState } from 'react';
 import { api } from '../api';
 import { useApp } from '../main';
 import { TaskDrawer } from './Tasks';
-import { Status, Verify, cls, qs, useLoad } from '../ui';
+import { FLAG_FREQS, FactBadge, Status, Verify, cls, qs, useLoad } from '../ui';
 
 const ROLE_OPTIONS = ['SITE_LEAD', 'PROD_SUPERVISOR', 'HSEQ_MANAGER', 'FIRE_SAFETY_ADVISER', 'CHIEF_WARDEN', 'FIRE_WARDEN', 'FIRE_CONTRACTOR', 'ELECTRICIAN', 'FACILITIES', 'FIRST_AID_OFFICER', 'INTERNAL_AUDITOR', 'OPERATOR'];
 
@@ -28,9 +28,9 @@ export function YearGrid() {
         <div><label>Starting</label><select disabled={view === 'next'} value={year} onChange={(e) => setYear(Number(e.target.value))}>{[-1, 0, 1].map((d) => <option key={d}>{now.getFullYear() + d}</option>)}</select></div>
         <div><label>Jurisdiction</label><select value={juris} onChange={(e) => setJuris(e.target.value)}><option value="">All</option>{['QLD', 'NSW', 'WA', 'TX_US_FED', 'US_FED'].map((j) => <option key={j}>{j}</option>)}</select></div>
         <div><label>Role</label><select value={role} onChange={(e) => setRole(e.target.value)}><option value="">All</option>{ROLE_OPTIONS.map((r) => <option key={r}>{r}</option>)}</select></div>
-        <div><label>Frequency</label><select value={freq} onChange={(e) => setFreq(e.target.value)}><option value="">All</option>{['D', 'W', 'M', 'Q', '6M', 'A', '3Y', '5Y', '6Y'].map((f) => <option key={f}>{f}</option>)}</select></div>
+        <div><label>Frequency</label><select value={freq} onChange={(e) => setFreq(e.target.value)}><option value="">All</option>{FLAG_FREQS.map((f) => <option key={f}>{f}</option>)}</select></div>
       </div>
-      <div className="legend">{['Overdue', 'Due soon', 'Awaiting evidence', 'Awaiting approval', 'In progress', 'Open', 'Not started', 'Done'].map((s) => <Status key={s} s={s} />)}</div>
+      <div className="legend">{['Pending configuration', 'Overdue', 'Due soon', 'Awaiting evidence', 'Awaiting approval', 'In progress', 'Open', 'Not started', 'Done'].map((s) => <Status key={s} s={s} />)}</div>
       {err && <div className="err">{err}</div>}
       {!g ? <p>Loading…</p> : (
         <>
@@ -46,7 +46,7 @@ export function YearGrid() {
                     <Fragment key={r.template_id}>
                       {showCat && <tr className="cat"><td colSpan={13}>{r.category}</td></tr>}
                       <tr>
-                        <td className="task"><span className="muted">{r.template_id}</span> {r.title} <span className="muted">({r.frequency})</span> {r.verify ? <Verify /> : null}</td>
+                        <td className="task"><span className="muted">{r.template_id}</span> {r.title} <span className="muted">({r.frequency}{r.from_setting ? ` by ${r.from_setting}` : ''})</span> {r.verify ? <Verify /> : null} {r.flag === 'site_fact_needed' ? <FactBadge keys={r.site_fact_keys} /> : null}</td>
                         {g.months.map((m: string) => {
                           const c = r.cells[m];
                           return <td key={m} className="cell">{c && <span className={`s-${cls(c.status)}`} title={`${c.status} · ${c.count} instance(s) · ${c.sites.join(', ')}`}

@@ -6,7 +6,8 @@
   "jurisdiction": "QLD",
   "type": "Office + 2 commercial/industrial buildings",
   "address": "TBC",
-  "asset_flags": {}
+  "asset_flags": {},
+  "site_settings": {}
  },
  {
   "id": "MKY",
@@ -15,7 +16,8 @@
   "jurisdiction": "QLD",
   "type": "Branch / operations (John Vella Drive)",
   "address": "TBC",
-  "asset_flags": {}
+  "asset_flags": {},
+  "site_settings": {}
  },
  {
   "id": "RUT",
@@ -24,7 +26,8 @@
   "jurisdiction": "NSW",
   "type": "Operations",
   "address": "TBC",
-  "asset_flags": {}
+  "asset_flags": {},
+  "site_settings": {}
  },
  {
   "id": "PER",
@@ -33,7 +36,8 @@
   "jurisdiction": "WA",
   "type": "Operations",
   "address": "TBC",
-  "asset_flags": {}
+  "asset_flags": {},
+  "site_settings": {}
  },
  {
   "id": "ELP",
@@ -42,33 +46,37 @@
   "jurisdiction": "TX_US_FED",
   "type": "Only US manufacturing site",
   "address": "TBC",
-  "asset_flags": {}
+  "asset_flags": {},
+  "site_settings": {}
  },
  {
   "id": "DEN",
   "name": "Denver",
   "country": "US",
   "jurisdiction": "US_FED",
-  "type": "Office (state CO \u2013 verify)",
+  "type": "Office (Colorado; federal OSHA plus state labour/workers' compensation posters)",
   "address": "TBC",
-  "asset_flags": {}
+  "asset_flags": {},
+  "site_settings": {}
  },
  {
   "id": "LAX",
   "name": "Los Angeles",
   "country": "US",
   "jurisdiction": "US_FED",
-  "type": "Office (state CA \u2013 verify Cal/OSHA)",
+  "type": "Office (California; Cal/OSHA state plan)",
   "address": "TBC",
-  "asset_flags": {}
+  "asset_flags": {},
+  "site_settings": {}
  },
  {
   "id": "SFO",
   "name": "San Francisco",
   "country": "US",
   "jurisdiction": "US_FED",
-  "type": "Office (state CA \u2013 verify Cal/OSHA)",
+  "type": "Office (California; Cal/OSHA state plan)",
   "address": "TBC",
-  "asset_flags": {}
+  "asset_flags": {},
+  "site_settings": {}
  }
 ]

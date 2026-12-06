@@ -1,8 +1,8 @@
 # Aletek Compliance – Fire Safety and HSE
 
-One multi-site web app with two modules, **Fire Safety** (87 tasks) and **HSE** (93 tasks), sharing sites, users and roles, actions, evidence, inspections and the audit log. Built from `docs/FIRE_SAFETY_COMPLIANCE_TOOL_SPEC.md` and `docs/HSE_COMPLIANCE_TOOL_SPEC.md`.
+One multi-site web app with two modules, **Fire Safety** (88 tasks) and **HSE** (95 tasks), sharing sites, users and roles, actions, evidence, inspections and the audit log. Built from `docs/FIRE_SAFETY_COMPLIANCE_TOOL_SPEC.md` and `docs/HSE_COMPLIANCE_TOOL_SPEC.md`.
 
-> **Legal references are unverified.** 119 library tasks (71 fire, 48 HSE) carry an amber ⚠ Verify badge, exactly as in `docs/VERIFY_LIST.md`. Only the HSEQ Manager can clear one, and must record the source. Do not go live until the compliance specialist has cleared or accepted them.
+> **Pack v0.2 (Compliance Watch review, 6 Dec 2026).** No task carries a verify flag now. 35 tasks (18 fire, 17 HSE) are flagged **site fact needed** and are driven by per-site answers on the **Site facts** screen (`docs/SITE_FACTS_NEEDED.md`). Out of the box nothing is answered, so 136 task/site combinations sit in **Pending configuration**: amber badge, can't be worked, not counted in compliance %. Only the HSEQ Manager (or a user given `SITE_FACT_ADMIN`) answers a fact, and every answer needs a source.
 
 ## Run it
 
@@ -13,7 +13,7 @@ npm install
 npm run build                 # builds the React front end into web/dist
 npm run seed -- --demo        # loads seeds, generates 12 months for all 8 sites, imports the two example audits
 npm start                     # http://localhost:3001  (API + front end)
-npm test                      # 38 acceptance tests
+npm test                      # 49 acceptance tests
 ```
 
 For front-end work run `npm run dev` (API on 3001, Vite on 5173 with a proxy).
@@ -24,15 +24,16 @@ Dev mode shows a user picker with demo users (HSEQ Manager, site leads, El Paso 
 
 | Area | What it does |
 |---|---|
-| Library | 180 tasks loaded from `docs/seed/*.json`. HSEQ-only edits, each edit saves a version snapshot. Verify flags shown amber; clearing needs a source. |
+| Library | 183 tasks loaded from `docs/seed/*.json`, with flag, site-fact keys, additional intervals and compliance notes. HSEQ-only edits, each edit saves a version snapshot. Verify flags (none in v0.2) still supported; clearing needs a source. |
+| Site facts | Catalogue from `docs/seed/site_facts.json` (32 site facts + 10 related settings, 135 site/question pairs). Answer per site with a source; the schedule regenerates straight away. Option answers can carry detail after a colon ("Other (name): J Smith"). "Not yet checked" / "Unknown" count as unanswered. |
 | Sites | 8 sites with jurisdiction tags (QLD, NSW, WA, TX_US_FED, US_FED), time zone, compliance-year start, building details and asset flags. |
-| Recurrence engine | `due = anchor + n × interval`. Calendar tasks fall due at period end (month, quarter, half, AU 30 Jun / US 31 Dec). Service tasks (AS 1851, NFPA, test-and-tag…) roll from the last completion. Fixed statutory dates (OSHA 300A 1 Feb, ITA 2 Mar, EPCRA 1 Mar, TRI 1 Jul, NPI 30 Sep, NGER 31 Oct). EVENT tasks raised on demand. Idempotent "Generate 12 months" + nightly job. |
-| Applicability | Instances only for sites in the task's list **and** where the asset condition is true (e.g. `has_sprinklers`, `has_fdas && fdas_monitored`). Turning a flag off retires untouched future instances. |
-| Tasks | Not started / Open / Due soon / In progress / Awaiting evidence / Awaiting approval / Overdue / Done / N/A. Overdue the day after due. Statutory due dates locked unless a reason is given. Statutory tasks escalate to HSEQ after 7 days overdue. |
+| Recurrence engine | `due = anchor + n × interval`. Frequencies D, W, M, 2M, Q, 3M, 6M, A, 2Y, 3Y, 5Y, 6Y, 10Y, EVENT. `additional_intervals` (e.g. FS-035 `M +6M,A,5Y`) generate as separate series. `frequency_from_site_setting` picks the cadence from a site fact (HS-057 by electrical environment 3M/6M/5Y; FS-075 diesel weekly or electric monthly, plus annual flow; FS-068 non-supervised every 2 months). Calendar tasks fall due at period end (month, quarter, half, AU 30 Jun / US 31 Dec). Service tasks (AS 1851, NFPA, test-and-tag…) roll from the last completion. Fixed statutory dates (OSHA 300A 1 Feb, ITA 2 Mar, EPCRA 1 Mar, TRI 1 Jul, NPI 30 Sep, NGER 31 Oct). EVENT tasks raised on demand. Idempotent "Generate 12 months" + nightly job. |
+| Applicability | Instances only for sites in the task's list, where the asset condition is true (e.g. `has_fdas && fdas_monitored`), and where the site facts say it applies. An unanswered fact gives one **Pending configuration** placeholder per task and site, never a silent N/A. Changing a flag or fact retires untouched future instances and re-plans. |
+| Tasks | Pending configuration / Not started / Open / Due soon / In progress / Awaiting evidence / Awaiting approval / Overdue / Done / N/A. Overdue the day after due. Statutory due dates locked unless a reason is given. Statutory tasks escalate to HSEQ after 7 days overdue. |
 | Evidence | Drag/drop, file picker and phone camera; 50 MB cap; photo/report/certificate/record; certificates need an expiry; EXIF capture date and SHA-256 stored; locked once the task is Done; replace = new version; never hard-deleted. |
 | Inspections | Fire and HSE checklists extracted from the example reports (`docs/seed/*_checklist.json`). Score = Yes ÷ (Yes + No), N/A excluded. "Yes with action" counted separately. A No raises an action. Consistency rule: chemical risk assessment can't be N/A when a register exists. Questions for uninstalled systems pre-fill N/A. Doc numbers `FIRE-<SITE>-<YYYY>-<nnn>` / `HSE-…`. |
 | Actions | To do → In progress → Done (needs closure evidence) → Verified (by someone other than the owner). SLA due dates Critical 1 d, High 7, Medium 30, Low 90 (configurable). Repeat findings flagged automatically. |
-| Dashboards | Compliance % (done on time ÷ due), overdue, due next 30 days, mean days overdue, evidence completeness, open actions by priority and age, repeat findings, SLA closure, audit scores, drills, verify count, traffic lights (95/85), by site and jurisdiction, plus fire and HSE specifics. |
+| Dashboards | Compliance % (done on time ÷ due), overdue, due next 30 days, mean days overdue, evidence completeness, open actions by priority and age, repeat findings, SLA closure, audit scores, drills, site facts needed and tasks pending configuration, traffic lights (95/85), by site and jurisdiction, plus fire and HSE specifics. |
 | Year grid | Tasks × 12 months, cells coloured by worst status, filters by site, module, jurisdiction, role and frequency; next 12 months / calendar year / AU financial year. |
 | Exports | Excel workbook (Task library, Task instances, Action register, Annual schedule grid, Evidence index). Inspection report in the example's layout as HTML or PDF. |
 | Notifications | Window opens, due soon, overdue, escalation, action due, certificate expiring (60/30 days), new verify flag. Daily digest at 07:00 in each user's site time zone; weekly summary to HSEQ. Sent through Microsoft Graph when configured, otherwise kept in the in-app outbox. |

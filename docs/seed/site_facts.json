@@ -1,0 +1,703 @@
+{
+  "site_facts": [
+    {
+      "key": "occupier",
+      "question": "Who is the legal occupier for the annual occupier's statement \u2014 Aletek or the landlord/owner? (If tenanted, the tenant signs; if owner-occupied or there is no occupier, the owner signs.)",
+      "sites": [
+        "BDG",
+        "MKY"
+      ],
+      "tasks": [
+        "FS-001"
+      ],
+      "options": [
+        "Aletek (tenant)",
+        "Landlord/owner",
+        "Other (name)"
+      ],
+      "notes": "BFSR 2008 s 55A; QDC MP6.1 (yearly). Duty applies to the occupier of a building with prescribed fire safety installations."
+    },
+    {
+      "key": "building_class",
+      "question": "What is the NCC building class for each building on the site?",
+      "sites": [
+        "BDG",
+        "MKY"
+      ],
+      "tasks": [
+        "FS-007"
+      ],
+      "options": [],
+      "notes": "Needed to decide whether the site is a high occupancy building (s 34)."
+    },
+    {
+      "key": "normal_headcount",
+      "question": "How many workers are normally employed at this workplace?",
+      "sites": [
+        "BDG",
+        "MKY"
+      ],
+      "tasks": [
+        "FS-007"
+      ],
+      "options": [],
+      "notes": "A Fire Safety Adviser is required only for a high occupancy building: Class 2, 3, 5, 6, 7b, 8, 9a or 9b workplace with 30 or more workers normally employed (BFSR s 34; QFD information sheet). One adviser may cover more than one building (s 34(2)). Qualification must have been issued within the last 3 years."
+    },
+    {
+      "key": "has_accommodation_sou",
+      "question": "Are there any Class 2/3 sole-occupancy units or other accommodation units on the site?",
+      "sites": [
+        "BDG",
+        "MKY"
+      ],
+      "tasks": [
+        "FS-016"
+      ],
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "notes": "Smoke-alarm duties in BFSR Part 5A and ss 47\u201348 apply to domestic dwellings and accommodation units, not typical industrial/office workplaces. Expected to be No."
+    },
+    {
+      "key": "dfes_monitored_alarm",
+      "question": "Does the Perth site have a DFES-monitored fire alarm, and what are the current DFES false-alarm / monitoring fee arrangements?",
+      "sites": [
+        "PER"
+      ],
+      "tasks": [
+        "FS-023"
+      ],
+      "options": [
+        "Yes, DFES-monitored",
+        "Monitored by a private station",
+        "Not monitored",
+        "Unknown"
+      ],
+      "notes": "Cite Fire and Emergency Services Act 1998 (WA) and current DFES terms."
+    },
+    {
+      "key": "fire_contractor_licence_classes",
+      "question": "Which fire-protection contractor licence / accreditation classes does Aletek actually use at this site (Qld QBCC fire occupational licences; NSW accredited practitioner (fire safety) for AFSS assessments; WA fire-occupation licensing)?",
+      "sites": [
+        "BDG",
+        "MKY",
+        "RUT",
+        "PER"
+      ],
+      "tasks": [
+        "FS-047"
+      ],
+      "options": [],
+      "notes": "Exact class names should be taken from the current regulator lists."
+    },
+    {
+      "key": "pre_incident_plan_required",
+      "question": "Does the local fire service require a pre-incident plan or site plan, or is it only recommended (or required only under a monitored-alarm contract)?",
+      "sites": [
+        "BDG",
+        "MKY",
+        "RUT",
+        "PER"
+      ],
+      "tasks": [
+        "FS-057"
+      ],
+      "options": [
+        "Required by AHJ",
+        "Required by monitoring contract",
+        "Recommended only",
+        "Not required",
+        "Unknown"
+      ],
+      "notes": "No general statutory duty was confirmed requiring every occupier to lodge a pre-incident plan in Qld, NSW or WA."
+    },
+    {
+      "key": "extinguisher_policy",
+      "question": "What is El Paso's written fire policy: total evacuation (extinguishers not for employee use), or are employees expected to use extinguishers on incipient fires?",
+      "sites": [
+        "ELP"
+      ],
+      "tasks": [
+        "FS-063"
+      ],
+      "options": [
+        "Total evacuation (1910.157(b) exemption may apply if EAP/FPP meet 1910.38/39)",
+        "Employees expected to use extinguishers (1910.157(g) annual training applies)",
+        "Designated fire-fighters only (g)(3)\u2013(4)"
+      ],
+      "notes": "If extinguishers are provided for employee use: education on hire and at least annually (1910.157(g)(1)\u2013(2))."
+    },
+    {
+      "key": "adopted_fire_code_and_drill_rule",
+      "question": "What fire-code edition has the city adopted, and what evacuation-drill frequency does the AHJ require?",
+      "sites": [
+        "ELP",
+        "DEN",
+        "LAX",
+        "SFO"
+      ],
+      "tasks": [
+        "FS-065",
+        "FS-086",
+        "FS-087"
+      ],
+      "options": [],
+      "notes": "OSHA 1910.38 does not set a drill frequency. Annual is a reasonable default until the AHJ rule is confirmed. El Paso: confirm IFC year and operational permits. Denver: Denver Fire Code (typically IFC-based). LA and San Francisco: California Fire Code plus city amendments. California is a Cal/OSHA state-plan state."
+    },
+    {
+      "key": "operational_permits",
+      "question": "Which El Paso Fire Department operational permits and inspection certificates does the site need, and are they current?",
+      "sites": [
+        "ELP"
+      ],
+      "tasks": [
+        "FS-086"
+      ],
+      "options": [],
+      "notes": "Binding document is the fire code edition adopted by the City of El Paso."
+    },
+    {
+      "key": "landlord_fire_certificate",
+      "question": "Does the landlord hold the annual fire/life-safety inspection certificate, and is the legal duty on the building owner or on Aletek as tenant?",
+      "sites": [
+        "DEN",
+        "LAX",
+        "SFO"
+      ],
+      "tasks": [
+        "FS-087"
+      ],
+      "options": [
+        "Landlord holds certificate; owner duty",
+        "Aletek must obtain/hold it",
+        "Shared / other"
+      ],
+      "notes": "Landlord certificates are a practical control; in many multi-tenant offices the legal duty sits with the building owner."
+    },
+    {
+      "key": "alarm_monitoring_interval",
+      "question": "What signal-transmission / central-station test interval is required by the monitoring contract and the adopted NFPA 72 edition?",
+      "sites": [
+        "ELP",
+        "DEN",
+        "LAX",
+        "SFO"
+      ],
+      "tasks": [
+        "FS-070"
+      ],
+      "options": [],
+      "notes": "Quarterly is a common industry interval but was not verified from the current NFPA 72 table. Confirm against the contract and adopted edition."
+    },
+    {
+      "key": "has_sprinklers",
+      "question": "Is an automatic sprinkler system installed?",
+      "sites": [
+        "ELP"
+      ],
+      "tasks": [
+        "FS-071",
+        "FS-072",
+        "FS-073",
+        "FS-074"
+      ],
+      "options": [
+        "Yes \u2014 wet",
+        "Yes \u2014 dry",
+        "Yes \u2014 other",
+        "No"
+      ],
+      "notes": "If yes, NFPA 25 ITM applies (weekly/monthly gauge and valve checks depend on wet vs dry); OSHA 1910.159 also applies. Generate FS-071 to FS-074 only if installed."
+    },
+    {
+      "key": "has_standpipe",
+      "question": "Is a standpipe and hose system installed?",
+      "sites": [
+        "ELP"
+      ],
+      "tasks": [
+        "FS-076"
+      ],
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "notes": "OSHA 1910.158; hose test/inspection intervals in NFPA 25."
+    },
+    {
+      "key": "has_private_hydrants",
+      "question": "Are there private fire hydrants on the site?",
+      "sites": [
+        "ELP"
+      ],
+      "tasks": [
+        "FS-077"
+      ],
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "notes": "Annual private-hydrant operation/flow is a standard NFPA 25 item."
+    },
+    {
+      "key": "fixed_extinguishing_systems",
+      "question": "Which fixed extinguishing systems, if any, exist (paint booth, kitchen hood, clean agent, other)?",
+      "sites": [
+        "ELP"
+      ],
+      "tasks": [
+        "FS-081"
+      ],
+      "options": [
+        "None",
+        "Paint booth (NFPA 17/17A)",
+        "Kitchen hood (NFPA 96)",
+        "Clean agent (NFPA 2001)",
+        "Other"
+      ],
+      "notes": "OSHA 1910.160 is the general rule. Interval is typically semi-annual for many of these systems."
+    },
+    {
+      "key": "workers_comp_status",
+      "question": "Is the El Paso establishment a Texas workers' compensation subscriber? If yes, attach the broker certificate. (AU sites: keep the relevant WorkCover/icare certificate current.)",
+      "sites": [
+        "ELP",
+        "BDG",
+        "MKY",
+        "RUT",
+        "PER",
+        "DEN",
+        "LAX",
+        "SFO"
+      ],
+      "tasks": [
+        "HS-012"
+      ],
+      "options": [
+        "ELP subscriber",
+        "ELP non-subscriber",
+        "AU/CA/CO certificate on file"
+      ],
+      "notes": "Texas private employers may be non-subscribers. William has said ELP is likely a subscriber but will confirm. CA and CO require coverage. AU: Qld Workers' Compensation and Rehabilitation Act 2003; NSW icare; WA Workers' Compensation and Injury Management Act 2023."
+    },
+    {
+      "key": "env_licence_or_conditioned_emp",
+      "question": "Does this site hold an environment-protection licence, or is a statutory environmental management plan required by a licence, development approval or authority condition? If yes, give the licence number and annual-return due date.",
+      "sites": [
+        "BDG",
+        "MKY",
+        "RUT",
+        "PER"
+      ],
+      "tasks": [
+        "HS-023",
+        "HS-032"
+      ],
+      "options": [
+        "No licence and no conditioned EMP",
+        "Licence held (give number)",
+        "Conditioned EMP only"
+      ],
+      "notes": "A statutory EMP is usually required only if a licence or approval condition says so. Use current Qld titles (EP Regulation 2019 / current EPPs), not repealed 2008/2009 instruments."
+    },
+    {
+      "key": "rcra_generator_category",
+      "question": "What is the El Paso RCRA hazardous-waste generator category (VSQG, SQG or LQG)? Is any AU site a licensed waste facility?",
+      "sites": [
+        "ELP",
+        "BDG",
+        "MKY",
+        "RUT",
+        "PER"
+      ],
+      "tasks": [
+        "HS-025"
+      ],
+      "options": [
+        "ELP VSQG",
+        "ELP SQG",
+        "ELP LQG",
+        "AU licensed waste facility",
+        "Neither"
+      ],
+      "notes": "Category drives US duties under 40 CFR 262. Qld: Waste Reduction and Recycling Act 2011; also NSW POEO Act 1997 / Waste Regulation; WA Waste Avoidance and Resource Recovery Act 2007 / Controlled Waste Regulations 2004."
+    },
+    {
+      "key": "tpdes_status",
+      "question": "Is El Paso a TPDES industrial stormwater permittee under TXR050000, a no-exposure site, or not applicable? If a permittee, what is the current expiry/renewal date? Any AU stormwater licence or approval?",
+      "sites": [
+        "ELP",
+        "BDG",
+        "MKY",
+        "RUT",
+        "PER"
+      ],
+      "tasks": [
+        "HS-026"
+      ],
+      "options": [
+        "ELP TXR050000 permittee",
+        "ELP no-exposure",
+        "Not applicable",
+        "AU licence/approval (give details)"
+      ],
+      "notes": "Not every office or light site needs a permit."
+    },
+    {
+      "key": "air_authorisation",
+      "question": "Does El Paso hold a Texas air authorisation (30 TAC Chapter 116 NSR and/or Chapter 106 permit-by-rule)? Are there any AU environmental-licence air conditions for welding, coating or testing fumes?",
+      "sites": [
+        "ELP",
+        "BDG",
+        "MKY",
+        "RUT",
+        "PER"
+      ],
+      "tasks": [
+        "HS-027"
+      ],
+      "options": [
+        "ELP PBR (ch 106)",
+        "ELP NSR (ch 116)",
+        "None",
+        "AU air conditions (give details)"
+      ],
+      "notes": "OSHA 1910.1000 is an occupational exposure table, not an air-permit condition."
+    },
+    {
+      "key": "npi_thresholds_met",
+      "question": "Do any Australian site's activities or emissions meet a National Pollutant Inventory threshold for any listed substance?",
+      "sites": [
+        "BDG",
+        "MKY",
+        "RUT",
+        "PER"
+      ],
+      "tasks": [
+        "HS-028"
+      ],
+      "options": [
+        "Yes (list substances)",
+        "No",
+        "Not yet checked"
+      ],
+      "notes": "Reporting year due 30 September. Unlikely for small sites, but confirm against the NPI NEPM threshold table and site substances."
+    },
+    {
+      "key": "nger_thresholds_met",
+      "question": "Does Aletek meet NGER Act thresholds (corporate 50 kt CO2-e or 200 TJ; facility 25 kt or 100 TJ)? Confirm energy use rather than assume.",
+      "sites": [
+        "BDG",
+        "MKY",
+        "RUT",
+        "PER"
+      ],
+      "tasks": [
+        "HS-029"
+      ],
+      "options": [
+        "Below thresholds",
+        "Facility threshold met",
+        "Corporate threshold met",
+        "Not yet checked"
+      ],
+      "notes": "Due 31 October. Aletek is unlikely to meet the thresholds."
+    },
+    {
+      "key": "tri_thresholds_met",
+      "question": "Does the El Paso chemical inventory meet an EPA TRI threshold (generally 25,000 lb manufactured/processed, 10,000 lb otherwise used; lower for PBTs)?",
+      "sites": [
+        "ELP"
+      ],
+      "tasks": [
+        "HS-031"
+      ],
+      "options": [
+        "Yes \u2014 Form R/A required",
+        "No",
+        "Not yet checked"
+      ],
+      "notes": "TRI Form R / Form A due 1 July. Manufacturing NAICS 31\u201333 is generally in sector scope; chemical thresholds still have to be checked."
+    },
+    {
+      "key": "registrable_plant",
+      "question": "What registrable plant is actually on site (certain cranes, pressure vessels, lifts, boilers, etc. under WHS Chapter 5 / Schedule 5 \u2014 state schedules are closely aligned but not identical)?",
+      "sites": [
+        "BDG",
+        "MKY",
+        "RUT",
+        "PER",
+        "ELP"
+      ],
+      "tasks": [
+        "HS-045"
+      ],
+      "options": [],
+      "notes": "Item and design registration are not the same as an 'annual inspection'. OSHA 1910.212 is guarding, not a registration scheme."
+    },
+    {
+      "key": "pressure_equipment_inventory",
+      "question": "List pressure equipment and compressed-air receivers on site, with hazard level (AS 4343) where known. Inspection intervals depend on hazard level and AS/NZS 3788 tables, not a universal annual date. Any OSHA 1910.169 air receivers at El Paso?",
+      "sites": [
+        "BDG",
+        "MKY",
+        "RUT",
+        "PER",
+        "ELP"
+      ],
+      "tasks": [
+        "HS-052"
+      ],
+      "options": [],
+      "notes": "WHS Regulation Chapter 5 Part 5.3; AS/NZS 3788; AS 4343."
+    },
+    {
+      "key": "schedule11_manifest",
+      "question": "Do any hazardous chemicals on site exceed a WHS Regulation Schedule 11 manifest quantity (r 347)? Attach or confirm the inventory check.",
+      "sites": [
+        "BDG",
+        "MKY",
+        "RUT",
+        "PER",
+        "ELP"
+      ],
+      "tasks": [
+        "HS-065"
+      ],
+      "options": [
+        "Yes \u2014 manifest required",
+        "No \u2014 below manifest quantities",
+        "Not yet checked"
+      ],
+      "notes": "A manifest is required only if a Schedule 11 hazardous chemical exceeds the manifest quantity. AS 1940 / AS 3780 remain relevant below manifest level."
+    },
+    {
+      "key": "ceramic_fibre_materials",
+      "question": "Which ceramic-fibre, RCS or MMMF insulation products are actually used in thermal-blanket / exhaust work, and which exposure standard applies?",
+      "sites": [
+        "BDG",
+        "MKY",
+        "RUT",
+        "PER",
+        "ELP"
+      ],
+      "tasks": [
+        "HS-070"
+      ],
+      "options": [
+        "Not used",
+        "Used (list products and SDS)"
+      ],
+      "notes": "WHS Chapter 7 / WEL and OSHA 1910.1000 are the right hooks once the substance is known."
+    },
+    {
+      "key": "bbp_occupational_exposure",
+      "question": "Do any El Paso employees have occupational exposure to blood or other potentially infectious materials under OSHA 1910.1030 (for example designated first-aiders or clinic staff)?",
+      "sites": [
+        "ELP"
+      ],
+      "tasks": [
+        "HS-077"
+      ],
+      "options": [
+        "Yes \u2014 1910.1030 applies",
+        "No occupational exposure"
+      ],
+      "notes": "Not automatic for every factory. If it applies: written exposure-control plan, annual training, and other 1910.1030 duties."
+    },
+    {
+      "key": "cmv_vehicles",
+      "question": "What company / delivery vehicles are used at this site, and is any US vehicle a commercial motor vehicle (generally 10,001 lb GVWR or other FMCSA CMV definitions) in interstate or applicable intrastate commerce?",
+      "sites": [
+        "BDG",
+        "MKY",
+        "RUT",
+        "PER",
+        "ELP"
+      ],
+      "tasks": [
+        "HS-081"
+      ],
+      "options": [
+        "Light vehicles only",
+        "US CMV (FMCSA 49 CFR 390\u2013396 applies)",
+        "Mix (list)"
+      ],
+      "notes": "Local light vehicles are usually outside FMCSA; they remain under state traffic law and OSHA/WHS. Pre-trip 396.13 / 392.7 apply only to CMVs."
+    },
+    {
+      "key": "osha_300a_certifier",
+      "question": "Who will certify the OSHA 300A as a 1904.32(b)(4) company executive? (Allowed: a corporate officer, the highest-ranking official at the El Paso establishment, or that official's immediate supervisor. Global HSEQ Manager does not automatically qualify. The COO would usually qualify as an officer.)",
+      "sites": [
+        "ELP"
+      ],
+      "tasks": [
+        "HS-084"
+      ],
+      "options": [
+        "COO (name)",
+        "Highest-ranking official at ELP (name)",
+        "That official's immediate supervisor (name)",
+        "Other officer (name)"
+      ],
+      "notes": "Post 1 February\u201330 April. 1904.35 is employee involvement, not the certifier rule. William's HSEQ role is not enough by itself."
+    },
+    {
+      "key": "elp_peak_employment",
+      "question": "What was the El Paso establishment's peak employment in the reporting year (the El Paso site alone, not company-wide)? If 20 or more, the 300A must be e-filed by 2 March (1904.41(c); Appendix A includes manufacturing NAICS 31\u201333). 300/301 case data is only required for 100+ employees in Appendix B industries.",
+      "sites": [
+        "ELP"
+      ],
+      "tasks": [
+        "HS-085"
+      ],
+      "options": [
+        "Fewer than 20",
+        "20\u201399",
+        "100\u2013249",
+        "250 or more"
+      ],
+      "notes": "Company-wide peak was 24 in 2025, which may include the offices. Confirm the El Paso establishment figure. If \u226520, the 2 March 2027 300A ITA filing stands."
+    }
+  ],
+  "related_settings": [
+    {
+      "key": "has_ewis",
+      "question": "Is an EWIS/EWAS installed?",
+      "sites": [
+        "BDG",
+        "MKY",
+        "RUT",
+        "PER"
+      ],
+      "tasks": [
+        "FS-034"
+      ],
+      "notes": "Corrected row; only if installed."
+    },
+    {
+      "key": "has_sprinklers_au",
+      "question": "Is an automatic sprinkler system installed?",
+      "sites": [
+        "BDG",
+        "MKY",
+        "RUT",
+        "PER"
+      ],
+      "tasks": [
+        "FS-035"
+      ],
+      "notes": "Corrected row; only if installed."
+    },
+    {
+      "key": "has_hydrants_au",
+      "question": "Is a fire hydrant system installed?",
+      "sites": [
+        "BDG",
+        "MKY",
+        "RUT",
+        "PER"
+      ],
+      "tasks": [
+        "FS-036"
+      ],
+      "notes": "Corrected row; only if installed."
+    },
+    {
+      "key": "has_fire_pump_au",
+      "question": "Are hydrant/sprinkler pumpsets installed? Driver type?",
+      "sites": [
+        "BDG",
+        "MKY",
+        "RUT",
+        "PER"
+      ],
+      "tasks": [
+        "FS-037"
+      ],
+      "notes": "Corrected row. AU pumpset run test is monthly (AS 1851), not weekly."
+    },
+    {
+      "key": "has_fire_generator",
+      "question": "Is there a standby generator for fire systems?",
+      "sites": [
+        "BDG",
+        "MKY",
+        "RUT",
+        "PER"
+      ],
+      "tasks": [
+        "FS-040"
+      ],
+      "notes": "Corrected row. Do not cite AS 1851 for generator tests; use AS 3010. Interval not verified from the Standard text."
+    },
+    {
+      "key": "has_emergency_lift",
+      "question": "Is there an emergency lift with fire-service control?",
+      "sites": [
+        "BDG",
+        "MKY",
+        "RUT",
+        "PER"
+      ],
+      "tasks": [
+        "FS-041"
+      ],
+      "notes": "Corrected row. Outside AS 1851; use AS 1735 series. 6-monthly interval not verified from AS 1735."
+    },
+    {
+      "key": "has_fire_pump_elp",
+      "question": "Is there a fire pump at El Paso, and is the driver diesel or electric?",
+      "sites": [
+        "ELP"
+      ],
+      "tasks": [
+        "FS-075"
+      ],
+      "notes": "Corrected row. Diesel: weekly no-flow; electric: monthly no-flow; annual flow test (NFPA 25)."
+    },
+    {
+      "key": "alarm_supervised",
+      "question": "Is the employee alarm system supervised under OSHA 1910.165(d)(4)?",
+      "sites": [
+        "ELP",
+        "DEN",
+        "LAX",
+        "SFO"
+      ],
+      "tasks": [
+        "FS-068"
+      ],
+      "notes": "Corrected row. Non-supervised systems: test every two months. Supervised circuitry: (d)(4) does not set an annual OSHA test interval."
+    },
+    {
+      "key": "has_asbestos",
+      "question": "Does this building contain, or is it likely to contain, asbestos or ACM?",
+      "sites": [
+        "BDG",
+        "MKY",
+        "RUT",
+        "PER"
+      ],
+      "tasks": [
+        "HS-039"
+      ],
+      "notes": "Corrected row. Asbestos management plan: review at least every 5 years and on r 430 triggers. Register review is event-based (r 426)."
+    },
+    {
+      "key": "electrical_environment",
+      "question": "What is the electrical environment for test-and-tag (construction, factory/workshop, or office/low-risk)?",
+      "sites": [
+        "BDG",
+        "MKY",
+        "RUT",
+        "PER"
+      ],
+      "tasks": [
+        "HS-057"
+      ],
+      "notes": "Corrected row. Typical intervals: 3 months construction; 6 months factory/workshop; 5 years many offices. Not a uniform 6 months."
+    }
+  ]
+}

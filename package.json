@@ -7,6 +7,6 @@
     "build": "npm run build -w web",
     "start": "npm run start -w server",
     "test": "npm test -w server",
-    "seed": "npm run seed -w server"
+    "seed": "npm run seed -w server --"
   }
 }

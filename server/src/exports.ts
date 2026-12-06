@@ -10,7 +10,7 @@ import { getInspection } from './inspections.js';
 import { formatScore } from './scoring.js';
 import { todayISO } from './dates.js';
 
-const STATUS_FILL: Record<string, string> = { Overdue: 'FFF4B6B6', 'Due soon': 'FFFFE08A', Done: 'FFB8E0C2', Open: 'FFDCE8F7', 'In progress': 'FFDCE8F7', 'Awaiting evidence': 'FFFFE08A', 'Awaiting approval': 'FFE5D4F5', 'Not started': 'FFF2F2F2' };
+const STATUS_FILL: Record<string, string> = { Overdue: 'FFF4B6B6', 'Due soon': 'FFFFE08A', Done: 'FFB8E0C2', Open: 'FFDCE8F7', 'In progress': 'FFDCE8F7', 'Awaiting evidence': 'FFFFE08A', 'Awaiting approval': 'FFE5D4F5', 'Not started': 'FFF2F2F2', 'Pending configuration': 'FFFFD27A' };
 
 function sheet(wb: ExcelJS.Workbook, name: string, columns: { header: string; key: string; width?: number }[], rows: any[]) {
   const ws = wb.addWorksheet(name, { views: [{ state: 'frozen', ySplit: 1 }] });
@@ -32,19 +32,21 @@ export async function excelWorkbook(db: DB, ctx: Ctx, f: InstanceFilter & { star
     { header: 'ID', key: 'id', width: 9 }, { header: 'Module', key: 'module', width: 7 }, { header: 'Category', key: 'category', width: 30 }, { header: 'Task', key: 'title', width: 60 },
     { header: 'Frequency', key: 'frequency_code', width: 9 }, { header: 'Legal / standard ref', key: 'legal_ref', width: 50 }, { header: 'Role', key: 'role_code', width: 18 },
     { header: 'Evidence', key: 'evidence_required', width: 35 }, { header: 'Min files', key: 'evidence_min_files', width: 8 }, { header: 'Sites', key: 'sites_s', width: 30 },
+    { header: 'Additional intervals', key: 'add_s', width: 12 }, { header: 'Frequency from site setting', key: 'frequency_from_site_setting', width: 18 },
+    { header: 'Flag', key: 'flag', width: 16 }, { header: 'Site fact keys', key: 'keys_s', width: 30 }, { header: 'Notes', key: 'notes', width: 45 },
     { header: 'Asset condition', key: 'asset_condition', width: 22 }, { header: 'Anchor', key: 'anchor', width: 9 }, { header: 'Statutory', key: 'statutory', width: 9 },
     { header: 'Verify flag', key: 'verify_flag', width: 9 }, { header: 'Verify note', key: 'verify_note', width: 40 }, { header: 'Verified by', key: 'verified_by_name' }, { header: 'Verify source', key: 'verify_source', width: 30 },
     { header: 'AIMS ref', key: 'aims_doc_ref' }, { header: 'Version', key: 'version', width: 8 }, { header: 'Active', key: 'active', width: 7 },
-  ], templates.map((t: any) => ({ ...t, sites_s: t.sites.join(', '), verify_flag: t.verify_flag ? 'VERIFY' : '', statutory: t.statutory ? 'Y' : '' })));
+  ], templates.map((t: any) => ({ ...t, sites_s: t.sites.join(', '), add_s: t.additional_intervals.join(', '), keys_s: t.site_fact_keys.join(', '), verify_flag: t.verify_flag ? 'VERIFY' : '', statutory: t.statutory ? 'Y' : '' })));
 
   const inst = listInstances(db, ctx, f);
   const wsI = sheet(wb, 'Task instances', [
     { header: 'Instance', key: 'id', width: 9 }, { header: 'Site', key: 'site_id', width: 6 }, { header: 'Jurisdiction', key: 'jurisdiction', width: 11 }, { header: 'Task ID', key: 'template_id', width: 9 },
-    { header: 'Task', key: 'title', width: 55 }, { header: 'Period', key: 'period_label', width: 16 }, { header: 'Window opens', key: 'window_open_date', width: 12 }, { header: 'Due', key: 'due_date', width: 12 },
+    { header: 'Task', key: 'title', width: 55 }, { header: 'Period', key: 'period_label', width: 16 }, { header: 'Freq', key: 'frequency_code', width: 6 }, { header: 'Window opens', key: 'window_open_date', width: 12 }, { header: 'Due', key: 'due_date', width: 12 },
     { header: 'Status', key: 'status', width: 16 }, { header: 'Assigned to', key: 'assignee_name', width: 24 }, { header: 'Completed', key: 'completed_on', width: 12 }, { header: 'Result', key: 'result', width: 8 },
-    { header: 'Evidence files', key: 'evidence_count', width: 9 }, { header: 'Legal ref', key: 'legal_ref', width: 45 }, { header: 'Verify', key: 'verify', width: 8 }, { header: 'Notes', key: 'notes', width: 30 },
-  ], inst.map((i) => ({ ...i, verify: i.verify_flag ? 'VERIFY' : '' })));
-  wsI.eachRow((row, n) => { if (n > 1) { const s = String(row.getCell(9).value); if (STATUS_FILL[s]) row.getCell(9).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: STATUS_FILL[s] } }; } });
+    { header: 'Evidence files', key: 'evidence_count', width: 9 }, { header: 'Legal ref', key: 'legal_ref', width: 45 }, { header: 'Flag', key: 'flag_s', width: 22 }, { header: 'Notes', key: 'notes', width: 30 },
+  ], inst.map((i) => ({ ...i, flag_s: i.missing_facts?.length ? `Site fact needed: ${i.missing_facts.join(', ')}` : i.flag === 'verify' ? 'VERIFY' : i.flag })));
+  wsI.eachRow((row, n) => { if (n > 1) { const s = String(row.getCell(10).value); if (STATUS_FILL[s]) row.getCell(10).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: STATUS_FILL[s] } }; } });
 
   sheet(wb, 'Action register', [
     { header: 'ID', key: 'id', width: 6 }, { header: 'Site', key: 'site_id', width: 6 }, { header: 'Source', key: 'source', width: 10 }, { header: 'Source ref', key: 'source_ref', width: 14 },

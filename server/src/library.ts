@@ -7,14 +7,17 @@ import { FREQUENCIES, evalCondition } from './recurrence.js';
 import { reconcileSite, type TemplateRow } from './schedule.js';
 import { notifyHSEQ } from './notifications.js';
 
-export function listTemplates(db: DB, f: { module?: string; verify?: string } = {}) {
+export function listTemplates(db: DB, f: { module?: string; verify?: string; flag?: string } = {}) {
   const rows = db.prepare(`SELECT t.*, u.name AS verified_by_name FROM task_template t LEFT JOIN app_user u ON u.id = t.verified_by
      WHERE (? IS NULL OR t.module = ?) ORDER BY t.id`).all(f.module ?? null, f.module ?? null) as any[];
-  return rows.filter((r) => (f.verify === '1' ? r.verify_flag === 1 : true)).map((r) => ({ ...r, sites: JSON.parse(r.sites) }));
+  return rows
+    .filter((r) => (f.verify === '1' ? r.verify_flag === 1 : true))
+    .filter((r) => (f.flag ? r.flag === f.flag : true))
+    .map((r) => ({ ...r, sites: JSON.parse(r.sites), additional_intervals: JSON.parse(r.additional_intervals), site_fact_keys: JSON.parse(r.site_fact_keys) }));
 }
 
 const EDITABLE = ['category', 'title', 'frequency_code', 'legal_ref', 'role_code', 'evidence_required', 'evidence_min_files', 'certificate_required',
-  'sites', 'asset_condition', 'anchor', 'fixed_month', 'fixed_day', 'fixed_window_days', 'statutory', 'requires_approval', 'aims_doc_ref', 'active',
+  'sites', 'asset_condition', 'additional_intervals', 'anchor', 'fixed_month', 'fixed_day', 'fixed_window_days', 'statutory', 'requires_approval', 'aims_doc_ref', 'active',
   'verify_flag', 'verify_note'] as const;
 
 /** Library edits are HSEQ-only and versioned (snapshot of the previous version kept). */
@@ -23,7 +26,8 @@ export function updateTemplate(db: DB, ctx: Ctx, id: string, patch: Record<strin
   const cur = db.prepare('SELECT * FROM task_template WHERE id = ?').get(id) as any;
   if (!cur) throw notFound('Template not found');
   const changes: Record<string, any> = {};
-  for (const k of EDITABLE) if (k in patch) changes[k] = k === 'sites' ? JSON.stringify(patch.sites) : patch[k];
+  for (const k of EDITABLE) if (k in patch) changes[k] = k === 'sites' || k === 'additional_intervals' ? JSON.stringify(patch[k]) : patch[k];
+  if (patch.additional_intervals) for (const c of patch.additional_intervals) if (!(c in FREQUENCIES) || c === 'EVENT') throw bad(`Unknown frequency ${c}`);
   if (changes.verify_flag === 0 || changes.verify_flag === false) throw bad('Use "clear verify" (with a source) to remove a verify flag');
   if (changes.frequency_code && !(changes.frequency_code in FREQUENCIES)) throw bad('Unknown frequency');
   if (changes.role_code && !ROLES.includes(changes.role_code)) throw bad('Unknown role');
@@ -37,7 +41,7 @@ export function updateTemplate(db: DB, ctx: Ctx, id: string, patch: Record<strin
       ...Object.values(changes).map((v) => (typeof v === 'boolean' ? Number(v) : v)), new Date().toISOString().slice(0, 10), ctx.user.id, id);
     audit(db, ctx.user.id, 'task_template', id, { version: cur.version + 1, changes });
     if ((changes.verify_flag === 1 || changes.verify_flag === true) && !cur.verify_flag) {
-      db.prepare('UPDATE task_template SET verified_by = NULL, verified_on = NULL, verify_source = NULL WHERE id = ?').run(id);
+      db.prepare("UPDATE task_template SET verified_by = NULL, verified_on = NULL, verify_source = NULL, flag = 'verify' WHERE id = ?").run(id);
       notifyHSEQ(db, 'verify_flag', `verify:${id}:${cur.version + 1}`, `New verify flag: ${id}`, `${cur.title}\n${changes.verify_note ?? ''}`);
     }
     for (const s of db.prepare('SELECT id FROM site').all() as { id: string }[]) reconcileSite(db, s.id, ctx.user.id, false);
@@ -54,7 +58,7 @@ export function clearVerify(db: DB, ctx: Ctx, id: string, source: string) {
   if (!cur.verify_flag) throw bad('Task is not flagged for verification');
   return tx(db, () => {
     db.prepare('INSERT INTO task_template_version(template_id, version, snapshot, changed_by, changed_on) VALUES (?,?,?,?,?)').run(id, cur.version, JSON.stringify(cur), ctx.user.id, new Date().toISOString());
-    db.prepare('UPDATE task_template SET verify_flag = 0, verified_by = ?, verified_on = ?, verify_source = ?, version = version + 1 WHERE id = ?').run(ctx.user.id, new Date().toISOString(), source.trim(), id);
+    db.prepare(`UPDATE task_template SET verify_flag = 0, flag = CASE flag WHEN 'verify' THEN '' ELSE flag END, verified_by = ?, verified_on = ?, verify_source = ?, version = version + 1 WHERE id = ?`).run(ctx.user.id, new Date().toISOString(), source.trim(), id);
     audit(db, ctx.user.id, 'task_template', id, { verify_cleared: true, source, previous_note: cur.verify_note });
     return db.prepare('SELECT * FROM task_template WHERE id = ?').get(id);
   });

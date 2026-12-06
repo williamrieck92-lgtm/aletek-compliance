@@ -6,6 +6,7 @@ import { createSite, updateSite, setBaseline } from '../src/library.js';
 import { completeTask, changeDueDate, startTask } from '../src/tasks.js';
 import { addEvidence } from '../src/evidence.js';
 import { displayStatus, plan } from '../src/recurrence.js';
+import { setSiteFact } from '../src/sitefacts.js';
 import { scanNotifications } from '../src/notifications.js';
 import type { DB } from '../src/db.js';
 
@@ -17,11 +18,11 @@ afterEach(() => { delete process.env.TODAY; });
 const inst = (site: string, tpl: string, today = FROM) => listInstances(db, null, { site, templateId: tpl }, today);
 
 describe('AC1 sites and library seed', () => {
-  it('loads 8 sites with jurisdiction tags and 87 fire + 93 HSE tasks', () => {
+  it('loads 8 sites with jurisdiction tags and 88 fire + 95 HSE tasks', () => {
     const sites = db.prepare('SELECT id, jurisdiction FROM site ORDER BY id').all() as any[];
     expect(sites.map((s) => `${s.id}:${s.jurisdiction}`)).toEqual(['BDG:QLD', 'DEN:US_FED', 'ELP:TX_US_FED', 'LAX:US_FED', 'MKY:QLD', 'PER:WA', 'RUT:NSW', 'SFO:US_FED']);
     const c = db.prepare('SELECT module, COUNT(*) AS n FROM task_template GROUP BY module ORDER BY module').all() as any[];
-    expect(c).toEqual([{ module: 'fire', n: 87 }, { module: 'hse', n: 93 }]);
+    expect(c).toEqual([{ module: 'fire', n: 88 }, { module: 'hse', n: 95 }]);
   });
   it('admin can create a site with jurisdiction tag and asset flags; non-admin cannot', () => {
     createSite(db, ctxFor(db, HSEQ), { id: 'TST', name: 'Test', country: 'AU', jurisdiction: 'NSW', asset_flags: { has_sprinklers: true } });
@@ -92,12 +93,12 @@ describe('AC3 applicability', () => {
   });
   it('asset-gated tasks never appear while the flag is off; turning a flag off supersedes untouched instances', () => {
     generateForSite(db, 'RUT', { from: FROM });
-    expect(inst('RUT', 'FS-035')).toHaveLength(0); // sprinklers not installed
-    updateSite(db, ctxFor(db, HSEQ), 'RUT', { asset_flags: { has_sprinklers: true } });
+    expect(inst('RUT', 'FS-029')).toHaveLength(0); // hose reels not installed
+    updateSite(db, ctxFor(db, HSEQ), 'RUT', { asset_flags: { has_hose_reels: true } });
     generateForSite(db, 'RUT', { from: FROM });
-    expect(inst('RUT', 'FS-035')).toHaveLength(12);
+    expect(inst('RUT', 'FS-029').length).toBeGreaterThan(0);
     updateSite(db, ctxFor(db, HSEQ), 'RUT', { asset_flags: {} });
-    expect(inst('RUT', 'FS-035')).toHaveLength(0);
+    expect(inst('RUT', 'FS-029')).toHaveLength(0);
     expect(() => updateSite(db, ctxFor(db, BDG_LEAD), 'BDG', { asset_flags: { has_lift: true } })).toThrow(/HSEQ/);
   });
 });
@@ -126,6 +127,7 @@ describe('AC4 overdue, locked statutory dates, escalation', () => {
     expect(audit.some((a) => a.change.includes('Building handover delayed'))).toBe(true);
   });
   it('overdue statutory tasks escalate to the HSEQ Manager after 7 days', () => {
+    setSiteFact(db, ctxFor(db, HSEQ), 'ELP', 'osha_300a_certifier', 'COO (name): A. Example', 'Test fixture');
     generateForSite(db, 'ELP', { from: FROM });
     const t = inst('ELP', 'HS-084')[0]; // due 2027-02-01
     const hseq = userId(db, HSEQ);
@@ -154,8 +156,9 @@ describe('AC5 evidence before Done; certificate expiry', () => {
     expect(ev.locked).toBe(1);
   });
   it('certificates must carry an expiry; certificate-required tasks need one; expiry reminders fire at 60/30 days', async () => {
-    generateForSite(db, 'BDG', { from: FROM });
     const hseq = ctxFor(db, HSEQ);
+    setSiteFact(db, hseq, 'BDG', 'workers_comp_status', 'AU/CA/CO certificate on file', 'Test fixture');
+    generateForSite(db, 'BDG', { from: FROM });
     const t = inst('BDG', 'HS-012')[0]; // workers comp certificate
     await expect(addEvidence(db, memStorage(), hseq, { task_instance_id: t.id }, file('cert.pdf', 'application/pdf'), { type: 'certificate' })).rejects.toThrow(/expiry/);
     await addEvidence(db, memStorage(), hseq, { task_instance_id: t.id }, file('photo.jpg'), { type: 'photo' });

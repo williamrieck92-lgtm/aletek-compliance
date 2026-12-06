@@ -1,54 +1,87 @@
 {
-  "_note": "Authored during the build, NOT from a legal source. Maps library tasks to site asset flags ('where installed' gating), fixed statutory calendar dates quoted in the spec text, and which tasks need HSEQ approval to close. Review with the compliance specialist; editable in the Library admin screen.",
+  "_note": "Authored during the build, NOT from a legal source. Maps library tasks to site asset flags ('where installed' gating), fixed statutory calendar dates quoted in the spec text, and which tasks need HSEQ approval to close. Review with the compliance specialist; editable in the Library admin screen. v0.2: gating that the pack now models as SiteSetting keys (site_facts.json) moved to config/site_fact_rules.json; asset_conditions keep only plain installed-equipment flags.",
   "asset_conditions": {
     "FS-015": "has_fdas && !fdas_monitored",
-    "FS-016": "has_accommodation_units",
     "FS-029": "has_hose_reels",
     "FS-030": "has_hose_reels",
     "FS-031": "has_fdas",
     "FS-032": "has_fdas",
     "FS-033": "has_fdas && fdas_monitored",
-    "FS-034": "has_ewis",
-    "FS-035": "has_sprinklers",
-    "FS-036": "has_hydrants",
-    "FS-037": "has_fire_pump",
     "FS-038": "has_stairwell_pressurisation",
     "FS-039": "has_smoke_exhaust",
-    "FS-040": "has_generator",
-    "FS-041": "has_lift",
     "FS-043": "has_fire_doors",
     "FS-044": "has_fire_dampers",
     "FS-069": "has_fdas",
     "FS-070": "has_fdas && fdas_monitored",
-    "FS-071": "has_sprinklers",
-    "FS-072": "has_sprinklers",
-    "FS-073": "has_sprinklers",
-    "FS-074": "has_sprinklers",
-    "FS-075": "has_fire_pump",
-    "FS-076": "has_standpipes",
-    "FS-077": "has_hydrants",
     "FS-079": "has_fire_doors",
     "FS-080": "has_generator",
-    "FS-081": "has_fixed_extinguishing",
-    "HS-039": "pre_2004_building",
     "HS-048": "has_lifting_equipment",
     "HS-049": "has_overhead_crane",
     "HS-050": "has_forklift",
     "HS-051": "has_forklift",
-    "HS-052": "has_pressure_equipment",
-    "HS-076": "has_aed"
+    "HS-076": "has_aed",
+    "HS-094": "has_forklift"
   },
   "fixed_due": {
-    "_note": "Month-day due dates stated in the spec text (all verify).",
-    "HS-084": { "month": 2, "day": 1, "window_days": 31, "note": "OSHA 300A posting window 1 Feb - 30 Apr" },
-    "HS-085": { "month": 3, "day": 2, "window_days": 30, "note": "300A electronic submission by 2 March" },
-    "HS-030": { "month": 3, "day": 1, "window_days": 60, "note": "EPCRA Tier II due 1 March" },
-    "HS-031": { "month": 7, "day": 1, "window_days": 60, "note": "TRI Form R due 1 July" },
-    "HS-028": { "month": 9, "day": 30, "window_days": 90, "note": "NPI due 30 Sep" },
-    "HS-029": { "month": 10, "day": 31, "window_days": 90, "note": "NGER due 31 Oct" }
+    "_note": "Month-day due dates stated in the spec text. FS-014 is a build placeholder.",
+    "HS-084": {
+      "month": 2,
+      "day": 1,
+      "window_days": 31,
+      "note": "OSHA 300A posting window 1 Feb - 30 Apr"
+    },
+    "HS-085": {
+      "month": 3,
+      "day": 2,
+      "window_days": 30,
+      "note": "300A electronic submission by 2 March"
+    },
+    "HS-030": {
+      "month": 3,
+      "day": 1,
+      "window_days": 60,
+      "note": "EPCRA Tier II due 1 March"
+    },
+    "HS-031": {
+      "month": 7,
+      "day": 1,
+      "window_days": 60,
+      "note": "TRI Form R due 1 July"
+    },
+    "HS-028": {
+      "month": 9,
+      "day": 30,
+      "window_days": 90,
+      "note": "NPI due 30 Sep"
+    },
+    "HS-029": {
+      "month": 10,
+      "day": 31,
+      "window_days": 90,
+      "note": "NGER due 31 Oct"
+    },
+    "FS-014": {
+      "month": 9,
+      "day": 30,
+      "window_days": 90,
+      "note": "Scheduling placeholder, not a legal date: review after the s 146N gazette average is published (after 30 June). Move to the gazette date once known."
+    }
   },
   "service_anchor_pattern": "AS 1851|NFPA|AFSS|AS/NZS 3760|AS/NZS 3017|AS 2550|AS 4991|AS/NZS 3788",
   "statutory_pattern": "\\bAct\\b|Regulation|OSHA|EPCRA|EP&A|\\b1904\\.|\\b1910\\.|CFR|Building Fire Safety",
-  "requires_approval": ["FS-001", "FS-017", "FS-018", "HS-084", "HS-085"],
-  "certificate_required": ["HS-012", "HS-052", "FS-001", "FS-017", "FS-086", "FS-087"]
+  "requires_approval": [
+    "FS-001",
+    "FS-017",
+    "FS-018",
+    "HS-084",
+    "HS-085"
+  ],
+  "certificate_required": [
+    "HS-012",
+    "HS-052",
+    "FS-001",
+    "FS-017",
+    "FS-086",
+    "FS-087"
+  ]
 }

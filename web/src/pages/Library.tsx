@@ -2,14 +2,15 @@ import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { api, post, put } from '../api';
 import { useApp } from '../main';
-import { Drawer, Verify, qs, useLoad, useRun } from '../ui';
+import { Drawer, FactBadge, Verify, freqText, qs, useLoad, useRun } from '../ui';
 
 export function Library() {
   const { module, me } = useApp();
   const [params] = useSearchParams();
   const [verifyOnly, setVerifyOnly] = useState(params.get('verify') === '1');
+  const [factOnly, setFactOnly] = useState(params.get('flag') === 'site_fact_needed');
   const [q, setQ] = useState('');
-  const [rows, reload] = useLoad<any[]>(() => api(`/api/templates?${qs({ module, verify: verifyOnly ? '1' : '' })}`), [module, verifyOnly]);
+  const [rows, reload] = useLoad<any[]>(() => api(`/api/templates?${qs({ module, verify: verifyOnly ? '1' : '', flag: factOnly ? 'site_fact_needed' : '' })}`), [module, verifyOnly, factOnly]);
   const [sel, setSel] = useState<any>(null);
   const list = (rows ?? []).filter((r) => !q || `${r.id} ${r.title} ${r.legal_ref}`.toLowerCase().includes(q.toLowerCase()));
   return (
@@ -17,6 +18,7 @@ export function Library() {
       <h1>Compliance task library</h1>
       <div className="row">
         <div className="grow"><label>Search</label><input style={{ width: '100%' }} value={q} onChange={(e) => setQ(e.target.value)} placeholder="ID, title or reference" /></div>
+        <label style={{ display: 'flex', gap: 6, alignItems: 'center' }}><input type="checkbox" checked={factOnly} onChange={(e) => setFactOnly(e.target.checked)} /> Only site-fact-driven tasks</label>
         <label style={{ display: 'flex', gap: 6, alignItems: 'center' }}><input type="checkbox" checked={verifyOnly} onChange={(e) => setVerifyOnly(e.target.checked)} /> Only ⚠ verify items</label>
       </div>
       <p className="muted small">{list.length} task(s). {me.hseq ? 'Click a row to edit (versioned) or clear a verify flag.' : 'Read-only – only the HSEQ Manager edits the library.'}</p>
@@ -25,8 +27,8 @@ export function Library() {
         <tbody>{list.map((t) => (
           <tr key={t.id} className="click" onClick={() => setSel(t)}>
             <td>{t.id}</td>
-            <td>{t.title} {t.verify_flag ? <Verify note={t.verify_note} /> : null} {t.asset_condition && <span className="badge s-Not-started" title="Only where installed">{t.asset_condition}</span>}</td>
-            <td>{t.frequency_code}</td><td className="hide-sm small">{t.legal_ref}</td><td className="hide-sm small">{t.role_code}</td><td className="hide-sm small">{t.sites.join(', ')}</td><td>{t.version}</td>
+            <td>{t.title} {t.verify_flag ? <Verify note={t.verify_note} /> : null} {t.flag === 'site_fact_needed' ? <FactBadge keys={t.site_fact_keys} /> : null} {t.asset_condition && <span className="badge s-Not-started" title="Only where installed">{t.asset_condition}</span>}</td>
+            <td>{freqText(t)}</td><td className="hide-sm small">{t.legal_ref}</td><td className="hide-sm small">{t.role_code}</td><td className="hide-sm small">{t.sites.join(', ')}</td><td>{t.version}</td>
           </tr>
         ))}</tbody>
       </table></div>

@@ -14,6 +14,7 @@ function load(db: DB, ctx: Ctx, id: number) {
   if (!canWorkInstance(ctx, i)) throw forbid('You cannot work on this task');
   assertNotAuditorWrite(ctx);
   if (i.state === 'Superseded') throw bad('Task was superseded');
+  if (i.state === 'Pending configuration') throw bad(`Site fact needed before this task can be worked: ${(i.missing_facts ?? []).join(', ')}. The HSEQ Manager sets it on the Site facts screen, or marks the task N/A.`);
   return i;
 }
 
@@ -67,7 +68,7 @@ function finalise(db: DB, userId: number, id: number) {
   const i = getInstance(db, id)!;
   db.prepare('UPDATE evidence SET locked = 1 WHERE task_instance_id = ?').run(id);
   if (i.anchor === 'service') {
-    rerollServiceTask(db, i.template_id, i.site_id, i.due_date, userId);
+    rerollServiceTask(db, i.template_id, i.site_id, i.due_date, userId, i.frequency_code);
     generateForSite(db, i.site_id, { templateId: i.template_id, userId, from: todayISO() < i.due_date ? todayISO() : i.due_date });
   }
 }

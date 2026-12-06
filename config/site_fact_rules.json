@@ -1,0 +1,241 @@
+{
+  "_note": "Authored during the build, NOT from a legal source. How SiteSetting answers (docs/seed/site_facts.json) drive generation. A task listed in site_fact_keys, setting_keys or frequency_from_site_setting stays 'Pending configuration' until every key that applies to the site is answered. off_when lists answers that make a task not applicable at that site. Review with the compliance specialist.",
+  "unanswered_values": [
+    "Not yet checked",
+    "Unknown"
+  ],
+  "setting_aliases": {
+    "fire_pump_driver": "has_fire_pump_elp"
+  },
+  "setting_keys": {
+    "FS-034": [
+      "has_ewis"
+    ],
+    "FS-035": [
+      "has_sprinklers_au"
+    ],
+    "FS-036": [
+      "has_hydrants_au"
+    ],
+    "FS-037": [
+      "has_fire_pump_au"
+    ],
+    "FS-040": [
+      "has_fire_generator"
+    ],
+    "FS-041": [
+      "has_emergency_lift"
+    ],
+    "HS-039": [
+      "has_asbestos"
+    ]
+  },
+  "options": {
+    "has_ewis": [
+      "Yes",
+      "No"
+    ],
+    "has_sprinklers_au": [
+      "Yes",
+      "No"
+    ],
+    "has_hydrants_au": [
+      "Yes",
+      "No"
+    ],
+    "has_fire_pump_au": [
+      "Yes — diesel",
+      "Yes — electric",
+      "Yes — both",
+      "No"
+    ],
+    "has_fire_generator": [
+      "Yes",
+      "No"
+    ],
+    "has_emergency_lift": [
+      "Yes",
+      "No"
+    ],
+    "has_asbestos": [
+      "Yes — present or presumed",
+      "No — confirmed asbestos-free"
+    ],
+    "has_fire_pump_elp": [
+      "No fire pump",
+      "Yes — diesel driver",
+      "Yes — electric driver"
+    ],
+    "alarm_supervised": [
+      "No — not supervised",
+      "Yes — supervised (1910.165(d)(4))"
+    ],
+    "electrical_environment": [
+      "Construction / demolition",
+      "Factory / workshop / manufacture",
+      "Office / low-risk"
+    ]
+  },
+  "off_when": {
+    "FS-016": {
+      "has_accommodation_sou": [
+        "No"
+      ]
+    },
+    "FS-023": {
+      "dfes_monitored_alarm": [
+        "Not monitored"
+      ]
+    },
+    "FS-034": {
+      "has_ewis": [
+        "No"
+      ]
+    },
+    "FS-035": {
+      "has_sprinklers_au": [
+        "No"
+      ]
+    },
+    "FS-036": {
+      "has_hydrants_au": [
+        "No"
+      ]
+    },
+    "FS-037": {
+      "has_fire_pump_au": [
+        "No"
+      ]
+    },
+    "FS-040": {
+      "has_fire_generator": [
+        "No"
+      ]
+    },
+    "FS-041": {
+      "has_emergency_lift": [
+        "No"
+      ]
+    },
+    "FS-057": {
+      "pre_incident_plan_required": [
+        "Not required"
+      ]
+    },
+    "FS-071": {
+      "has_sprinklers": [
+        "No"
+      ]
+    },
+    "FS-072": {
+      "has_sprinklers": [
+        "No"
+      ]
+    },
+    "FS-073": {
+      "has_sprinklers": [
+        "No"
+      ]
+    },
+    "FS-074": {
+      "has_sprinklers": [
+        "No"
+      ]
+    },
+    "FS-076": {
+      "has_standpipe": [
+        "No"
+      ]
+    },
+    "FS-077": {
+      "has_private_hydrants": [
+        "No"
+      ]
+    },
+    "FS-081": {
+      "fixed_extinguishing_systems": [
+        "None"
+      ]
+    },
+    "HS-026": {
+      "tpdes_status": [
+        "Not applicable"
+      ]
+    },
+    "HS-028": {
+      "npi_thresholds_met": [
+        "No"
+      ]
+    },
+    "HS-029": {
+      "nger_thresholds_met": [
+        "Below thresholds"
+      ]
+    },
+    "HS-031": {
+      "tri_thresholds_met": [
+        "No"
+      ]
+    },
+    "HS-032": {
+      "env_licence_or_conditioned_emp": [
+        "No licence and no conditioned EMP"
+      ]
+    },
+    "HS-039": {
+      "has_asbestos": [
+        "No — confirmed asbestos-free"
+      ]
+    },
+    "HS-070": {
+      "ceramic_fibre_materials": [
+        "Not used"
+      ]
+    },
+    "HS-077": {
+      "bbp_occupational_exposure": [
+        "No occupational exposure"
+      ]
+    },
+    "HS-085": {
+      "elp_peak_employment": [
+        "Fewer than 20"
+      ]
+    }
+  },
+  "frequency_maps": {
+    "_note": "Answer -> cadences to generate. [] = no instance from this row (reason shown).",
+    "electrical_environment": {
+      "Construction / demolition": [
+        "3M"
+      ],
+      "Factory / workshop / manufacture": [
+        "6M"
+      ],
+      "Office / low-risk": [
+        "5Y"
+      ]
+    },
+    "has_fire_pump_elp": {
+      "Yes — diesel driver": [
+        "W",
+        "A"
+      ],
+      "Yes — electric driver": [
+        "M",
+        "A"
+      ],
+      "No fire pump": []
+    },
+    "alarm_supervised": {
+      "No — not supervised": [
+        "2M"
+      ],
+      "Yes — supervised (1910.165(d)(4))": []
+    }
+  },
+  "empty_cadence_reason": {
+    "alarm_supervised": "Supervised system: no default OSHA interval. Follow the adopted NFPA 72 schedule (FS-069 / FS-070).",
+    "has_fire_pump_elp": "No fire pump at the site."
+  }
+}

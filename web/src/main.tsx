@@ -10,6 +10,7 @@ import { Inspections, InspectionRunner } from './pages/Inspections';
 import { Actions } from './pages/Actions';
 import { Library } from './pages/Library';
 import { Sites } from './pages/Sites';
+import { SiteFacts } from './pages/SiteFacts';
 import { Admin } from './pages/Admin';
 
 export interface Me { user: { id: number; name: string; email: string }; roles: { site_id: string; role_code: string }[]; hseq: boolean; sites: string[] }
@@ -68,6 +69,7 @@ function Shell() {
           <NavLink to="/actions">Actions</NavLink>
           <NavLink to="/library">Library</NavLink>
           <NavLink to="/sites">Sites</NavLink>
+          <NavLink to="/site-facts">Site facts</NavLink>
           {canAudit && <NavLink to="/admin">Admin</NavLink>}
         </nav>
         <div className="right">
@@ -91,6 +93,7 @@ function Shell() {
         <Route path="/actions" element={<Actions />} />
         <Route path="/library" element={<Library />} />
         <Route path="/sites" element={<Sites />} />
+        <Route path="/site-facts" element={<SiteFacts />} />
         <Route path="/admin" element={<Admin />} />
       </Routes>
     </AppCtx.Provider>

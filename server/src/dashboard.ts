@@ -4,6 +4,7 @@ import { listInstances, type InstanceFilter, type InstanceView } from './schedul
 import { listActions, slaDays } from './actions.js';
 import { addDays, diffDays, todayISO, addMonths, ymd } from './dates.js';
 import { visibleSites, type Ctx } from './access.js';
+import { unansweredCount } from './sitefacts.js';
 
 export function thresholds(db: DB) {
   return getSetting(db, 'traffic_lights', { green: 95, amber: 85 });
@@ -16,7 +17,8 @@ export function light(db: DB, pct: number | null) {
 
 function kpis(db: DB, items: InstanceView[], today: string) {
   // due to date = due before today (a task due today is not late yet); done early counts as on time
-  const due = items.filter((i) => (i.due_date < today || i.state === 'Done') && !['Not applicable', 'Superseded'].includes(i.state));
+  // Pending configuration (site fact unanswered) is excluded until the fact is set or the task is marked N/A
+  const due = items.filter((i) => (i.due_date < today || i.state === 'Done') && !['Not applicable', 'Superseded', 'Pending configuration'].includes(i.state));
   const doneOnTime = due.filter((i) => i.state === 'Done' && (i.completed_on ?? '') <= i.due_date).length;
   const overdue = items.filter((i) => i.status === 'Overdue');
   const done = items.filter((i) => i.state === 'Done');
@@ -29,7 +31,8 @@ function kpis(db: DB, items: InstanceView[], today: string) {
     done_on_time: doneOnTime,
     overdue: overdue.length,
     escalated: overdue.filter((i) => i.escalated).length,
-    due_next_30: items.filter((i) => i.due_date > today && i.due_date <= addDays(today, 30) && !['Done', 'Not applicable'].includes(i.state)).length,
+    due_next_30: items.filter((i) => i.due_date > today && i.due_date <= addDays(today, 30) && !['Done', 'Not applicable', 'Pending configuration'].includes(i.state)).length,
+    pending_configuration: items.filter((i) => i.state === 'Pending configuration').length,
     mean_days_overdue: overdue.length ? Math.round((overdue.reduce((s, i) => s + diffDays(today, i.due_date), 0) / overdue.length) * 10) / 10 : 0,
     evidence_completeness_pct: done.length ? Math.round((evidenceComplete / done.length) * 1000) / 10 : null,
     awaiting_approval: items.filter((i) => i.state === 'Awaiting approval').length,
@@ -67,6 +70,8 @@ export function dashboard(db: DB, ctx: Ctx, f: { site?: string; module?: string 
     by_site: bySite,
     by_jurisdiction: juris,
     verify_count: verifyCount,
+    site_facts_needed: unansweredCount(db, sites),
+    site_fact_tasks: (db.prepare(`SELECT COUNT(*) AS n FROM task_template WHERE flag = 'site_fact_needed' AND active = 1 ${f.module ? 'AND module = ?' : ''}`).get(...(f.module ? [f.module] : [])) as { n: number }).n,
     actions: {
       open_by_priority: Object.fromEntries(['Critical', 'High', 'Medium', 'Low'].map((p) => [p, openActions.filter((a) => a.priority === p).length])),
       open_overdue: openActions.filter((a) => a.due_date < today).length,
@@ -94,7 +99,7 @@ export function dashboard(db: DB, ctx: Ctx, f: { site?: string; module?: string 
   };
 }
 
-const RANK: Record<string, number> = { Overdue: 7, 'Awaiting evidence': 6, 'Due soon': 5, 'Awaiting approval': 4, 'In progress': 3, Open: 2, 'Not started': 1, Done: 0, 'Not applicable': -1 };
+const RANK: Record<string, number> = { Overdue: 7, 'Pending configuration': 6.5, 'Awaiting evidence': 6, 'Due soon': 5, 'Awaiting approval': 4, 'In progress': 3, Open: 2, 'Not started': 1, Done: 0, 'Not applicable': -1 };
 
 /** Year grid: rows = templates (grouped by category), columns = 12 months, cell = worst status in that month. */
 export function yearGrid(db: DB, ctx: Ctx, f: InstanceFilter & { startYear?: number; startMonth?: number }, today = todayISO()) {
@@ -106,7 +111,7 @@ export function yearGrid(db: DB, ctx: Ctx, f: InstanceFilter & { startYear?: num
   const months = Array.from({ length: 12 }, (_, k) => addMonths(from, k).slice(0, 7));
   const rows = new Map<string, any>();
   for (const i of items) {
-    if (!rows.has(i.template_id)) rows.set(i.template_id, { template_id: i.template_id, title: i.title, category: i.category, module: i.module, frequency: i.frequency_code, role: i.role_code, statutory: i.statutory, verify: i.verify_flag, cells: {} as Record<string, any> });
+    if (!rows.has(i.template_id)) rows.set(i.template_id, { template_id: i.template_id, title: i.title, category: i.category, module: i.module, frequency: [i.base_frequency, ...JSON.parse(i.additional_intervals || '[]')].join(' +'), from_setting: i.frequency_from_site_setting, flag: i.flag, site_fact_keys: JSON.parse(i.site_fact_keys || '[]'), role: i.role_code, statutory: i.statutory, verify: i.verify_flag, cells: {} as Record<string, any> });
     const row = rows.get(i.template_id);
     const m = i.due_date.slice(0, 7);
     const cell = (row.cells[m] ??= { count: 0, status: 'Done', done: 0, ids: [] as number[], sites: [] as string[] });

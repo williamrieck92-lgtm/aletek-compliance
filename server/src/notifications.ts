@@ -139,10 +139,12 @@ export function weeklySummary(db: DB, today = todayISO()) {
   const all = listInstances(db, null, {}, today);
   const overdue = all.filter((i) => i.status === 'Overdue');
   const verify = (db.prepare('SELECT COUNT(*) AS n FROM task_template WHERE verify_flag = 1').get() as { n: number }).n;
+  const facts = (db.prepare("SELECT COUNT(*) AS n FROM site_setting WHERE value IS NULL OR TRIM(value) = ''").get() as { n: number }).n;
+  const pending = all.filter((i) => i.state === 'Pending configuration').length;
   const openActions = (db.prepare("SELECT COUNT(*) AS n FROM action WHERE status <> 'Verified'").get() as { n: number }).n;
   const bySite = new Map<string, number>();
   for (const i of overdue) bySite.set(i.site_id, (bySite.get(i.site_id) ?? 0) + 1);
-  const body = `Overdue tasks: ${overdue.length} (${[...bySite].map(([s, n]) => `${s} ${n}`).join(', ') || 'none'}); open actions: ${openActions}; unverified legal references: ${verify}.`;
+  const body = `Overdue tasks: ${overdue.length} (${[...bySite].map(([s, n]) => `${s} ${n}`).join(', ') || 'none'}); open actions: ${openActions}; unverified legal references: ${verify}; site facts unanswered: ${facts} (${pending} tasks pending configuration).`;
   notifyHSEQ(db, 'weekly_summary', `weekly:${isoWeek(today)}`, `Weekly compliance summary ${isoWeek(today)}`, body);
   return body;
 }

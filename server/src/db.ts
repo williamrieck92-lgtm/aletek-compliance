@@ -57,6 +57,11 @@ CREATE TABLE IF NOT EXISTS task_template (
   statutory INTEGER NOT NULL DEFAULT 0,
   requires_approval INTEGER NOT NULL DEFAULT 0,
   aims_doc_ref TEXT,
+  additional_intervals TEXT NOT NULL DEFAULT '[]', -- JSON array of extra frequency codes, each generated as its own series
+  frequency_from_site_setting TEXT,   -- SiteSetting key whose answer picks the cadence (config/site_fact_rules.json frequency_maps)
+  flag TEXT NOT NULL DEFAULT '' CHECK (flag IN ('', 'site_fact_needed', 'verify')),
+  site_fact_keys TEXT NOT NULL DEFAULT '[]', -- JSON array of SiteSetting keys this task depends on
+  notes TEXT,
   verify_flag INTEGER NOT NULL DEFAULT 0,
   verify_note TEXT,
   verified_by INTEGER REFERENCES app_user(id),
@@ -93,8 +98,10 @@ CREATE TABLE IF NOT EXISTS task_instance (
   due_date TEXT NOT NULL,
   window_open_date TEXT NOT NULL,
   assigned_to INTEGER REFERENCES app_user(id),
-  -- workflow state; date-derived states (Not started/Open/Due soon/Overdue) are computed on read
-  state TEXT NOT NULL DEFAULT 'Planned' CHECK (state IN ('Planned','In progress','Awaiting approval','Done','Not applicable','Superseded')),
+  cadence TEXT,                       -- frequency of this series when it differs from the template's base frequency
+  -- workflow state; date-derived states (Not started/Open/Due soon/Overdue) are computed on read.
+  -- 'Pending configuration' = a required site fact is unanswered; excluded from compliance %.
+  state TEXT NOT NULL DEFAULT 'Planned' CHECK (state IN ('Pending configuration','Planned','In progress','Awaiting approval','Done','Not applicable','Superseded')),
   completed_on TEXT,
   completed_by INTEGER REFERENCES app_user(id),
   result TEXT CHECK (result IN ('Pass','Fail','N/A')),
@@ -109,6 +116,28 @@ CREATE TABLE IF NOT EXISTS task_instance (
 CREATE UNIQUE INDEX IF NOT EXISTS ux_instance_period
   ON task_instance(template_id, site_id, period_label) WHERE state <> 'Superseded';
 CREATE INDEX IF NOT EXISTS ix_instance_site_due ON task_instance(site_id, due_date);
+
+-- Site-fact catalogue (docs/seed/site_facts.json + config/site_fact_rules.json)
+CREATE TABLE IF NOT EXISTS site_fact_def (
+  key TEXT PRIMARY KEY,
+  kind TEXT NOT NULL CHECK (kind IN ('site_fact','setting')),
+  question TEXT NOT NULL,
+  options TEXT NOT NULL DEFAULT '[]',  -- JSON; [] = free text
+  sites TEXT NOT NULL,                 -- JSON array of site ids the question applies to
+  tasks TEXT NOT NULL DEFAULT '[]',
+  notes TEXT
+);
+
+-- SiteSetting: one answer per site and key. value NULL = not answered yet. Set by HSEQ (or nominated admin) with a source.
+CREATE TABLE IF NOT EXISTS site_setting (
+  site_id TEXT NOT NULL REFERENCES site(id),
+  key TEXT NOT NULL REFERENCES site_fact_def(key),
+  value TEXT,
+  source TEXT,
+  answered_on TEXT,
+  answered_by INTEGER REFERENCES app_user(id),
+  PRIMARY KEY (site_id, key)
+);
 
 CREATE TABLE IF NOT EXISTS asset (
   id INTEGER PRIMARY KEY AUTOINCREMENT,

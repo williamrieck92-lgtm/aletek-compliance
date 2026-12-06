@@ -3,14 +3,19 @@ import path from 'node:path';
 import type { DB } from './db.js';
 import { tx } from './db.js';
 import { FREQUENCIES } from './recurrence.js';
+import { seedFactCatalogue } from './sitefacts.js';
 
 export const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const readJson = (p: string) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 
 interface SeedTask {
   id: string; category: string; title: string; frequency: string; legal_ref: string;
-  role: string; evidence: string; sites: string | string[]; verify: string | boolean;
+  role: string; evidence: string; sites: string | string[];
+  additional_intervals?: string; flag?: '' | 'site_fact_needed' | 'verify'; site_fact_keys?: string;
+  frequency_from_site_setting?: string; notes?: string; active?: string | boolean;
 }
+
+const csv = (s: string | string[] | undefined) => (Array.isArray(s) ? s : (s ?? '').split(',')).map((x) => x.trim()).filter(Boolean);
 
 export const DEMO_USERS: { name: string; email: string; guest?: boolean; roles: [string, string][] }[] = [
   { name: 'William Rieck', email: 'hseq.manager@example.com', roles: [['*', 'HSEQ_MANAGER']] },
@@ -27,9 +32,6 @@ export const DEMO_USERS: { name: string; email: string; guest?: boolean; roles: 
   { name: 'Executive Viewer', email: 'exec.viewer@example.com', roles: [['*', 'VIEWER']] },
 ];
 
-function parseSites(s: string | string[]): string[] {
-  return (Array.isArray(s) ? s : s.split(',')).map((x) => x.trim()).filter(Boolean);
-}
 
 export function seedAll(db: DB, opts: { demoUsers?: boolean } = {}) {
   const sites = readJson('docs/seed/sites.json') as any[];
@@ -37,6 +39,7 @@ export function seedAll(db: DB, opts: { demoUsers?: boolean } = {}) {
   const rules = readJson('config/template_rules.json');
   const fire = readJson('docs/seed/fire_tasks.json') as SeedTask[];
   const hse = readJson('docs/seed/hse_tasks.json') as SeedTask[];
+  const facts = readJson('docs/seed/site_facts.json');
   const serviceRe = new RegExp(rules.service_anchor_pattern);
   const statutoryRe = new RegExp(rules.statutory_pattern);
 
@@ -52,22 +55,27 @@ export function seedAll(db: DB, opts: { demoUsers?: boolean } = {}) {
         o.timezone ?? 'UTC', o.compliance_year_start_month ?? 1, JSON.stringify({ ...(s.asset_flags ?? {}), ...(o.asset_flags ?? {}) }),
         o.onboarding_complete ? 1 : 0);
     }
+    seedFactCatalogue(db, facts, sites);
 
     const insT = db.prepare(`INSERT OR IGNORE INTO task_template(id, module, category, title, frequency_code, legal_ref, role_code,
       evidence_required, evidence_min_files, certificate_required, sites, asset_condition, anchor, fixed_month, fixed_day, fixed_window_days,
-      statutory, requires_approval, verify_flag, verify_note, version, last_reviewed_on)
-      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1,?)`);
+      statutory, requires_approval, verify_flag, verify_note, version, last_reviewed_on,
+      additional_intervals, frequency_from_site_setting, flag, site_fact_keys, notes, active)
+      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1,?,?,?,?,?,?,?)`);
     let count = 0;
     for (const [module, list] of [['fire', fire], ['hse', hse]] as const) {
       for (const t of list) {
         const fixed = rules.fixed_due[t.id];
         const anchor = fixed ? 'fixed' : serviceRe.test(t.legal_ref + ' ' + t.title) ? 'service' : 'calendar';
-        const verify = typeof t.verify === 'string' ? t.verify.trim() : t.verify ? 'Verify' : '';
+        for (const c of [t.frequency, ...csv(t.additional_intervals)]) if (!(c in FREQUENCIES)) throw new Error(`${t.id}: unknown frequency ${c}`);
+        const flag = t.flag ?? '';
         const r = insT.run(t.id, module, t.category, t.title, t.frequency, t.legal_ref, t.role, t.evidence,
-          t.frequency === 'EVENT' ? 0 : 1, rules.certificate_required.includes(t.id) ? 1 : 0, JSON.stringify(parseSites(t.sites)),
+          t.frequency === 'EVENT' ? 0 : 1, rules.certificate_required.includes(t.id) ? 1 : 0, JSON.stringify(csv(t.sites)),
           rules.asset_conditions[t.id] ?? null, anchor, fixed?.month ?? null, fixed?.day ?? null, fixed?.window_days ?? null,
-          statutoryRe.test(t.legal_ref) ? 1 : 0, rules.requires_approval.includes(t.id) ? 1 : 0, verify ? 1 : 0, verify || null,
-          '2026-12-06');
+          statutoryRe.test(t.legal_ref) ? 1 : 0, rules.requires_approval.includes(t.id) ? 1 : 0, flag === 'verify' ? 1 : 0,
+          flag === 'verify' ? t.notes || 'Verify' : null, '2026-12-06',
+          JSON.stringify(csv(t.additional_intervals)), t.frequency_from_site_setting || null, flag, JSON.stringify(csv(t.site_fact_keys)),
+          t.notes || null, String(t.active ?? 'true') === 'false' ? 0 : 1);
         count += Number(r.changes);
       }
     }

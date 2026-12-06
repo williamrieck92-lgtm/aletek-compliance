@@ -1,32 +1,33 @@
 # Build notes – acceptance results, assumptions, open items
 
 Build date 6 Dec 2026. Covers both specs (one app, two modules), phases 0–5 in a first cut. Phase 6 (go-live) is yours.
+Updated the same day to **pack v0.2** (Compliance Watch review): 88 fire + 95 HSE tasks, site facts instead of verify flags, extra intervals, new frequency codes. What changed in the build is at the end.
 
 ## Acceptance criteria
 
-Automated tests: `npm test` → 38 passed (`server/test/phase1.test.ts`, `server/test/phase2to5.test.ts`).
+Automated tests: `npm test` → 49 passed (`server/test/phase1.test.ts`, `server/test/phase2to5.test.ts`, `server/test/v02_sitefacts.test.ts`).
 
 | # | Criterion | Result | How it was checked |
 |---|---|---|---|
-| 1 | 8 sites with tags and asset flags; library loads 87 fire / 93 HSE | Pass | Test AC1 |
-| 2 | Generate year: right frequency, anchor, due date; no duplicates on re-run | Pass | Test AC2 (monthly, quarterly, weekly, annual AU vs US, fixed statutory, service roll and re-roll, re-run) |
-| 3 | Not in site list or asset flag off → never appears | Pass | Test AC3 across all 8 sites |
+| 1 | 8 sites with tags and asset flags; library loads 88 fire / 95 HSE and the site-fact catalogue | Pass | Tests AC1 and "v0.2 seed" |
+| 2 | Generate year: right frequency, anchor, due date; no duplicates on re-run | Pass | Test AC2 (monthly, quarterly, weekly, annual AU vs US, fixed statutory, service roll and re-roll, re-run) plus v0.2 tests for additional intervals (FS-035, FS-036, HS-058), site-setting frequencies (HS-057, FS-075, FS-068) and 2M/2Y/10Y |
+| 3 | Not in site list or asset flag off → never appears | Pass | Test AC3 across all 8 sites; site-fact "off" answers tested in v0.2 tests |
 | 4 | Overdue the day after due; statutory dates need a reason; escalation after 7 days | Pass | Test AC4 |
 | 5 | No Done without minimum evidence; certificate expiry + 60/30-day reminders | Pass | Test AC5 |
 | 6 | Fail / No raises action with owner, priority, due; closure needs evidence + independent verifier | Pass | Test AC6 (plus repeat finding) |
 | 7 | Scoring reproduces 42/45 and 145/145 | Pass | Test AC7 using the example data as fixtures |
-| 8 | Year grid filters; 600+ instances < 2 s | Pass | Test AC8 (server); browser: 5,045 instances rendered in ~0.2 s |
+| 8 | Year grid filters; 600+ instances < 2 s | Pass | Test AC8 (server); browser: 4,930 instances rendered in ~0.25 s |
 | 9 | Excel and PDF exports | Pass | Test AC9; PDF rendered via Chromium (180 KB for the Bundaberg report) |
 | 10 | Graph email for due soon, overdue, escalation; daily digest | Pass with mock | Test AC10 uses a mocked Graph endpoint. Not tested against a real tenant. |
 | 11 | Roles enforced; audit log | Pass | Test AC11 + browser check (ELP supervisor sees only ELP) |
-| 12 | Verify badge; only HSEQ clears, with source | Pass | Test AC12 |
+| 12 | Site-fact-needed tasks show an amber badge, are driven by SiteSetting values, and don't count in compliance % until answered; only HSEQ or a nominated admin sets a fact, with the source | Pass | Tests "AC12 site facts drive tasks" (incl. HTTP) + browser: answer BDG occupier on the Site facts screen, FS-001 moves from Pending configuration to Planned |
 | 13 | Mobile camera upload; Edge/Chrome/Safari | Partly | Checked in Chromium desktop and iPhone 13 emulation. Not tested on real Safari/Edge or a real phone camera. |
 
 ## Things I had to decide (please review)
 
 These live in `config/template_rules.json` and `config/sites_onboarding.json` so they're easy to change. None of them is a legal reference.
 
-1. **Asset gating.** The seed has no asset conditions, so I mapped 36 "where installed" tasks to flags (sprinklers, hydrants, FDAS, lift, forklift, crane…). All sites start with flags off except Bundaberg (FDAS, monitored, hose reels, hydrants – from the FCFC000073 answers) and Mackay (forklift – from the 2026 HSE audit). Until each site's asset survey is done, those tasks won't schedule.
+1. **Asset gating.** The seed has no asset conditions, so I mapped 36 "where installed" tasks to flags (sprinklers, hydrants, FDAS, lift, forklift, crane…). All sites start with flags off except Bundaberg (FDAS, monitored, hose reels – from the FCFC000073 answers; hydrants are now a site fact, see v0.2 item 7) and Mackay (forklift – from the 2026 HSE audit). Until each site's asset survey is done, those tasks won't schedule.
 2. **Statutory flag** (locks due dates, drives escalation) is set by pattern: the legal ref mentions an Act, Regulation, OSHA, EPCRA, EP&A, 1904/1910, CFR or the Qld BFSR. That catches some you may not want locked (e.g. toolbox meetings under "WHS Act consultation duty"). Untick in the library where it's wrong.
 3. **Service anchor** (roll from last completion) is set where the ref cites AS 1851, NFPA, AS/NZS 3760, AS/NZS 3017, AS 2550, AS 4991, AS/NZS 3788, or the title mentions AFSS. Load each site's last service dates through `PUT /api/baselines` (or I can add a screen) so the first due dates are right; without history they fall due at the end of the current period.
 4. **First due date with no history** = end of the current period: month end, quarter end, half-year end, and for annual and multi-year tasks the end of the site's compliance year (AU 30 June, US 31 Dec).
@@ -48,3 +49,30 @@ These live in `config/template_rules.json` and `config/sites_onboarding.json` so
 - **Drag-to-move** in the year grid isn't there; due dates move from the task panel (reason required for statutory).
 - Hosting (Azure App Service), backups, load test and accessibility audit are Phase 5/6 work.
 - Retention: nothing is hard-deleted (evidence withdraw = superseded; audit log append-only). Retention periods themselves still need confirming (verify list).
+
+## Pack v0.2 update (6 Dec 2026)
+
+**What changed in the app**
+
+- `docs/` now holds the v0.2 pack (specs, seeds, `SITE_FACTS_NEEDED.md`, `VERIFY_RESULTS.md`, `seed/site_facts.json`). The two extracted checklists and these notes are kept.
+- **Site facts (SiteSetting).** New tables `site_fact_def` (catalogue) and `site_setting` (one answer per site and key, with source, who and when). Screen: *Site facts*. API: `GET /api/site-facts`, `PUT /api/site-facts/:site/:key {value, source}`, which regenerates the site's schedule straight away. Every answer is in the audit log.
+- **Who can answer:** HSEQ Manager, or a user given the new `SITE_FACT_ADMIN` role at that site (or `*`). That's the "nominated admin" in the spec.
+- **Pending configuration.** While any fact a task depends on is unanswered at a site, the task gets one placeholder instance at its first due date: amber badge listing the missing keys, can't be started or completed, never goes Overdue, and is left out of compliance %, overdue counts and due-next-30. HSEQ can still mark it N/A. When the fact is answered, the placeholder is superseded and the real series is generated.
+- **Frequencies** 2M, 3M, 2Y and 10Y added. **additional_intervals** generate as separate series (own period labels, own service roll), so FS-035 runs monthly, 6-monthly, yearly and 5-yearly at once.
+- **frequency_from_site_setting** reads the answer and a frequency map. Change the answer and untouched instances of the old cadence are retired and the new cadence is planned.
+- Dashboard: "Site facts needed" (unanswered site/question pairs) and "tasks pending configuration" replace the verify count. The verify count card only shows if a verify flag is raised again.
+- Library shows the flag, site-fact keys, extra intervals and the pack's compliance notes. Excel library sheet has the new columns; instance sheet shows the series frequency and missing facts.
+- Fixed while testing: `npm run seed -- --demo` didn't pass `--demo` through to the server workspace, so the example audits weren't loaded. An empty `TODAY` env var no longer breaks dates.
+
+**Decisions to review** (all in `config/site_fact_rules.json`, build-authored, not legal sources)
+
+1. **Answers that switch a task off** (`off_when`), e.g. FS-016 when there are no sole-occupancy units, HS-029 when NGER thresholds are not met, HS-085 when ELP peak employment is under 20, FS-068 when the alarm is supervised. I only did this where the answer plainly removes the duty. Everything else stays on once answered, and HSEQ marks it N/A if needed (FS-007 Fire Safety Adviser is an example: the app doesn't work out "high occupancy" from class and headcount).
+2. **Frequency maps.** HS-057: Construction / demolition → 3M, Factory / workshop / manufacture → 6M, Office / low-risk → 5Y (the pack's "typical" values). FS-075: diesel → weekly + annual flow, electric → monthly + annual flow, no pump → no task. FS-068: not supervised → every 2 months; supervised → no task from this row, follow the NFPA 72 schedule in FS-069/FS-070. An answer with no mapping keeps the task pending rather than guessing.
+3. **Options** for the 10 related settings (the catalogue has none): Yes/No, plus the three above. `fire_pump_driver` (the key on FS-075) is read from `has_fire_pump_elp`, which asks the same question.
+4. **"Not yet checked" and "Unknown"** count as unanswered, so those tasks stay pending.
+5. **FS-014** (s 146N unwanted alarms) now falls due 30 Sep each year as a placeholder for "after the gazette is published". Change it to the real gazette date once known.
+6. **Asset flags vs site facts.** Where the pack now has a site fact or related setting (sprinklers, hydrants, pumps, EWIS, standby generator, emergency lift, asbestos, accommodation units, standpipes, private hydrants, fixed systems, pressure equipment), the old asset flag is gone and the fact drives it. Plain equipment flags (FDAS, hose reels, doors, dampers, forklifts, cranes, AED…) stay on the Sites screen.
+7. **Bundaberg hydrants.** The FCFC000073 audit answered hydrants Yes, but I haven't pre-filled `has_hydrants_au`: the spec says only HSEQ sets facts, with a source. FS-036 at BDG is pending until you answer it (cite the audit).
+8. **Company-level facts** (`nger_thresholds_met`, `osha_300a_certifier`) are answered per site as the catalogue lists them. If you'd rather answer once for the company, that's a small change.
+
+**Out of the box:** 135 unanswered site/question pairs and 136 pending task placeholders across the 8 sites (134 and 135 after the browser test answers the BDG occupier). Work through the Site facts screen site by site; the schedule fills in as you go.

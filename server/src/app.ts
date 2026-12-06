@@ -12,6 +12,7 @@ import { approveTask, changeDueDate, completeTask, createEventTask, evidenceProb
 import { addEvidence, listEvidence, localStorage, MAX_FILE_BYTES, withdrawEvidence, type Storage } from './evidence.js';
 import { createAction, getAction, listActions, updateAction, slaDays } from './actions.js';
 import { answerQuestion, completeInspection, createInspection, getInspection, listInspections, raiseQuestionAction } from './inspections.js';
+import { listSiteFacts, setSiteFact } from './sitefacts.js';
 import { clearVerify, updateSite, createSite, createUser, listTemplates, listUsers, setBaseline, setRoles, templateVersions, updateTemplate } from './library.js';
 import { dashboard, yearGrid } from './dashboard.js';
 import { excelWorkbook, htmlToPdf, inspectionHtml } from './exports.js';
@@ -109,8 +110,17 @@ export function createApp(db: DB, opts: AppOptions = {}) {
   app.post('/api/generate-all', wrap((req) => { requireHSEQ(req.ctx); return visibleSites(db, req.ctx).map((s) => generateForSite(db, s, { from: req.body?.from, userId: req.ctx.user.id })); }));
   app.put('/api/baselines', wrap((req) => { setBaseline(db, req.ctx, req.body.template_id, req.body.site_id, req.body.last_completed_on); return { ok: true }; }));
 
+  // ---- site facts (SiteSetting) ----
+  app.get('/api/site-facts', wrap((req) => listSiteFacts(db, req.ctx, { site: q(req, 'site'), unanswered: q(req, 'unanswered') === '1' })));
+  app.put('/api/site-facts/:site/:key', wrap((req) => {
+    const site = String(req.params.site);
+    const row = setSiteFact(db, req.ctx, site, String(req.params.key), req.body?.value ?? null, req.body?.source);
+    const gen = generateForSite(db, site, { userId: req.ctx.user.id });
+    return { setting: row, generate: gen };
+  }));
+
   // ---- library ----
-  app.get('/api/templates', wrap((req) => listTemplates(db, { module: q(req, 'module'), verify: q(req, 'verify') })));
+  app.get('/api/templates', wrap((req) => listTemplates(db, { module: q(req, 'module'), verify: q(req, 'verify'), flag: q(req, 'flag') })));
   app.put('/api/templates/:id', wrap((req) => updateTemplate(db, req.ctx, String(req.params.id), req.body)));
   app.post('/api/templates/:id/clear-verify', wrap((req) => clearVerify(db, req.ctx, String(req.params.id), req.body.source)));
   app.get('/api/templates/:id/versions', wrap((req) => templateVersions(db, String(req.params.id))));

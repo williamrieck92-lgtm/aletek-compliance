@@ -49,6 +49,9 @@ table.t tr.click:hover { background: #f4f8fd; cursor: pointer; }
 .s-Not-started, .s-Not-applicable, .light-grey, .s-Superseded { background: var(--grey-bg); color: var(--muted); }
 .s-Awaiting-approval { background: var(--purple-bg); color: #5b2a91; }
 .verify { background: #ffb300; color: #3d2a00; }
+.fact, .s-Pending-configuration { background: #ffd27a; color: #4a3000; }
+a.fact { text-decoration: none; }
+.fact-row td { background: #fffaf0; }
 .juris { background: #e8eaf6; color: #283593; }
 .p-Critical, .p-High { background: var(--red-bg); color: var(--red); }
 .p-Medium { background: var(--amber-bg); color: var(--amber); }
