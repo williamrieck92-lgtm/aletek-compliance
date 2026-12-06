@@ -10,6 +10,9 @@ create table if not exists public.sync_state (
   db_path    text not null
 );
 alter table public.sync_state enable row level security;
+-- Newer projects don't grant table access to API roles by default: signed-in users only (never anon).
+revoke all on public.sync_state from anon;
+grant select, insert, update on public.sync_state to authenticated;
 
 drop policy if exists "sync_state own select" on public.sync_state;
 drop policy if exists "sync_state own insert" on public.sync_state;
