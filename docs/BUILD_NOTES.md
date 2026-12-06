@@ -132,3 +132,7 @@ You asked for a tool that runs on its own, needs no login, is yours only, and ru
 2. Run an inspection with camera and library photos; view the report; Print → Save to Files as PDF.
 3. Airplane mode, close the app fully, reopen from the icon: it should open with your data.
 4. Backup → Save to Files. On the second device: install, open, *Restore from a backup file*, pick it from Files.
+
+## Aletek branding (6 Dec 2026)
+
+Matched to www.aletek.com.au: charcoal `#1a1819` header with the reversed "ALETEK | Built to Protect" logo, red `#e30414` buttons and accents (hover `#cf0412`), light `#f9f9f9` background, grey `#5c5c5c` secondary text, Montserrat (bundled in the app so it works offline). Home-screen icon is the Aletek mark on charcoal. Inspection reports carry the logo band and charcoal/red section headers; the Excel export has charcoal header rows. Logo and icon files were taken from the website (`web/public/aletek-logo.png`, icons); swap in master artwork from marketing if you have it. Status colours (overdue red, due-soon amber, done green) are unchanged so status reads the same as before.

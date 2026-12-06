@@ -8,14 +8,15 @@ import { yearGrid } from './dashboard.js';
 import { getInspection } from './inspections.js';
 import { formatScore } from './scoring.js';
 import { todayISO } from './dates.js';
+import { BRAND, LOGO_DATA_URL } from './brand.js';
 
 const STATUS_FILL: Record<string, string> = { Overdue: 'FFF4B6B6', 'Due soon': 'FFFFE08A', Done: 'FFB8E0C2', Open: 'FFDCE8F7', 'In progress': 'FFDCE8F7', 'Awaiting evidence': 'FFFFE08A', 'Awaiting approval': 'FFE5D4F5', 'Not started': 'FFF2F2F2', 'Pending configuration': 'FFFFD27A' };
 
 function sheet(wb: ExcelJS.Workbook, name: string, columns: { header: string; key: string; width?: number }[], rows: any[]) {
   const ws = wb.addWorksheet(name, { views: [{ state: 'frozen', ySplit: 1 }] });
   ws.columns = columns.map((c) => ({ ...c, width: c.width ?? 16 }));
-  ws.getRow(1).font = { bold: true };
-  ws.getRow(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE7EEF6' } };
+  ws.getRow(1).font = { bold: true, color: { argb: 'FFFFFFFF' } };
+  ws.getRow(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1A1819' } }; // Aletek charcoal
   for (const r of rows) ws.addRow(r);
   ws.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: columns.length } };
   return ws;
@@ -115,14 +116,15 @@ export function inspectionHtml(db: DB, ctx: Ctx, id: number, photoUrl: (evidence
       ${(actionsByQ.get(q.code) ?? []).map(actionLine).join('')}</div>`;
   }
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${h(r.doc_no)}</title><style>
-  body{font-family:Segoe UI,Arial,sans-serif;font-size:11px;color:#1b1b1b;margin:24px}h1{font-size:18px;margin:0 0 6px}
-  table.tb{border-collapse:collapse;width:100%;margin:8px 0 16px}table.tb td{border:1px solid #ccd;padding:4px 6px}table.tb td:first-child{width:28%;background:#f3f6fa;font-weight:600}
-  h2{font-size:14px;background:#1f3a5f;color:#fff;padding:5px 8px;margin:18px 0 6px}h3{font-size:12px;border-bottom:1px solid #ccd;padding-bottom:2px;margin:12px 0 4px}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:${BRAND.font};font-size:11px;color:#1a1819;margin:24px}.brandbar{background:${BRAND.charcoal};border-bottom:3px solid ${BRAND.red};padding:10px 14px;margin:0 0 14px;display:flex;align-items:center;justify-content:space-between}.brandbar img{height:34px}.brandbar span{color:#ddd;font-weight:600;font-size:11px;letter-spacing:.4px;text-transform:uppercase}h1{font-size:18px;margin:0 0 6px}
+  table.tb{border-collapse:collapse;width:100%;margin:8px 0 16px}table.tb td{border:1px solid #ccd;padding:4px 6px}table.tb td:first-child{width:28%;background:#f9f9f9;font-weight:600}
+  h2{font-size:14px;background:${BRAND.charcoal};border-left:4px solid ${BRAND.red};color:#fff;padding:5px 8px;margin:18px 0 6px}h3{font-size:12px;border-bottom:1px solid #ccd;padding-bottom:2px;margin:12px 0 4px}
   .sc{float:right;font-weight:normal}.q{padding:4px 0;border-bottom:1px dotted #dde;page-break-inside:avoid}.code{font-weight:600;margin-right:4px}
   .ans{float:right;font-weight:600}.ans.No{color:#b00020}.ans.Yes{color:#17663a}.ywa{background:#ffe08a;color:#5a4300;padding:0 4px;border-radius:3px;margin-left:4px;font-weight:600}
   .cm{color:#555;margin:2px 0 0 16px}.action{margin:4px 0 2px 16px;padding:4px 6px;border-left:3px solid #999;background:#fafafa}.action.high,.action.critical{border-color:#b00020}.action.medium{border-color:#d08700}
   .ph img{height:70px;margin:3px}.flag{color:#b00020}.sign td{height:28px}
   </style></head><body>
+  <div class="brandbar"><img src="${LOGO_DATA_URL}" alt="Aletek"><span>${r.template === 'hse_audit' ? 'HSE' : 'Fire Safety'} Compliance</span></div>
   <h1>${h(r.title)}</h1>
   <table class="tb">
    <tr><td>Score</td><td>${formatScore(o)} &nbsp; | &nbsp; Flagged items ${o.flagged} &nbsp; | &nbsp; Actions ${r.actions.length} &nbsp; | &nbsp; Yes with action ${o.yes_with_action}${o.unanswered ? ` &nbsp; | &nbsp; <span class="flag">Unanswered ${o.unanswered}</span>` : ''}</td></tr>

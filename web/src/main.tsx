@@ -1,6 +1,9 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HashRouter, NavLink, Route, Routes } from 'react-router-dom';
+import '@fontsource/montserrat/latin-400.css';
+import '@fontsource/montserrat/latin-600.css';
+import '@fontsource/montserrat/latin-700.css';
 import './styles.css';
 import { api, getDevUser, initAuth, LOCAL, setDevUser, type AuthConfig } from './api';
 import { Dashboard } from './pages/Dashboard';
@@ -63,7 +66,7 @@ function Shell() {
   return (
     <AppCtx.Provider value={{ me, sites, site, setSite, module, setModule, reloadSites: () => api('/api/sites').then(setSites) }}>
       <header className="top">
-        <span className="brand">Aletek Compliance</span>
+        <NavLink to="/" className="brand" aria-label="Aletek Compliance home"><img src="./aletek-logo.png" alt="Aletek" /><span>Compliance</span></NavLink>
         <nav>
           <NavLink to="/" end>Dashboard</NavLink>
           <NavLink to="/tasks">Tasks</NavLink>
