@@ -5,7 +5,7 @@ Updated the same day to **pack v0.2** (Compliance Watch review): 88 fire + 95 HS
 
 ## Acceptance criteria
 
-Automated tests: `npm test` → 49 passed (`server/test/phase1.test.ts`, `server/test/phase2to5.test.ts`, `server/test/v02_sitefacts.test.ts`).
+Automated tests: `npm test` → 51 passed (`server/test/phase1.test.ts`, `server/test/phase2to5.test.ts`, `server/test/v02_sitefacts.test.ts`, `server/test/photos.test.ts`).
 
 | # | Criterion | Result | How it was checked |
 |---|---|---|---|
@@ -21,7 +21,7 @@ Automated tests: `npm test` → 49 passed (`server/test/phase1.test.ts`, `server
 | 10 | Graph email for due soon, overdue, escalation; daily digest | Pass with mock | Test AC10 uses a mocked Graph endpoint. Not tested against a real tenant. |
 | 11 | Roles enforced; audit log | Pass | Test AC11 + browser check (ELP supervisor sees only ELP) |
 | 12 | Site-fact-needed tasks show an amber badge, are driven by SiteSetting values, and don't count in compliance % until answered; only HSEQ or a nominated admin sets a fact, with the source | Pass | Tests "AC12 site facts drive tasks" (incl. HTTP) + browser: answer BDG occupier on the Site facts screen, FS-001 moves from Pending configuration to Planned |
-| 13 | Mobile camera upload; Edge/Chrome/Safari | Partly | Checked in Chromium desktop and iPhone 13 emulation. Not tested on real Safari/Edge or a real phone camera. |
+| 13 | Mobile camera upload; Edge/Chrome/Safari | Partly | Inspection photo flow (camera, library multi-select, thumbnails, remove, upload progress) run in Chromium emulating iPhone 13, iPhone SE, iPad (7th gen) and iPad Pro 11 landscape: no sideways scroll, no field that triggers iOS zoom, no console errors. Not yet tested in real Safari on a real iPhone/iPad (no WebKit in the build container) – do the device check in the list below. |
 
 ## Things I had to decide (please review)
 
@@ -76,3 +76,28 @@ These live in `config/template_rules.json` and `config/sites_onboarding.json` so
 8. **Company-level facts** (`nger_thresholds_met`, `osha_300a_certifier`) are answered per site as the catalogue lists them. If you'd rather answer once for the company, that's a small change.
 
 **Out of the box:** 135 unanswered site/question pairs and 136 pending task placeholders across the 8 sites (134 and 135 after the browser test answers the BDG occupier). Work through the Site facts screen site by site; the schedule fills in as you go.
+
+## iPhone / iPad and inspection photos (6 Dec 2026)
+
+**What's in**
+
+- **Photos on every inspection question.** Two buttons: *Camera* opens the camera straight away; *Library* opens Photos/Files (and the camera) and takes several at once. Thumbnails show under the question; tap to open full size, × to remove. Upload progress shows ("Uploading 2 of 3…"); a failed upload says so and keeps your answers.
+- A **No** answer without a photo gets an amber prompt "Add a photo of what was found". It nudges, it doesn't block, so you can still close out a question when a photo isn't possible.
+- Photos sit with the question in the PDF/HTML report. They can be removed until the inspection is signed off, then they're locked (same rule as task evidence). Removal is a soft delete and stays in the audit log.
+- **Photo size.** iPhone shots (3–6 MB, HEIC from the library) are resized on the device to max 2560 px JPEG before upload, so they upload quickly on site mobile data and open in every browser and in the PDF. The EXIF capture time is read first and stored as `captured_on`, so resizing doesn't lose when the photo was taken. If a device can't decode a file, the original is sent.
+- The same resize applies to task evidence photos.
+- **iPhone layout.** Fixed a real bug: the header was wider than the screen, so the page scrolled sideways and the "Start inspection" card covered the history list. The header now stacks on phones, the menu scrolls sideways in one line, and it no longer sticks to the top and takes half the screen.
+- **Touch.** On touch screens buttons and fields are 44 px high (Apple's minimum) and field text is 16 px, so Safari doesn't zoom in when you tap a field. Safe areas are respected for the notch and home bar.
+- **Home screen.** Safari → Share → *Add to Home Screen* gives a "Compliance" icon that opens full screen like an app (icons, manifest and Apple meta tags added).
+
+**Check on real devices before go-live** (I could only emulate; the build container has no WebKit):
+
+1. iPhone and iPad, current iOS Safari: sign in with Entra (redirect flow, no pop-up), open an inspection, take a photo with *Camera*, add two from *Library*, confirm the thumbnails and that the PDF shows them.
+2. Settings → Safari → Camera = Ask/Allow; the first camera use asks permission.
+3. Pick a HEIC photo from the library and confirm it arrives as JPEG.
+4. Add to Home Screen and run the same flow from the icon.
+
+**Not done**
+
+- **Offline.** No signal = no upload. Answers and photos are saved per tap, so you lose nothing already sent, but you can't work in a plant room with no coverage and sync later. That needs a service worker plus a local queue (IndexedDB); worth it if your sites have dead spots. Tell me and I'll scope it.
+- Photo annotation (circle the defect) isn't built.

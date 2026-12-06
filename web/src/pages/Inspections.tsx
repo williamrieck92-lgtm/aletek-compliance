@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { api, download, openFile, post, put, upload } from '../api';
+import { api, download, openFile, post, put } from '../api';
 import { useApp } from '../main';
 import { Prio, Status, qs, useLoad, useRun } from '../ui';
+import { PhotoStrip } from '../Photos';
 
 export function Inspections() {
   const { site, sites } = useApp();
@@ -105,10 +106,11 @@ function Question({ q, locked, actions, onChange }: { q: any; locked: boolean; a
         <div className="ans">
           {['Yes', 'No', 'N/A'].map((x) => <button key={x} disabled={locked} className={q.answer === x ? `sel-${x.replace('/', '')}` : ''} onClick={() => answer(x)}>{x}</button>)}
           {!locked && <input className="grow" placeholder="Comment" value={comment} onChange={(e) => setComment(e.target.value)} onBlur={() => comment !== (q.comment ?? '') && run(async () => { await put(`/api/questions/${q.id}`, { answer: q.answer, comment }); onChange(); })} />}
-          {!locked && <label style={{ display: 'inline', margin: 0 }}><span className="badge s-Open" style={{ cursor: 'pointer', padding: '7px 10px' }}>📷 Photo{q.photo_count ? ` (${q.photo_count})` : ''}</span><input type="file" accept="image/*" capture="environment" hidden onChange={(e) => e.target.files?.[0] && run(async () => { await upload(`/api/questions/${q.id}/photos`, e.target.files![0], { type: 'photo' }); onChange(); })} /></label>}
           {!locked && <button onClick={() => setAddAct(!addAct)}>+ Action</button>}
         </div>
       ) : <div className="small muted">{q.comment ?? 'Information'}</div>}
+      {q.kind === 'question' && (q.photos.length > 0 || !locked) && <PhotoStrip photos={q.photos} uploadPath={`/api/questions/${q.id}/photos`} locked={locked} onChange={onChange} />}
+      {!locked && q.answer === 'No' && q.photos.length === 0 && <div className="small" style={{ color: 'var(--amber)' }}>Add a photo of what was found.</div>}
       {locked && q.comment && <div className="small muted">{q.comment}</div>}
       {actions.map((x) => <div key={x.id} className="small" style={{ marginLeft: 12 }}><Prio p={x.priority} /> <Status s={x.status} /> {x.title} · due {x.due_date} · {x.assignee_name}{x.repeat_of_action_id ? <span className="badge repeat" style={{ marginLeft: 4 }}>Repeat finding</span> : null}</div>)}
       {addAct && (

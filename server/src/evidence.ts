@@ -46,6 +46,8 @@ async function exifDate(data: Buffer, mime: string): Promise<string | null> {
 export interface UploadMeta {
   type: string; expires_on?: string | null; serial_or_asset_ref?: string | null; asset_id?: number | null;
   supersedes_id?: number | null; client_last_modified?: string | null;
+  /** EXIF capture time read in the browser, for photos resized before upload (resizing drops EXIF) */
+  client_captured_on?: string | null;
 }
 
 export async function addEvidence(
@@ -89,7 +91,7 @@ export async function addEvidence(
   const ext = path.extname(file.originalname).toLowerCase().replace(/[^.a-z0-9]/g, '').slice(0, 10);
   const key = `${new Date().toISOString().slice(0, 7)}/${sha.slice(0, 16)}-${Date.now()}${ext}`;
   const url = await storage.put(key, file.buffer);
-  const captured = (await exifDate(file.buffer, file.mimetype)) ?? meta.client_last_modified ?? null;
+  const captured = (await exifDate(file.buffer, file.mimetype)) ?? validIso(meta.client_captured_on) ?? validIso(meta.client_last_modified);
 
   const r = db.prepare(`INSERT INTO evidence(task_instance_id, action_id, question_id, file_url, file_name, mime_type, size_bytes, type, uploaded_by,
       uploaded_on, captured_on, expires_on, serial_or_asset_ref, asset_id, sha256, scan_status, supersedes_id)
@@ -108,7 +110,12 @@ export function withdrawEvidence(db: DB, ctx: Ctx, id: number) {
   const e = db.prepare('SELECT * FROM evidence WHERE id = ?').get(id) as any;
   if (!e) throw notFound();
   if (e.locked) throw bad('Evidence is locked once the task is approved/done; upload a replacement instead');
-  if (e.uploaded_by !== ctx.user.id) {
+  if (e.question_id) {
+    // inspection photos: removable until the inspection is signed off
+    const q = db.prepare('SELECT i.site_id, i.status FROM inspection_question q JOIN inspection i ON i.id = q.inspection_id WHERE q.id = ?').get(e.question_id) as { site_id: string; status: string };
+    if (q.status === 'Complete') throw bad('Inspection is signed off: its photos are locked');
+    if (e.uploaded_by !== ctx.user.id && !canRaiseAction(ctx, q.site_id)) throw forbid();
+  } else if (e.uploaded_by !== ctx.user.id) {
     const i = e.task_instance_id ? getInstance(db, e.task_instance_id) : null;
     if (!i || !canWorkInstance(ctx, i)) throw forbid();
   }
@@ -119,4 +126,10 @@ export function withdrawEvidence(db: DB, ctx: Ctx, id: number) {
 export function listEvidence(db: DB, where: { task_instance_id?: number; action_id?: number; question_id?: number }) {
   const [k, v] = Object.entries(where)[0];
   return db.prepare(`SELECT e.*, u.name AS uploaded_by_name FROM evidence e JOIN app_user u ON u.id = e.uploaded_by WHERE e.${k} = ? ORDER BY e.id`).all(v as number);
+}
+
+function validIso(v: string | null | undefined): string | null {
+  if (!v) return null;
+  const d = new Date(v);
+  return isNaN(d.getTime()) ? null : d.toISOString();
 }

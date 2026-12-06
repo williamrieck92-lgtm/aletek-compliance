@@ -96,3 +96,40 @@ dl.kv dd { margin: 0; }
   dl.kv { grid-template-columns: 110px 1fr; }
   .hide-sm { display: none; }
 }
+
+/* ---- photos ---- */
+.photos { display: flex; flex-wrap: wrap; gap: 10px 8px; align-items: center; margin: 8px 0 6px; padding-top: 6px; }
+.thumb-wrap { position: relative; }
+.thumb { width: 72px; height: 72px; padding: 0; overflow: hidden; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb-x { position: absolute; top: -8px; right: -8px; width: 26px; height: 26px; min-height: 0 !important; padding: 0; border-radius: 13px; background: #fff; color: var(--red); font-weight: 700; line-height: 1; }
+.photo-btn { display: inline-flex; align-items: center; gap: 4px; margin: 0; padding: 0 14px; min-height: 44px; border: 1px solid var(--navy); border-radius: 8px; color: var(--navy); background: #fff; font-size: 14px; cursor: pointer; }
+
+/* ---- iPhone / iPad ---- */
+html { -webkit-text-size-adjust: 100%; }
+body { padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+header.top { padding-top: env(safe-area-inset-top); }
+select, input { max-width: 100%; }
+.row > div { min-width: 0; }
+.drawer { padding-bottom: calc(40px + env(safe-area-inset-bottom)); overscroll-behavior: contain; }
+.wrap { -webkit-overflow-scrolling: touch; }
+/* touch screens: 44 px targets (Apple HIG) and 16 px text in fields so iOS Safari doesn't zoom on focus */
+@media (pointer: coarse) {
+  button, select, input, textarea { min-height: 44px; font-size: 16px; }
+  .q .ans button { min-width: 64px; }
+  .grid td.cell span { padding: 8px 0; }
+  table.t th, table.t td { padding: 10px 8px; }
+}
+@media (max-width: 720px) {
+  header.top { position: static; gap: 4px 8px; padding-left: 10px; padding-right: 10px; padding-bottom: 8px; }
+  header.top .brand { padding-top: 10px; width: 100%; }
+  header.top nav { flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; }
+  header.top nav::-webkit-scrollbar { display: none; }
+  header.top nav a { white-space: nowrap; }
+  header.top .right { margin-left: 0; width: 100%; flex-wrap: nowrap; }
+  header.top .right select { flex: 1 1 0; min-width: 0; }
+  header.top .right button { white-space: nowrap; flex: none; }
+  .row > div, .row > .grow { flex: 1 1 140px; }
+  .row > div select, .row > div input { width: 100%; }
+  .q .ans input.grow { flex: 1 1 100%; }
+}

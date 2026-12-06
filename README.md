@@ -13,7 +13,7 @@ npm install
 npm run build                 # builds the React front end into web/dist
 npm run seed -- --demo        # loads seeds, generates 12 months for all 8 sites, imports the two example audits
 npm start                     # http://localhost:3001  (API + front end)
-npm test                      # 49 acceptance tests
+npm test                      # 51 acceptance tests
 ```
 
 For front-end work run `npm run dev` (API on 3001, Vite on 5173 with a proxy).
@@ -31,7 +31,7 @@ Dev mode shows a user picker with demo users (HSEQ Manager, site leads, El Paso 
 | Applicability | Instances only for sites in the task's list, where the asset condition is true (e.g. `has_fdas && fdas_monitored`), and where the site facts say it applies. An unanswered fact gives one **Pending configuration** placeholder per task and site, never a silent N/A. Changing a flag or fact retires untouched future instances and re-plans. |
 | Tasks | Pending configuration / Not started / Open / Due soon / In progress / Awaiting evidence / Awaiting approval / Overdue / Done / N/A. Overdue the day after due. Statutory due dates locked unless a reason is given. Statutory tasks escalate to HSEQ after 7 days overdue. |
 | Evidence | Drag/drop, file picker and phone camera; 50 MB cap; photo/report/certificate/record; certificates need an expiry; EXIF capture date and SHA-256 stored; locked once the task is Done; replace = new version; never hard-deleted. |
-| Inspections | Fire and HSE checklists extracted from the example reports (`docs/seed/*_checklist.json`). Score = Yes ÷ (Yes + No), N/A excluded. "Yes with action" counted separately. A No raises an action. Consistency rule: chemical risk assessment can't be N/A when a register exists. Questions for uninstalled systems pre-fill N/A. Doc numbers `FIRE-<SITE>-<YYYY>-<nnn>` / `HSE-…`. |
+| Inspections | Camera and photo-library buttons on every question (several photos, thumbnails, remove until sign-off; phone photos resized on the device with the capture time kept). Works on iPhone and iPad, and can be added to the home screen. Fire and HSE checklists extracted from the example reports (`docs/seed/*_checklist.json`). Score = Yes ÷ (Yes + No), N/A excluded. "Yes with action" counted separately. A No raises an action. Consistency rule: chemical risk assessment can't be N/A when a register exists. Questions for uninstalled systems pre-fill N/A. Doc numbers `FIRE-<SITE>-<YYYY>-<nnn>` / `HSE-…`. |
 | Actions | To do → In progress → Done (needs closure evidence) → Verified (by someone other than the owner). SLA due dates Critical 1 d, High 7, Medium 30, Low 90 (configurable). Repeat findings flagged automatically. |
 | Dashboards | Compliance % (done on time ÷ due), overdue, due next 30 days, mean days overdue, evidence completeness, open actions by priority and age, repeat findings, SLA closure, audit scores, drills, site facts needed and tasks pending configuration, traffic lights (95/85), by site and jurisdiction, plus fire and HSE specifics. |
 | Year grid | Tasks × 12 months, cells coloured by worst status, filters by site, module, jurisdiction, role and frequency; next 12 months / calendar year / AU financial year. |

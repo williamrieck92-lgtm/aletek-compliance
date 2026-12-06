@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { api, openFile, post, upload } from '../api';
 import { useApp } from '../main';
+import { preparePhoto } from '../photo';
 import { Drawer, FLAG_FREQS, FactBadge, Juris, Prio, Status, Verify, freqText, qs, today, useLoad, useRun } from '../ui';
 
 const STATUSES = ['Pending configuration', 'Overdue', 'Due soon', 'Open', 'In progress', 'Awaiting evidence', 'Awaiting approval', 'Not started', 'Done', 'Not applicable'];
@@ -89,7 +90,7 @@ export function TaskDrawer({ id, onClose }: { id: number; onClose: () => void })
   const closed = ['Done', 'Not applicable', 'Superseded'].includes(t.state);
   const pending = t.state === 'Pending configuration';
   const send = (files: FileList | null) => files && run(async () => {
-    for (const f of Array.from(files)) await upload(`/api/tasks/${id}/evidence`, f, { type: evType, expires_on: expires, serial_or_asset_ref: serial });
+    for (const f of Array.from(files)) await upload(`/api/tasks/${id}/evidence`, evType === 'photo' ? await preparePhoto(f) : f, { type: evType, expires_on: expires, serial_or_asset_ref: serial });
     reload();
   }, 'Uploaded');
   return (

@@ -56,6 +56,10 @@ export function getInspection(db: DB, ctx: Ctx, id: number) {
      FROM inspection_question q WHERE q.inspection_id = ? ORDER BY q.seq`).all(id) as any[];
   const actions = db.prepare(`SELECT a.*, u.name AS assignee_name, c.name AS created_by_name FROM action a JOIN app_user u ON u.id = a.assignee
      JOIN app_user c ON c.id = a.created_by WHERE a.inspection_id = ? ORDER BY a.id`).all(id);
+  const photos = db.prepare(`SELECT e.id, e.question_id, e.file_name, e.captured_on, e.uploaded_on, u.name AS uploaded_by_name FROM evidence e
+     JOIN inspection_question q ON q.id = e.question_id JOIN app_user u ON u.id = e.uploaded_by
+     WHERE q.inspection_id = ? AND e.superseded = 0 ORDER BY e.id`).all(id) as any[];
+  for (const q of questions) q.photos = photos.filter((p) => p.question_id === q.id);
   const checklist = loadChecklist(insp.template);
   return { ...insp, questions, actions, score: score(questions), consistency: consistencyIssues(checklist, questions) };
 }

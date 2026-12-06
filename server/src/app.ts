@@ -154,7 +154,7 @@ export function createApp(db: DB, opts: AppOptions = {}) {
     return addEvidence(db, storage, req.ctx, { [key]: num(req.params.id) }, req.file, {
       type: req.body.type, expires_on: req.body.expires_on || null, serial_or_asset_ref: req.body.serial_or_asset_ref || null,
       asset_id: req.body.asset_id ? num(req.body.asset_id) : null, supersedes_id: req.body.supersedes_id ? num(req.body.supersedes_id) : null,
-      client_last_modified: req.body.client_last_modified || null,
+      client_last_modified: req.body.client_last_modified || null, client_captured_on: req.body.client_captured_on || null,
     });
   })];
   app.post('/api/tasks/:id/evidence', ...(uploadTo('task_instance_id') as any[]));

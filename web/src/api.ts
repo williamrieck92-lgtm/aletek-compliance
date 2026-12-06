@@ -25,7 +25,7 @@ export function setDevUser(id: string | null) {
 }
 export const getDevUser = () => devUserId;
 
-async function headers(): Promise<Record<string, string>> {
+export async function headers(): Promise<Record<string, string>> {
   if (msal) {
     const account = msal.getAllAccounts()[0] as AccountInfo;
     const t = await msal.acquireTokenSilent({ account, scopes: scope ? [scope] : [] });
@@ -76,6 +76,8 @@ export async function upload(path: string, file: File, fields: Record<string, st
   const fd = new FormData();
   fd.append('file', file);
   fd.append('client_last_modified', new Date(file.lastModified).toISOString());
+  const captured = (file as File & { capturedOn?: string }).capturedOn;
+  if (captured) fd.append('client_captured_on', captured);
   for (const [k, v] of Object.entries(fields)) if (v) fd.append(k, v);
   return api(path, { method: 'POST', body: fd });
 }
