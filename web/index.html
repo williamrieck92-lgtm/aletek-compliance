@@ -16,6 +16,20 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- Safety net: if the app hasn't drawn anything after 12 s, offer to reload its files. Records (IndexedDB) are not touched. -->
+    <script>
+      setTimeout(function () {
+        var r = document.getElementById('root');
+        if (r && r.childElementCount) return;
+        r.innerHTML = '<main style="font-family:-apple-system,Arial,sans-serif;padding:24px;max-width:520px"><h1 style="font-size:20px">The app didn\'t start</h1><p>Your records are safe on this device. Tap below to reload the app files (needs signal).</p><button id="repair" style="font-size:17px;padding:10px 18px;background:#e30414;color:#fff;border:0;border-radius:6px">Repair and reload</button></main>';
+        document.getElementById('repair').onclick = function () {
+          var jobs = [];
+          if (navigator.serviceWorker) jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (x) { return x.unregister(); })); }));
+          if (window.caches) jobs.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }));
+          Promise.all(jobs).finally(function () { location.reload(); });
+        };
+      }, 12000);
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
