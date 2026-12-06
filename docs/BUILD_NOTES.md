@@ -101,3 +101,34 @@ These live in `config/template_rules.json` and `config/sites_onboarding.json` so
 
 - **Offline.** No signal = no upload. Answers and photos are saved per tap, so you lose nothing already sent, but you can't work in a plant room with no coverage and sync later. That needs a service worker plus a local queue (IndexedDB); worth it if your sites have dead spots. Tell me and I'll scope it.
 - Photo annotation (circle the defect) isn't built.
+
+## On-device, no-login build for iPad/iPhone (6 Dec 2026)
+
+You asked for a tool that runs on its own, needs no login, is yours only, and runs mainly on iPad/iPhone, free and with no live sync. That is now the default build.
+
+**How it works**
+
+- The whole app runs in Safari on the device. The database is SQLite compiled to WebAssembly (sql.js); it saves to the device's storage (IndexedDB) a moment after every change and when you leave the app. Photos and certificates are stored on the device too.
+- The business rules are the same code as the server build: one route table (`server/src/routes.ts`) serves both. The full acceptance suite runs on both database drivers (`npm test` and `npm run test:sqljs`, 52/52 each).
+- **First run:** enter your name, optionally load the two example audits. It loads the task library and 8 sites and builds 12 months of tasks (under a second in testing). You hold every role, so nothing is blocked.
+- **Each day you open it:** it rolls the 12-month schedule forward and raises due/overdue reminders (in-app; no email from the device).
+- **Offline:** a service worker keeps the app files on the device. After the first open with signal, it opens and works with none, photos included.
+- **Reports:** *View / print report* opens the report in the app (photos embedded). *Print / PDF* → iOS print sheet → pinch out or Save to Files gives a PDF. *Share report file* sends the standalone HTML.
+- **Backup / restore** (new *Backup* menu): one .zip with the database and every photo. On iPhone/iPad it opens the share sheet (Save to Files/iCloud Drive, AirDrop, Mail). Restore replaces everything on the device after a confirmation. An amber banner shows until you've made a backup in the last 7 days.
+- **Single-user rule change:** actions normally need verifying by someone other than the owner. In this build you verify your own, and the audit log records each one as `self_verified: single-user mode`. Raise this with your certification body if you rely on the tool for ISO 45001 evidence of independent verification.
+- Hidden in this build: users/roles admin, email outbox, dev sign-in. The server build (Entra sign-in, multi-user, email digests, server PDF) is still there: `npm run build:server` then `npm start`.
+
+**Risks you're accepting with this choice**
+
+- **Records exist only on the device until you back up.** Lose or wipe the iPad without a recent backup and the records are gone. iOS can also clear website storage for apps not added to the Home Screen, or if the device runs very low on space. Mitigation: install to the Home Screen, back up weekly to iCloud Drive. The app asks iOS to keep its storage; the Backup page shows whether iOS agreed.
+- **No merge between devices.** A restore replaces. Work on one device at a time and move the backup each time you switch. If you edit on both, the last restore wins and the other device's changes are lost.
+- **Safari tab ≠ Home Screen app.** They keep separate data. Always open from the icon.
+- **Keep the same web address.** Data belongs to the address it was created at. If the address changes, back up first and restore at the new one.
+- **Public hosting.** On a free GitHub account, GitHub Pages sites are public. Anyone with the link can load the app shell and the seed data in it (task library, site names, legal references). Your records and photos never leave your device. If the seed data is commercially sensitive, use a private repo with a paid GitHub plan, or another free static host fed from a private repo.
+
+**Check on your real devices** (emulated iPhone 13 and iPad 7th gen only; no WebKit in the build container):
+
+1. Open the link in Safari → Share → Add to Home Screen → open from the icon → set up.
+2. Run an inspection with camera and library photos; view the report; Print → Save to Files as PDF.
+3. Airplane mode, close the app fully, reopen from the icon: it should open with your data.
+4. Backup → Save to Files. On the second device: install, open, *Restore from a backup file*, pick it from Files.

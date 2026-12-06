@@ -1,8 +1,8 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom';
+import { HashRouter, NavLink, Route, Routes } from 'react-router-dom';
 import './styles.css';
-import { api, getDevUser, initAuth, setDevUser, type AuthConfig } from './api';
+import { api, getDevUser, initAuth, LOCAL, setDevUser, type AuthConfig } from './api';
 import { Dashboard } from './pages/Dashboard';
 import { Tasks } from './pages/Tasks';
 import { YearGrid } from './pages/YearGrid';
@@ -12,6 +12,8 @@ import { Library } from './pages/Library';
 import { Sites } from './pages/Sites';
 import { SiteFacts } from './pages/SiteFacts';
 import { Admin } from './pages/Admin';
+import { Backup, BackupReminder, Setup } from './pages/Backup';
+import { FileViewer } from './Viewer';
 
 export interface Me { user: { id: number; name: string; email: string }; roles: { site_id: string; role_code: string }[]; hseq: boolean; sites: string[] }
 interface Ctx { me: Me; sites: any[]; site: string; setSite: (s: string) => void; module: string; setModule: (m: string) => void; reloadSites: () => void }
@@ -50,11 +52,12 @@ function Shell() {
     api<Me>('/api/me').then(setMe).catch((e) => setErr(e.message));
     api('/api/sites').then(setSites);
   };
-  useEffect(() => { initAuth().then((c) => { setCfg(c); if (c.mode === 'entra' || getDevUser()) load(); }).catch((e) => setErr(e.message)); }, []);
+  useEffect(() => { initAuth().then((c) => { setCfg(c); if (c.mode === 'local' ? !c.setup : c.mode === 'entra' || getDevUser()) load(); }).catch((e) => setErr(e.message)); }, []);
   useEffect(() => { localStorage.setItem('site', site); localStorage.setItem('module', module); }, [site, module]);
-  if (!cfg) return <main>Loading…</main>;
+  if (!cfg) return <main>{err ? <div className="err">{err}</div> : 'Loading…'}</main>;
+  if (cfg.mode === 'local' && cfg.setup) return <Setup onDone={() => { setCfg({ ...cfg, setup: false }); load(); }} />;
   if (cfg.mode === 'dev' && !getDevUser()) return <DevLogin onPick={load} />;
-  if (err) return <main><div className="err">{err}</div><button onClick={() => { setDevUser(null); location.reload(); }}>Switch user</button></main>;
+  if (err) return <main><div className="err">{err}</div>{cfg.mode === 'dev' && <button onClick={() => { setDevUser(null); location.reload(); }}>Switch user</button>}</main>;
   if (!me) return <main>Loading…</main>;
   const canAudit = me.hseq || me.roles.some((r) => r.role_code === 'INTERNAL_AUDITOR');
   return (
@@ -71,6 +74,7 @@ function Shell() {
           <NavLink to="/sites">Sites</NavLink>
           <NavLink to="/site-facts">Site facts</NavLink>
           {canAudit && <NavLink to="/admin">Admin</NavLink>}
+          {LOCAL && <NavLink to="/backup">Backup</NavLink>}
         </nav>
         <div className="right">
           <select aria-label="Module" value={module} onChange={(e) => setModule(e.target.value)}>
@@ -81,9 +85,10 @@ function Shell() {
             {sites.map((s) => <option key={s.id} value={s.id}>{s.id} – {s.name}</option>)}
           </select>
           <span className="hide-sm">{me.user.name}</span>
-          {cfg.mode === 'dev' && <button onClick={() => { setDevUser(null); location.href = '/'; }}>Switch user</button>}
+          {cfg.mode === 'dev' && <button onClick={() => { setDevUser(null); location.hash = ''; location.reload(); }}>Switch user</button>}
         </div>
       </header>
+      {LOCAL && <BackupReminder />}
       <Routes>
         <Route path="/" element={<Dashboard />} />
         <Route path="/tasks" element={<Tasks />} />
@@ -95,9 +100,16 @@ function Shell() {
         <Route path="/sites" element={<Sites />} />
         <Route path="/site-facts" element={<SiteFacts />} />
         <Route path="/admin" element={<Admin />} />
+        {LOCAL && <Route path="/backup" element={<Backup />} />}
       </Routes>
+      <FileViewer />
     </AppCtx.Provider>
   );
 }
 
-createRoot(document.getElementById('root')!).render(<React.StrictMode><BrowserRouter><Shell /></BrowserRouter></React.StrictMode>);
+createRoot(document.getElementById('root')!).render(<React.StrictMode><HashRouter><Shell /></HashRouter></React.StrictMode>);
+
+// Offline: keep the app's files on the device (on-device build only; sw.js is written by scripts/make-sw.mjs).
+if (LOCAL && import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+}

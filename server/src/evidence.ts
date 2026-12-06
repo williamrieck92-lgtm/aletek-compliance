@@ -1,6 +1,3 @@
-import fs from 'node:fs';
-import path from 'node:path';
-import crypto from 'node:crypto';
 import type { DB } from './db.js';
 import { audit } from './audit.js';
 import { bad, forbid, notFound } from './errors.js';
@@ -10,28 +7,21 @@ import { getInstance } from './schedule.js';
 export const MAX_FILE_BYTES = 50 * 1024 * 1024;
 export const EVIDENCE_TYPES = ['photo', 'report', 'certificate', 'record'] as const;
 
-/** Storage adapter. Local disk for dev; swap for Azure Blob / SharePoint (Graph) in production. */
-export interface Storage { put(key: string, data: Buffer): Promise<string>; read(url: string): Promise<Buffer> }
-export function localStorage(dir = process.env.UPLOAD_DIR ?? path.resolve('data/uploads')): Storage {
-  return {
-    async put(key, data) {
-      const p = path.join(dir, key);
-      fs.mkdirSync(path.dirname(p), { recursive: true });
-      fs.writeFileSync(p, data);
-      return `local:${key}`;
-    },
-    async read(url) {
-      return fs.readFileSync(path.join(dir, url.replace(/^local:/, '')));
-    },
-  };
+/** Storage adapter: local disk on the server (storage-node.ts), IndexedDB on the device (web/src/local). */
+export interface Storage { put(key: string, data: Uint8Array, mime?: string): Promise<string>; read(url: string): Promise<Uint8Array> }
+
+const extname = (name: string) => { const m = /\.[^./\\]+$/.exec(name); return m ? m[0] : ''; };
+async function sha256Hex(data: Uint8Array) {
+  const d = await globalThis.crypto.subtle.digest('SHA-256', data as BufferSource);
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
 /** Virus scan hook. Production: Defender for Storage / ICAP. Dev: records 'not_scanned'. */
-export async function scan(_data: Buffer): Promise<'clean' | 'not_scanned' | 'infected'> {
+export async function scan(_data: Uint8Array): Promise<'clean' | 'not_scanned' | 'infected'> {
   return 'not_scanned';
 }
 
-async function exifDate(data: Buffer, mime: string): Promise<string | null> {
+async function exifDate(data: Uint8Array, mime: string): Promise<string | null> {
   if (!/^image\//.test(mime)) return null;
   try {
     const exifr = await import('exifr');
@@ -53,7 +43,7 @@ export interface UploadMeta {
 export async function addEvidence(
   db: DB, storage: Storage, ctx: Ctx,
   target: { task_instance_id?: number; action_id?: number; question_id?: number },
-  file: { originalname: string; mimetype: string; buffer: Buffer; size: number },
+  file: { originalname: string; mimetype: string; buffer: Uint8Array; size: number },
   meta: UploadMeta,
 ) {
   assertNotAuditorWrite(ctx);
@@ -85,12 +75,12 @@ export async function addEvidence(
     if (!prev || prev.task_instance_id !== (target.task_instance_id ?? null)) throw bad('Can only replace evidence on the same task');
   }
 
-  const sha = crypto.createHash('sha256').update(file.buffer).digest('hex');
+  const sha = await sha256Hex(file.buffer);
   const scanStatus = await scan(file.buffer);
   if (scanStatus === 'infected') throw bad('File failed virus scan');
-  const ext = path.extname(file.originalname).toLowerCase().replace(/[^.a-z0-9]/g, '').slice(0, 10);
+  const ext = extname(file.originalname).toLowerCase().replace(/[^.a-z0-9]/g, '').slice(0, 10);
   const key = `${new Date().toISOString().slice(0, 7)}/${sha.slice(0, 16)}-${Date.now()}${ext}`;
-  const url = await storage.put(key, file.buffer);
+  const url = await storage.put(key, file.buffer, file.mimetype);
   const captured = (await exifDate(file.buffer, file.mimetype)) ?? validIso(meta.client_captured_on) ?? validIso(meta.client_last_modified);
 
   const r = db.prepare(`INSERT INTO evidence(task_instance_id, action_id, question_id, file_url, file_name, mime_type, size_bytes, type, uploaded_by,

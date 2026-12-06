@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { api, download, openFile, post, put } from '../api';
+import { api, download, getFile, LOCAL, openFile, post, put, saveFile } from '../api';
 import { useApp } from '../main';
 import { Prio, Status, qs, useLoad, useRun } from '../ui';
 import { PhotoStrip } from '../Photos';
@@ -65,8 +65,9 @@ export function InspectionRunner() {
       </div>
       <p className="small muted">{d.doc_no} · {d.site_name} · {d.conducted_on} · prepared by {d.prepared_by_name} · {d.status}</p>
       <div className="row">
-        <button onClick={() => openFile(`/api/inspections/${id}/report.html`)}>View report</button>
-        <button onClick={() => run(() => download(`/api/inspections/${id}/report.pdf`, `${d.doc_no}.pdf`))}>Download PDF</button>
+        <button onClick={() => run(() => openFile(`/api/inspections/${id}/report.html`))}>View / print report</button>
+        <button onClick={() => run(async () => { const f = await getFile(`/api/inspections/${id}/report.html`); await saveFile({ ...f, name: `${d.doc_no}.html` }); })}>Share report file</button>
+        {!LOCAL && <button onClick={() => run(() => download(`/api/inspections/${id}/report.pdf`))}>Download PDF</button>}
       </div>
       {d.consistency.map((c: any) => <div key={c.code} className="warn">{c.code}: {c.message}</div>)}
       {msg}

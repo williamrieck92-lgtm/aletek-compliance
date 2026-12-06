@@ -1,3 +1,4 @@
+const env = (): Record<string, string | undefined> => (globalThis as any).process?.env ?? {};
 import type { DB } from './db.js';
 import { listInstances } from './schedule.js';
 import { addDays, diffDays, isoWeek, todayISO } from './dates.js';
@@ -40,7 +41,7 @@ export function graphTransport(cfg: { tenantId: string; clientId: string; client
 export const outboxOnly: MailTransport = { name: 'outbox', async send() {} };
 
 export function transportFromEnv(): MailTransport {
-  const { GRAPH_TENANT_ID, GRAPH_CLIENT_ID, GRAPH_CLIENT_SECRET, GRAPH_SENDER } = process.env;
+  const { GRAPH_TENANT_ID, GRAPH_CLIENT_ID, GRAPH_CLIENT_SECRET, GRAPH_SENDER } = env();
   if (GRAPH_TENANT_ID && GRAPH_CLIENT_ID && GRAPH_CLIENT_SECRET && GRAPH_SENDER) {
     return graphTransport({ tenantId: GRAPH_TENANT_ID, clientId: GRAPH_CLIENT_ID, clientSecret: GRAPH_CLIENT_SECRET, sender: GRAPH_SENDER });
   }
@@ -105,7 +106,7 @@ function localDate(tz: string, now: Date) {
 
 function userTz(db: DB, userId: number) {
   const r = db.prepare("SELECT s.timezone FROM site_role r JOIN site s ON s.id = r.site_id WHERE r.user_id = ? ORDER BY r.site_id LIMIT 1").get(userId) as { timezone: string } | undefined;
-  return r?.timezone ?? process.env.DEFAULT_TZ ?? 'Australia/Brisbane';
+  return r?.timezone ?? env().DEFAULT_TZ ?? 'Australia/Brisbane';
 }
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);

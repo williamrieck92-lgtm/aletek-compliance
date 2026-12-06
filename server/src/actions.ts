@@ -101,9 +101,11 @@ export function updateAction(db: DB, ctx: Ctx, id: number, patch: { status?: str
   }
   if (next.status === 'Verified') {
     if (a.status !== 'Done') throw bad('Only a Done action can be verified');
-    if (a.assignee === ctx.user.id) throw bad('Verification must be by someone other than the assignee');
+    // Single-user mode (one person runs the tool on their iPad/iPhone): self-verification is allowed and logged as such.
+    if (a.assignee === ctx.user.id && !getSetting(db, 'single_user', false)) throw bad('Verification must be by someone other than the assignee');
     const roles = rolesAt(ctx, a.site_id);
     if (!VERIFIER_ROLES.some((r) => roles.has(r as any))) throw forbid('You cannot verify actions at this site');
+    if (a.assignee === ctx.user.id) audit(db, ctx.user.id, 'action', id, { self_verified: true, reason: 'single-user mode' });
   }
   const sets: string[] = [];
   const args: (string | number | null)[] = [];

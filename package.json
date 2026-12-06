@@ -1,12 +1,18 @@
 {
   "name": "aletek-compliance",
   "private": true,
-  "workspaces": ["server", "web"],
+  "workspaces": [
+    "server",
+    "web"
+  ],
   "scripts": {
     "dev": "npm run dev -w server & npm run dev -w web",
     "build": "npm run build -w web",
     "start": "npm run start -w server",
     "test": "npm test -w server",
-    "seed": "npm run seed -w server --"
+    "seed": "npm run seed -w server --",
+    "build:server": "npm run build:server -w web",
+    "preview": "npm run preview -w web -- --host",
+    "test:sqljs": "npm run test:sqljs -w server"
   }
 }

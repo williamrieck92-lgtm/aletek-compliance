@@ -1,3 +1,4 @@
+const env = (): Record<string, string | undefined> => (globalThis as any).process?.env ?? {};
 // Date-only helpers. All dates are ISO 'YYYY-MM-DD' strings, interpreted as calendar dates (no time zone).
 
 export type ISODate = string;
@@ -52,7 +53,7 @@ export function isoWeek(d: ISODate): string {
 }
 
 export function todayISO(): ISODate {
-  return process.env.TODAY || new Date().toISOString().slice(0, 10);
+  return env().TODAY || new Date().toISOString().slice(0, 10);
 }
 
 export function minDate(a: ISODate, b: ISODate) {

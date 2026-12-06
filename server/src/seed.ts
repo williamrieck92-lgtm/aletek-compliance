@@ -1,12 +1,9 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import type { DB } from './db.js';
+import { readJson } from './data.js';
 import { tx } from './db.js';
 import { FREQUENCIES } from './recurrence.js';
 import { seedFactCatalogue } from './sitefacts.js';
 
-export const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
-const readJson = (p: string) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 
 interface SeedTask {
   id: string; category: string; title: string; frequency: string; legal_ref: string;

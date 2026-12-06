@@ -1,10 +1,12 @@
-import { DatabaseSync } from 'node:sqlite';
-import fs from 'node:fs';
-import path from 'node:path';
+// Driver-neutral database layer: node:sqlite on the server, sql.js (SQLite in WebAssembly) on the iPad/iPhone.
+export interface Stmt {
+  run(...args: any[]): { changes: number | bigint; lastInsertRowid: number | bigint };
+  get(...args: any[]): unknown;
+  all(...args: any[]): unknown[];
+}
+export interface DB { prepare(sql: string): Stmt; exec(sql: string): void }
 
-export type DB = DatabaseSync;
-
-const SCHEMA = `
+export const SCHEMA = `
 PRAGMA foreign_keys = ON;
 
 CREATE TABLE IF NOT EXISTS site (
@@ -281,9 +283,7 @@ CREATE TABLE IF NOT EXISTS frequency (
 );
 `;
 
-export function openDb(file = process.env.DB_FILE ?? path.resolve('data/compliance.db')): DB {
-  if (file !== ':memory:') fs.mkdirSync(path.dirname(file), { recursive: true });
-  const db = new DatabaseSync(file);
+export function initSchema(db: DB): DB {
   db.exec(SCHEMA);
   return db;
 }

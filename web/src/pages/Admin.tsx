@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { api, download, post } from '../api';
+import { api, download, LOCAL, post } from '../api';
 import { useApp } from '../main';
 import { qs, useLoad, useRun } from '../ui';
 
@@ -10,7 +10,7 @@ export function Admin() {
     <main>
       <h1>Admin</h1>
       <div className="row" style={{ marginBottom: 12 }}>
-        {me.hseq && ['exports', 'notifications', 'users'].map((t) => <button key={t} className={tab === t ? 'primary' : ''} onClick={() => setTab(t)}>{t[0].toUpperCase() + t.slice(1)}</button>)}
+        {me.hseq && (LOCAL ? ['exports', 'notifications'] : ['exports', 'notifications', 'users']).map((t) => <button key={t} className={tab === t ? 'primary' : ''} onClick={() => setTab(t)}>{t[0].toUpperCase() + t.slice(1)}</button>)}
         <button className={tab === 'audit' ? 'primary' : ''} onClick={() => setTab('audit')}>Audit log</button>
       </div>
       {tab === 'exports' && <Exports site={site} module={module} />}
@@ -29,8 +29,8 @@ function Exports({ site, module }: { site: string; module: string }) {
       <b>Excel workbook</b>
       <p className="muted small">Task library, task instances, action register, annual schedule grid and evidence index – filtered by the site/module selected at the top ({site || 'all sites'}, {module || 'Fire + HSE'}).</p>
       <div className="row"><div><label>Grid year</label><input type="number" value={year} onChange={(e) => setYear(Number(e.target.value))} /></div>
-        <button className="primary" onClick={() => run(() => download(`/api/export.xlsx?${qs({ site, module, year })}`, 'compliance.xlsx'), 'Downloaded')}>Download .xlsx</button></div>
-      <p className="muted small">PDF reports are on each inspection. SharePoint export (Compliance Records folder via Graph) is not enabled in this build.</p>
+        <button className="primary" onClick={() => run(() => download(`/api/export.xlsx?${qs({ site, module, year })}`), 'Downloaded')}>Download .xlsx</button></div>
+      <p className="muted small">{LOCAL ? 'Inspection reports are on each inspection (View / print report, then Print → Save to PDF or share).' : 'PDF reports are on each inspection. SharePoint export (Compliance Records folder via Graph) is not enabled in this build.'}</p>
       {msg}
     </div>
   );
@@ -38,21 +38,21 @@ function Exports({ site, module }: { site: string; module: string }) {
 
 function Notifications() {
   const [run, msg] = useRun();
-  const [out, reload] = useLoad<any[]>(() => api('/api/outbox'), []);
+  const [out, reload] = useLoad<any[]>(() => (LOCAL ? Promise.resolve([]) : api('/api/outbox')), []);
   const [mine, reloadMine] = useLoad<any[]>(() => api('/api/notifications'), []);
   return (
     <>
       <div className="card">
         <b>Run notification jobs now</b>
-        <p className="muted small">Normally nightly (scan) and hourly (digest at 07:00 local time per user). Running here forces digests out immediately.</p>
+        <p className="muted small">{LOCAL ? 'Runs each day when you open the app. Reminders stay in the app on this device (no email).' : 'Normally nightly (scan) and hourly (digest at 07:00 local time per user). Running here forces digests out immediately.'}</p>
         <button className="primary" onClick={() => run(async () => { const r = await post('/api/jobs/run', { weekly: true }); reload(); reloadMine(); return r; }, 'Jobs run')}>Scan + send digests</button>
         {msg}
       </div>
       <h2>My notifications</h2>
       <div className="wrap"><table className="t"><tbody>{(mine ?? []).slice(0, 50).map((n) => <tr key={n.id}><td className="small">{n.created_on.slice(0, 10)}</td><td><span className="badge s-Open">{n.kind}</span></td><td className="small">{n.subject}</td><td className="small muted">{n.sent_on ? 'sent' : 'pending'}</td></tr>)}</tbody></table></div>
-      <h2>Email outbox</h2>
-      <div className="wrap"><table className="t"><thead><tr><th>When</th><th>To</th><th>Subject</th><th>Transport</th><th>Status</th></tr></thead>
-        <tbody>{(out ?? []).map((o) => <tr key={o.id}><td className="small">{o.created_on.slice(0, 16)}</td><td className="small">{o.to_email}</td><td className="small">{o.subject}</td><td>{o.transport}</td><td>{o.status}{o.error ? `: ${o.error}` : ''}</td></tr>)}</tbody></table></div>
+      {!LOCAL && <h2>Email outbox</h2>}
+      {!LOCAL && <div className="wrap"><table className="t"><thead><tr><th>When</th><th>To</th><th>Subject</th><th>Transport</th><th>Status</th></tr></thead>
+        <tbody>{(out ?? []).map((o) => <tr key={o.id}><td className="small">{o.created_on.slice(0, 16)}</td><td className="small">{o.to_email}</td><td className="small">{o.subject}</td><td>{o.transport}</td><td>{o.status}{o.error ? `: ${o.error}` : ''}</td></tr>)}</tbody></table></div>}
     </>
   );
 }

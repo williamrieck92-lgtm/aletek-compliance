@@ -1,5 +1,5 @@
 import cron from 'node-cron';
-import { openDb } from './db.js';
+import { openDb } from './db-node.js';
 import { seedAll } from './seed.js';
 import { createApp } from './app.js';
 import { generateForSite } from './schedule.js';

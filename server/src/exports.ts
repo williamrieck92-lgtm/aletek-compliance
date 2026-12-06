@@ -1,5 +1,4 @@
-import ExcelJS from 'exceljs';
-import { createRequire } from 'node:module';
+import type ExcelJS from 'exceljs';
 import type { DB } from './db.js';
 import type { Ctx } from './access.js';
 import { listTemplates } from './library.js';
@@ -24,7 +23,9 @@ function sheet(wb: ExcelJS.Workbook, name: string, columns: { header: string; ke
 
 /** One workbook: Task library, Task instances (filtered), Action register, Annual schedule grid, Evidence index. */
 export async function excelWorkbook(db: DB, ctx: Ctx, f: InstanceFilter & { startYear?: number; startMonth?: number }) {
-  const wb = new ExcelJS.Workbook();
+  // loaded on demand: exceljs is large and only needed for this export
+  const { default: Excel } = await import('exceljs');
+  const wb = new Excel.Workbook();
   wb.creator = 'Aletek Compliance';
   wb.created = new Date();
   const templates = listTemplates(db, { module: f.module });
@@ -77,7 +78,7 @@ export async function excelWorkbook(db: DB, ctx: Ctx, f: InstanceFilter & { star
     { header: 'Uploaded on', key: 'uploaded_on', width: 22 }, { header: 'Captured on', key: 'captured_on', width: 22 }, { header: 'Expires', key: 'expires_on', width: 12 }, { header: 'Asset / serial', key: 'serial_or_asset_ref', width: 16 },
     { header: 'SHA-256', key: 'sha256', width: 20 }, { header: 'Scan', key: 'scan_status', width: 11 }, { header: 'Superseded', key: 'superseded', width: 9 }, { header: 'Locked', key: 'locked', width: 8 },
   ], ev);
-  return Buffer.from(await wb.xlsx.writeBuffer());
+  return new Uint8Array(await wb.xlsx.writeBuffer());
 }
 
 const h = (s: unknown) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -138,20 +139,3 @@ export function inspectionHtml(db: DB, ctx: Ctx, id: number, photoUrl: (evidence
   </body></html>`;
 }
 
-/** PDF via the Chromium/Playwright install if present; otherwise callers fall back to printable HTML. */
-export async function htmlToPdf(html: string): Promise<Buffer | null> {
-  let pw: any;
-  try {
-    pw = createRequire(import.meta.url)('playwright');
-  } catch {
-    try { pw = await import('playwright' as string); } catch { return null; }
-  }
-  const browser = await pw.chromium.launch();
-  try {
-    const page = await browser.newPage();
-    await page.setContent(html, { waitUntil: 'load' });
-    return await page.pdf({ format: 'A4', margin: { top: '12mm', bottom: '12mm', left: '10mm', right: '10mm' }, printBackground: true });
-  } finally {
-    await browser.close();
-  }
-}

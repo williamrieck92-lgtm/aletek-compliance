@@ -1,8 +1,7 @@
 // SiteSetting: per-site facts that drive whether a task is generated and at which cadence.
 // Catalogue: docs/seed/site_facts.json. Build rules: config/site_fact_rules.json. No fact values are hard-coded here.
-import fs from 'node:fs';
-import path from 'node:path';
 import type { DB } from './db.js';
+import { readJson } from './data.js';
 import { tx } from './db.js';
 import { audit } from './audit.js';
 import { bad, forbid, notFound } from './errors.js';
@@ -22,8 +21,7 @@ export interface FactRules {
 let cached: FactRules | null = null;
 export function factRules(): FactRules {
   if (!cached) {
-    const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
-    const r = JSON.parse(fs.readFileSync(path.join(root, 'config/site_fact_rules.json'), 'utf8'));
+    const r = readJson('config/site_fact_rules.json');
     delete r.frequency_maps._note;
     cached = r;
   }

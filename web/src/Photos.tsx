@@ -1,17 +1,17 @@
 import { useEffect, useState } from 'react';
-import { api, headers, openFile, upload } from './api';
+import { api, getFile, openFile, upload } from './api';
 import { preparePhoto } from './photo';
 
-/** Authenticated thumbnail (the file endpoint needs the auth header, so a plain <img src> won't do). */
+/** Thumbnail loaded through the API (device storage or the authenticated server endpoint). */
 export function Thumb({ id, name }: { id: number; name: string }) {
   const [src, setSrc] = useState<string | null>(null);
   useEffect(() => {
     let url: string | null = null;
     let live = true;
     (async () => {
-      const res = await fetch(`/api/evidence/${id}/file`, { headers: await headers() });
-      if (!res.ok || !live) return;
-      url = URL.createObjectURL(await res.blob());
+      const f = await getFile(`/api/evidence/${id}/file`);
+      if (!live) return;
+      url = URL.createObjectURL(f.blob);
       setSrc(url);
     })().catch(() => {});
     return () => { live = false; if (url) URL.revokeObjectURL(url); };
