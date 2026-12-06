@@ -136,3 +136,7 @@ You asked for a tool that runs on its own, needs no login, is yours only, and ru
 ## Aletek branding (6 Dec 2026)
 
 Matched to www.aletek.com.au: charcoal `#1a1819` header with the reversed "ALETEK | Built to Protect" logo, red `#e30414` buttons and accents (hover `#cf0412`), light `#f9f9f9` background, grey `#5c5c5c` secondary text, Montserrat (bundled in the app so it works offline). Home-screen icon is the Aletek mark on charcoal. Inspection reports carry the logo band and charcoal/red section headers; the Excel export has charcoal header rows. Logo and icon files were taken from the website (`web/public/aletek-logo.png`, icons); swap in master artwork from marketing if you have it. Status colours (overdue red, due-soon amber, done green) are unchanged so status reads the same as before.
+
+## Site facts hidden (6 Dec 2026)
+
+At your request the Site facts screen, its menu item, the amber "Site fact needed" badges, the Library filter and the dashboard link are hidden (`SHOW_SITE_FACTS = false` in `web/src/ui.tsx`). The engine is unchanged: the 35 fact-driven tasks still show as **Pending configuration** (136 task/site combinations), stay out of the compliance %, and the dashboard shows the count. Clear them by marking N/A per site with a reason, or set the flag back to `true` to answer the facts and let them schedule.

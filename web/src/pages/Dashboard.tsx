@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { api } from '../api';
 import { useApp } from '../main';
-import { Juris, Light, Status, qs, useLoad } from '../ui';
+import { Juris, Light, SHOW_SITE_FACTS, Status, qs, useLoad } from '../ui';
 
 const pct = (v: number | null) => (v === null ? '–' : `${v}%`);
 
@@ -21,7 +21,9 @@ export function Dashboard() {
         <div className="card kpi"><div className="v">{g.mean_days_overdue}</div><div className="l">Mean days overdue</div></div>
         <div className="card kpi"><div className="v">{pct(g.evidence_completeness_pct)}</div><div className="l">Evidence completeness</div></div>
         <div className="card kpi"><div className="v">{g.awaiting_approval}</div><div className="l">Awaiting HSEQ approval</div></div>
-        <div className="card kpi"><div className="v" style={{ color: '#9a6400' }}>{d.site_facts_needed}</div><div className="l"><Link to={`/site-facts?${qs({ site, unanswered: 1 })}`}>Site facts needed</Link> · {g.pending_configuration} task(s) pending configuration (not in compliance %)</div></div>
+        {SHOW_SITE_FACTS
+          ? <div className="card kpi"><div className="v" style={{ color: '#9a6400' }}>{d.site_facts_needed}</div><div className="l"><Link to={`/site-facts?${qs({ site, unanswered: 1 })}`}>Site facts needed</Link> · {g.pending_configuration} task(s) pending configuration (not in compliance %)</div></div>
+          : <div className="card kpi"><div className="v" style={{ color: '#9a6400' }}>{g.pending_configuration}</div><div className="l">Tasks pending configuration (not in compliance %)</div></div>}
         {d.verify_count > 0 && <div className="card kpi"><div className="v" style={{ color: '#9a6400' }}>{d.verify_count}</div><div className="l"><Link to="/library?verify=1">Unverified legal references</Link></div></div>}
         <div className="card kpi"><div className="v">{Object.values(d.actions.open_by_priority as Record<string, number>).reduce((a, b) => a + b, 0)}</div>
           <div className="l">Open actions · C {d.actions.open_by_priority.Critical} / H {d.actions.open_by_priority.High} / M {d.actions.open_by_priority.Medium} / L {d.actions.open_by_priority.Low}</div></div>

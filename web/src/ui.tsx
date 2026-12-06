@@ -5,8 +5,10 @@ export const cls = (s: string) => s.replace(/[ /]/g, '-');
 export const Status = ({ s }: { s: string }) => <span className={`badge s-${cls(s)}`}>{s}</span>;
 export const Prio = ({ p }: { p: string }) => <span className={`badge p-${p}`}>{p}</span>;
 export const Verify = ({ note }: { note?: string | null }) => <span className="badge verify" title={note ?? 'Legal reference not yet verified'}>⚠ Verify</span>;
+/** Site facts screen and badges are hidden at the user's request (6 Dec 2026). The engine still gates tasks on them. Set true to bring them back. */
+export const SHOW_SITE_FACTS = false;
 /** Amber badge for tasks driven by unanswered SiteSetting keys; links to the Site facts screen. */
-export const FactBadge = ({ keys, site }: { keys?: string[] | null; site?: string }) => (
+export const FactBadge = ({ keys, site }: { keys?: string[] | null; site?: string }) => !SHOW_SITE_FACTS ? null : (
   <Link className="badge fact" to={`/site-facts?${new URLSearchParams({ ...(site ? { site } : {}), ...(keys?.length ? { keys: keys.join(',') } : {}) })}`}
     title={keys?.length ? `Site fact needed: ${keys.join(', ')}` : 'Driven by site facts'} onClick={(e) => e.stopPropagation()}>Site fact needed{keys?.length ? `: ${keys.join(', ')}` : ''}</Link>
 );

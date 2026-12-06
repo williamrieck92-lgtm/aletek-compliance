@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { api, openFile, post, upload } from '../api';
 import { useApp } from '../main';
 import { preparePhoto } from '../photo';
-import { Drawer, FLAG_FREQS, FactBadge, Juris, Prio, Status, Verify, freqText, qs, today, useLoad, useRun } from '../ui';
+import { Drawer, FLAG_FREQS, FactBadge, Juris, SHOW_SITE_FACTS, Prio, Status, Verify, freqText, qs, today, useLoad, useRun } from '../ui';
 
 const STATUSES = ['Pending configuration', 'Overdue', 'Due soon', 'Open', 'In progress', 'Awaiting evidence', 'Awaiting approval', 'Not started', 'Done', 'Not applicable'];
 
@@ -99,7 +99,7 @@ export function TaskDrawer({ id, onClose }: { id: number; onClose: () => void })
       <h2 style={{ marginTop: 0 }}>{t.title}</h2>
       <p><Status s={t.status} /> <Juris j={t.jurisdiction} /> {t.verify_flag ? <Verify note={t.verify_note} /> : null} {t.statutory ? <span className="badge statutory">Statutory – due date locked</span> : null}</p>
       {t.verify_flag ? <div className="warn">Legal reference not yet verified: {t.verify_note}</div> : null}
-      {pending && <div className="warn"><b>Pending configuration.</b> This task waits on site facts: <FactBadge keys={t.missing_facts} site={t.site_id} />. It doesn't count in compliance % until the HSEQ Manager answers them on the Site facts screen, or marks the task N/A.</div>}
+      {pending && <div className="warn"><b>Pending configuration.</b> {SHOW_SITE_FACTS ? <>This task waits on site facts: <FactBadge keys={t.missing_facts} site={t.site_id} />. It doesn't count in compliance % until the HSEQ Manager answers them on the Site facts screen, or marks the task N/A.</> : <>This task depends on site details that haven't been set. It doesn't count in compliance %. Mark it N/A if it doesn't apply to this site.</>}</div>}
       {t.guidance && <div className="small muted" style={{ margin: '6px 0' }}><b>Compliance note:</b> {t.guidance}</div>}
       <dl className="kv">
         <dt>Site</dt><dd>{t.site_id} – {t.site_name}</dd>

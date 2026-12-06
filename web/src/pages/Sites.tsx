@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { post, put } from '../api';
 import { useApp } from '../main';
-import { Juris, useRun } from '../ui';
+import { Juris, SHOW_SITE_FACTS, useRun } from '../ui';
 
 // Installed-equipment flags used by config/template_rules.json. Systems the v0.2 pack models as site facts
 // (sprinklers, hydrants, pumps, EWIS, lift, generator, asbestos, accommodation units…) are answered on the Site facts screen.
@@ -39,7 +39,7 @@ function SiteCard({ s, hseq, reload }: { s: any; hseq: boolean; reload: () => vo
         <label style={{ display: 'flex', gap: 6, alignItems: 'center' }}><input type="checkbox" checked={d.onboarding_complete} onChange={(e) => setD({ ...d, onboarding_complete: e.target.checked })} /> Onboarding complete</label>
         <button onClick={() => run(async () => { await put(`/api/sites/${s.id}`, { ...d, floor_area_m2: d.floor_area_m2 === '' ? null : Number(d.floor_area_m2), onboarding_complete: d.onboarding_complete ? 1 : 0 }); reload(); }, 'Saved')}>Save details</button>
       </div>
-      <label>Asset flags (installed equipment) – other systems are answered on <a href={`/site-facts?site=${s.id}`}>Site facts</a></label>
+      <label>Asset flags (installed equipment){SHOW_SITE_FACTS && <> – other systems are answered on <a href={`#/site-facts?site=${s.id}`}>Site facts</a></>}</label>
       <div className="row">{FLAGS.map((f) => (
         <label key={f} style={{ display: 'flex', gap: 4, alignItems: 'center', margin: 0, fontSize: 13, color: flags[f] ? 'var(--ink)' : undefined }}>
           <input type="checkbox" disabled={!hseq} checked={!!flags[f]} onChange={(e) => setFlags({ ...flags, [f]: e.target.checked })} /> {f.replace(/^has_/, '').replace(/_/g, ' ')}

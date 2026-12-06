@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { api, post, put } from '../api';
 import { useApp } from '../main';
-import { Drawer, FactBadge, Verify, freqText, qs, useLoad, useRun } from '../ui';
+import { Drawer, FactBadge, SHOW_SITE_FACTS, Verify, freqText, qs, useLoad, useRun } from '../ui';
 
 export function Library() {
   const { module, me } = useApp();
@@ -18,7 +18,7 @@ export function Library() {
       <h1>Compliance task library</h1>
       <div className="row">
         <div className="grow"><label>Search</label><input style={{ width: '100%' }} value={q} onChange={(e) => setQ(e.target.value)} placeholder="ID, title or reference" /></div>
-        <label style={{ display: 'flex', gap: 6, alignItems: 'center' }}><input type="checkbox" checked={factOnly} onChange={(e) => setFactOnly(e.target.checked)} /> Only site-fact-driven tasks</label>
+        {SHOW_SITE_FACTS && <label style={{ display: 'flex', gap: 6, alignItems: 'center' }}><input type="checkbox" checked={factOnly} onChange={(e) => setFactOnly(e.target.checked)} /> Only site-fact-driven tasks</label>}
         <label style={{ display: 'flex', gap: 6, alignItems: 'center' }}><input type="checkbox" checked={verifyOnly} onChange={(e) => setVerifyOnly(e.target.checked)} /> Only ⚠ verify items</label>
       </div>
       <p className="muted small">{list.length} task(s). {me.hseq ? 'Click a row to edit (versioned) or clear a verify flag.' : 'Read-only – only the HSEQ Manager edits the library.'}</p>
