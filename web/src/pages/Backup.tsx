@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { saveFile } from '../api';
 import { useRun } from '../ui';
+import { CloudSyncCard, ConnectForm } from '../Sync';
 
 const rt = () => import('../local/runtime');
 const days = (iso: string | null) => (iso ? Math.floor((Date.now() - Date.parse(iso)) / 86400000) : null);
@@ -59,6 +60,11 @@ export function Setup({ onDone }: { onDone: () => void }) {
         {err && <div className="err">{err}</div>}
       </div>
       <div className="card">
+        <b>Using cloud sync on another device?</b>
+        <p className="small muted">Sign in with the same Supabase details to bring that device's data here. It stays in sync from then on.</p>
+        <ConnectForm cta="Sign in and load my data" onConnected={async (pw, c) => { await (await rt()).setupFromCloud(c, pw); onDone(); }} />
+      </div>
+      <div className="card">
         <b>Already using it on another device?</b>
         <p className="small muted">Make a backup on that device (Backup → Make backup → Save to Files or AirDrop), then pick the file here.</p>
         <RestoreButton label="Restore from a backup file…" />
@@ -71,10 +77,18 @@ export function Setup({ onDone }: { onDone: () => void }) {
 export function BackupReminder() {
   const [last, setLast] = useState<string | null | undefined>(undefined);
   useEffect(() => {
-    const check = () => { rt().then((r) => r.backupInfo()).then((i) => setLast(i.last)).catch(() => {}); };
+    const check = () => {
+      rt().then(async (r) => {
+        const st = r.sync.getStatus();
+        // with cloud sync working, the records aren't only on this device: no nagging
+        const syncedRecently = st.state !== 'off' && !!st.last_sync && Date.now() - Date.parse(st.last_sync) < 7 * 86400000;
+        setLast(syncedRecently ? new Date().toISOString() : (await r.backupInfo()).last);
+      }).catch(() => {});
+    };
     check();
     window.addEventListener('backup-made', check);
-    return () => window.removeEventListener('backup-made', check);
+    window.addEventListener('sync-status', check);
+    return () => { window.removeEventListener('backup-made', check); window.removeEventListener('sync-status', check); };
   }, []);
   const d = days(last ?? null);
   if (last === undefined || (d !== null && d < 7)) return null;
@@ -97,7 +111,7 @@ export function Backup() {
   const mb = (n?: number) => (n === undefined ? '?' : `${(n / 1048576).toFixed(n > 1e9 ? 0 : 1)} MB`);
   return (
     <main style={{ maxWidth: 760 }}>
-      <h1>Backup and move between devices</h1>
+      <h1>Backup and sync</h1>
       <div className="card">
         <b>Make a backup</b>
         <p className="small muted">One .zip file with every record and photo. Save it to iCloud Drive (Files), AirDrop it, or email it to yourself. Do this weekly and before any iOS update or app reset.</p>
@@ -105,9 +119,10 @@ export function Backup() {
         <button className="primary" onClick={() => run(async () => { const f = await (await rt()).makeBackup(); await saveFile(f); refresh(); window.dispatchEvent(new Event('backup-made')); }, 'Backup made')}>Make backup</button>
         {msg}
       </div>
+      <CloudSyncCard />
       <div className="card">
         <b>Restore</b>
-        <p className="small muted">Replaces all data on this device with the backup. To move work from your iPad to your iPhone: back up on the iPad, restore on the iPhone. There is no merge – the last restore wins, so work on one device at a time.</p>
+        <p className="small muted">Replaces all data on this device with the backup. With cloud sync on, the restored data then goes to the cloud and your other devices. Without cloud sync, this is how you move work between devices: back up on one, restore on the other (no merge – the last restore wins).</p>
         <RestoreButton />
       </div>
     </main>

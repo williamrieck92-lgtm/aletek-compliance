@@ -12,6 +12,7 @@ import { loadDemo } from '../../../server/src/demo';
 import { matchRoute, isFileOut, type RouteReq } from '../../../server/src/routes';
 import type { Storage } from '../../../server/src/evidence';
 import { todayISO } from '../../../server/src/dates';
+import * as sync from './sync';
 
 const APP = 'aletek-compliance';
 const FORMAT = 1;
@@ -23,9 +24,11 @@ const storage: Storage = {
     return `idb:${key}`;
   },
   async read(url) {
-    const f = await idbGet<{ data: Uint8Array }>('files', url.replace(/^(idb|local):/, ''));
-    if (!f) throw new Error('File not found on this device');
-    return f.data;
+    const key = url.replace(/^(idb|local):/, '');
+    const f = await idbGet<{ data: Uint8Array }>('files', key);
+    if (f) return f.data;
+    if (sync.enabled()) return sync.fetchFile(key); // synced from another device, not downloaded yet
+    throw new Error('File not found on this device');
   },
 };
 
@@ -43,20 +46,65 @@ const saveSoon = () => { if (timer) clearTimeout(timer); timer = setTimeout(save
 
 // ---------- start-up ----------
 export type BootState = 'ready' | 'setup';
+let booted = false;
+const hasData = () => !!db && !!getSetting(db, 'local_user_id', 0);
+
+const hooks: sync.Hooks = {
+  async exportDb() { await saveNow(); return db!.exportBytes(); },
+  async replaceDb(bytes) {
+    const next = await openSqlJs(bytes);
+    initSchema(next);
+    if (!getSetting(next, 'local_user_id', 0)) { next.close(); throw new Error('The cloud copy has no data in it'); }
+    if (timer) { clearTimeout(timer); timer = null; }
+    await saving;
+    const old = db;
+    db = next;
+    old?.close();
+    await idbPut('kv', 'db', bytes);
+    // the screens hold data from the old copy: reload them (not during start-up, before anything is drawn)
+    if (booted) window.dispatchEvent(new Event('data-replaced'));
+  },
+  referencedFiles() {
+    if (!db) return [];
+    return (db.prepare("SELECT file_url FROM evidence WHERE file_url LIKE 'idb:%' OR file_url LIKE 'local:%'").all() as { file_url: string }[])
+      .map((r) => r.file_url.replace(/^(idb|local):/, ''));
+  },
+  hasData,
+};
+
+const withTimeout = <T>(p: Promise<T>, ms: number) => Promise.race([p, new Promise<never>((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
+
+/** Sync, then roll the schedule forward. Rolling after the pull means two devices don't both roll the same day. */
+async function syncThenRoll(waitMs: number) {
+  if (sync.enabled()) await withTimeout(sync.syncNow(), waitMs).catch(() => {});
+  rollForward();
+}
 
 export async function boot(): Promise<BootState> {
   navigator.storage?.persist?.().catch(() => {});
   const bytes = await idbGet<Uint8Array>('kv', 'db');
   db = await openSqlJs(bytes);
   initSchema(db); // CREATE IF NOT EXISTS: also adds tables a newer version needs
+  await sync.init(hooks);
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') saveNow();
-    else rollForward();
+    if (document.visibilityState === 'hidden') { saveNow(); if (sync.getStatus().pending) sync.syncNow().catch(() => {}); }
+    else syncThenRoll(8000);
   });
   window.addEventListener('pagehide', () => { saveNow(); });
-  if (!getSetting(db, 'local_user_id', 0)) return 'setup';
-  rollForward();
+  window.addEventListener('online', () => { sync.syncNow().catch(() => {}); });
+  setInterval(() => { if (sync.enabled() && (sync.getStatus().pending || sync.getStatus().state === 'offline')) sync.syncNow().catch(() => {}); }, 60000);
+  if (!hasData()) { booted = true; return 'setup'; }
+  await syncThenRoll(6000);
+  booted = true;
   return 'ready';
+}
+
+/** New device: sign in to the cloud and take its copy. */
+export async function setupFromCloud(c: sync.SyncConfig, password: string) {
+  const remote = await sync.connect(c, password);
+  if (!remote) { await sync.disconnect(); throw new Error('Nothing in the cloud yet. Start fresh on your main device and connect it there first.'); }
+  await sync.resolveUseCloud();
+  rollForward();
 }
 
 /** First run on this device: load the task library and sites, make the one user, build 12 months. */
@@ -75,6 +123,7 @@ export async function setup(name: string, examples: boolean) {
   setSetting(d, 'last_generated', todayISO());
   if (examples) await loadDemo(d);
   await saveNow();
+  sync.noteChange();
 }
 
 /** What the server's nightly job does, run when the app opens on a new day. */
@@ -87,6 +136,7 @@ export function rollForward() {
   scanNotifications(d, today);
   setSetting(d, 'last_generated', today);
   saveSoon();
+  sync.noteChange(true);
 }
 
 // ---------- requests ----------
@@ -110,7 +160,7 @@ export async function handle(path: string, method: string, body: unknown): Promi
   }
   const ctx = loadCtx(db, getSetting(db, 'local_user_id', 0));
   const out = await m.route.handler({ db, ctx, storage, transport: outboxOnly, params: m.params, query, body: fields, file });
-  if (method.toUpperCase() !== 'GET' || m.route.path === '/api/jobs/run') saveSoon();
+  if (method.toUpperCase() !== 'GET') { saveSoon(); sync.noteChange(); }
   if (isFileOut(out)) {
     const blob = new Blob([out.data as BlobPart], { type: out.mime });
     return { file: { blob, name: out.name, mime: out.mime } };
@@ -159,6 +209,8 @@ export async function restoreBackup(file: File) {
   for (const [k, mime] of Object.entries(m.files as Record<string, string>)) if (z[`files/${k}`]) files[k] = { data: z[`files/${k}`], mime };
   if (timer) clearTimeout(timer);
   db = null; // stop further saves of the old data
-  await idbReplaceAll({ db: z['compliance.db'], last_backup: m.created, restored_from: m.created }, files);
+  await idbReplaceAll({ ...(await sync.carryOver()), db: z['compliance.db'], last_backup: m.created, restored_from: m.created }, files);
   return { created: m.created as string, files: Object.keys(files).length };
 }
+
+export { sync };

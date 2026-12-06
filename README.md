@@ -23,6 +23,8 @@ npm test                      # 52 acceptance tests on node:sqlite
 npm run test:sqljs            # the same tests on sql.js, the database engine used on the device
 ```
 
+**Keep several devices on the same data (optional):** set up a free Supabase project once (`docs/SUPABASE_SETUP.md`), then Backup → Cloud sync on each device.
+
 See `docs/BUILD_NOTES.md` → "On-device, no-login build" for how it works and the risks (backups, one device at a time).
 
 ## Server build (optional: multi-user, Entra sign-in, email)

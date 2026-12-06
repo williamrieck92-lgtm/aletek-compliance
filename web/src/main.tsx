@@ -18,6 +18,7 @@ import { Admin } from './pages/Admin';
 import { SHOW_SITE_FACTS } from './ui';
 import { Backup, BackupReminder, Setup } from './pages/Backup';
 import { FileViewer } from './Viewer';
+import { SyncChip, SyncWatcher } from './Sync';
 
 export interface Me { user: { id: number; name: string; email: string }; roles: { site_id: string; role_code: string }[]; hseq: boolean; sites: string[] }
 interface Ctx { me: Me; sites: any[]; site: string; setSite: (s: string) => void; module: string; setModule: (m: string) => void; reloadSites: () => void }
@@ -88,6 +89,7 @@ function Shell() {
             <option value="">All my sites</option>
             {sites.map((s) => <option key={s.id} value={s.id}>{s.id} – {s.name}</option>)}
           </select>
+          {LOCAL && <SyncChip />}
           <span className="hide-sm">{me.user.name}</span>
           {cfg.mode === 'dev' && <button onClick={() => { setDevUser(null); location.hash = ''; location.reload(); }}>Switch user</button>}
         </div>
@@ -107,6 +109,7 @@ function Shell() {
         {LOCAL && <Route path="/backup" element={<Backup />} />}
       </Routes>
       <FileViewer />
+      {LOCAL && <SyncWatcher />}
     </AppCtx.Provider>
   );
 }

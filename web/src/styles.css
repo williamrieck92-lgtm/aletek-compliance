@@ -154,3 +154,5 @@ header.top .brand { padding: 8px 0; }
   header.top nav a { padding: 15px 7px; font-size: 13px; }
   header.top .brand span { display: none; }
 }
+.sync-chip { color: #ddd; text-decoration: none; font-size: 12px; font-weight: 600; white-space: nowrap; padding: 4px 8px; border: 1px solid #5c5c5c; border-radius: 12px; }
+.sync-chip.bad { color: #fff; background: var(--brand); border-color: var(--brand); }

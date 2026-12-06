@@ -140,3 +140,15 @@ Matched to www.aletek.com.au: charcoal `#1a1819` header with the reversed "ALETE
 ## Site facts hidden (6 Dec 2026)
 
 At your request the Site facts screen, its menu item, the amber "Site fact needed" badges, the Library filter and the dashboard link are hidden (`SHOW_SITE_FACTS = false` in `web/src/ui.tsx`). The engine is unchanged: the 35 fact-driven tasks still show as **Pending configuration** (136 task/site combinations), stay out of the compliance %, and the dashboard shows the count. Clear them by marking N/A per site with a reason, or set the flag back to `true` to answer the facts and let them schedule.
+
+## Cloud sync with Supabase (6 Dec 2026)
+
+Optional, off until you connect a device (Backup → Cloud sync). Set-up steps: `docs/SUPABASE_SETUP.md`; database and storage rules: `docs/supabase-setup.sql`.
+
+**How it works.** Still local-first: each device keeps its full copy and works offline. Sync copies the whole database (gzipped, ~0.3 MB) and each photo to a private Supabase Storage bucket, and keeps the current version number in one Postgres row per user. A device pushes only if the cloud is still on the version it last saw (compare-and-set on that row), so two devices can't overwrite each other silently. When both changed, the app asks which copy to keep; the other stays as a recovery point (last 10 versions, Backup → Cloud sync → Recovery points). The daily schedule roll doesn't count as an edit, so it never triggers the prompt. A device that already has records is never overwritten on connect without asking. Photos download to other devices after a sync, so they're available offline.
+
+**Security.** Row-level security limits every row and file to the signed-in user. Turn public sign-ups off and create your one user in the dashboard. The anon key and project URL are typed into each device, not stored in the (public) repo. Pick the Sydney region so records stay in Australia.
+
+**Tested** against a stand-in for the Supabase endpoints (sign-in, refresh, PostgREST, Storage) with two emulated devices: connect, push with photo, new device loads data and photos, edits both ways, offline edit → conflict prompt on reconnect, keep-device and use-cloud paths (use-cloud saves a backup file first), recovery points, backup restore with sync on, wrong password. **Not yet run against a real Supabase project** – do the first connect on your main device and check the cloud version appears (Table Editor → sync_state) before relying on it.
+
+**Limits.** No merge: if you edit on two devices before either syncs, you choose one copy and the other device's edits since its last sync are dropped (they're still in the safety backup or a recovery point). Free tier: 1 GB files (~1,500–2,500 photos), project pauses after 7 days idle (restore it in the dashboard; devices keep working meanwhile).
