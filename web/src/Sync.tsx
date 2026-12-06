@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { saveFile } from './api';
 import type { SyncStatus, Remote } from './local/sync';
+import { CLOUD } from './cloud-config';
 
 const rt = () => import('./local/runtime');
 const when = (iso?: string | null) => (iso ? new Date(iso).toLocaleString() : 'never');
@@ -65,7 +66,8 @@ export function SyncWatcher() {
 }
 
 export function ConnectForm({ onConnected, cta = 'Connect' }: { onConnected: (password: string, cfg: { url: string; anonKey: string; email: string }) => Promise<void>; cta?: string }) {
-  const [f, setF] = useState({ url: '', anonKey: '', email: '', password: '' });
+  const [f, setF] = useState({ url: CLOUD.url, anonKey: CLOUD.anonKey, email: '', password: '' });
+  const [custom, setCustom] = useState(!CLOUD.url);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const go = async () => {
@@ -75,8 +77,10 @@ export function ConnectForm({ onConnected, cta = 'Connect' }: { onConnected: (pa
   };
   return (
     <>
-      <label>Supabase project URL</label><input value={f.url} onChange={(e) => setF({ ...f, url: e.target.value })} placeholder="https://xxxx.supabase.co" autoCapitalize="off" autoCorrect="off" />
-      <label>Supabase anon (public) key</label><input value={f.anonKey} onChange={(e) => setF({ ...f, anonKey: e.target.value })} placeholder="eyJ…" autoCapitalize="off" autoCorrect="off" />
+      {custom ? <>
+        <label>Supabase project URL</label><input value={f.url} onChange={(e) => setF({ ...f, url: e.target.value })} placeholder="https://xxxx.supabase.co" autoCapitalize="off" autoCorrect="off" />
+        <label>Supabase anon (public) key</label><input value={f.anonKey} onChange={(e) => setF({ ...f, anonKey: e.target.value })} placeholder="eyJ…" autoCapitalize="off" autoCorrect="off" />
+      </> : <p className="small muted" style={{ margin: '6px 0 0' }}>Project: {f.url.replace('https://', '')} · <a href="#" onClick={(e) => { e.preventDefault(); setCustom(true); }}>use a different project</a></p>}
       <label>Email</label><input type="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} autoComplete="username" autoCapitalize="off" />
       <label>Password</label><input type="password" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} autoComplete="current-password" />
       <div style={{ marginTop: 10 }}><button className="primary" disabled={busy || !f.url || !f.anonKey || !f.email || !f.password} onClick={go}>{busy ? 'Connecting…' : cta}</button></div>

@@ -10,7 +10,7 @@ Do this on a PC or iPad in a normal browser.
 2. **Create the tables and storage.** Left menu → **SQL Editor** → New query → paste all of `docs/supabase-setup.sql` → **Run**. It should say "Success. No rows returned".
 3. **Turn off public sign-ups** so nobody else can make an account: Authentication → Sign In / Providers (or Settings) → **Allow new users to sign up: off**.
 4. **Create your login.** Authentication → Users → **Add user** → Create new user → your email and a strong password → tick **Auto Confirm User** → Create.
-5. **Copy two values** from Project Settings → **API** (or the Connect button):
+5. **(Done for this app: the project URL and publishable key are built in, see `web/src/cloud-config.ts`.) For another project, copy two values** from Project Settings → **API** (or the Connect button):
    - Project URL (`https://xxxx.supabase.co`)
    - `anon` / publishable key (the long public one – **not** the `service_role` secret key)
 6. **Connect your main device first** (the one with your records): app → Backup → Cloud sync → paste URL and key, your email and password → Connect. The header shows **☁ Synced** when it's done.
