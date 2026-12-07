@@ -3,9 +3,9 @@
 Draft v0.2, 6 Dec 2026. Compliance Watch reviewed the library the same day (`VERIFY_RESULTS.md`): 116 rows confirmed (verify flags removed), 29 corrections applied, 35 marked **site fact needed**.
 
 Files
-- `FIRE_SAFETY_COMPLIANCE_TOOL_SPEC.md` – 88 tasks (18 site fact needed)
+- `FIRE_SAFETY_COMPLIANCE_TOOL_SPEC.md` – 87 tasks (17 site fact needed)
 - `HSE_COMPLIANCE_TOOL_SPEC.md` – 95 tasks (17 site fact needed)
-- `SITE_FACTS_NEEDED.md` – the 35 questions grouped by site, for William to answer
+- `SITE_FACTS_NEEDED.md` – the 31 questions grouped by site, for William to answer
 - `VERIFY_RESULTS.md` – the Compliance Watch report this version applies
 - `seed/` – sites.json, fire_tasks.json/csv, hse_tasks.json/csv, site_facts.json (same content as the spec tables)
 - `reference/` – text extracted from the two example audit reports (use for the inspection checklist questions)

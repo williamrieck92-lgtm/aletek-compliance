@@ -23,9 +23,9 @@ const answer = (site: string, key: string, value: string) => setSiteFact(db, ctx
 const count = (rows: { frequency_code: string }[]) => rows.reduce((m, r) => ({ ...m, [r.frequency_code]: (m[r.frequency_code] ?? 0) + 1 }), {} as Record<string, number>);
 
 describe('v0.2 seed', () => {
-  it('loads 88 fire + 95 HSE tasks, the site-fact catalogue, and the new flags', () => {
+  it('loads 87 fire + 95 HSE tasks, the site-fact catalogue, and the new flags', () => {
     const c = db.prepare("SELECT module, COUNT(*) n, SUM(flag = 'site_fact_needed') f, SUM(flag = 'verify') v FROM task_template GROUP BY module ORDER BY module").all() as any[];
-    expect(c).toEqual([{ module: 'fire', n: 88, f: 18, v: 0 }, { module: 'hse', n: 95, f: 17, v: 0 }]);
+    expect(c).toEqual([{ module: 'fire', n: 87, f: 17, v: 0 }, { module: 'hse', n: 95, f: 17, v: 0 }]);
     const cat = seed('site_facts.json');
     const defs = db.prepare('SELECT kind, COUNT(*) n FROM site_fact_def GROUP BY kind ORDER BY kind').all() as any[];
     expect(defs).toEqual([{ kind: 'setting', n: cat.related_settings.length }, { kind: 'site_fact', n: cat.site_facts.length }]);
@@ -34,7 +34,7 @@ describe('v0.2 seed', () => {
     const t = db.prepare("SELECT additional_intervals, frequency_from_site_setting, site_fact_keys FROM task_template WHERE id = 'FS-075'").get() as any;
     expect(JSON.parse(t.additional_intervals)).toEqual(['M', 'A']);
     expect(t.frequency_from_site_setting).toBe('fire_pump_driver');
-    expect(JSON.parse((db.prepare("SELECT site_fact_keys k FROM task_template WHERE id = 'FS-087'").get() as any).k)).toEqual(['adopted_fire_code_and_drill_rule', 'landlord_fire_certificate']);
+    expect(JSON.parse((db.prepare("SELECT site_fact_keys k FROM task_template WHERE id = 'FS-065'").get() as any).k)).toEqual(['adopted_fire_code_and_drill_rule']);
   });
   it('knows the new frequency codes 2M, 3M, 2Y and 10Y', () => {
     for (const c of ['2M', '3M', '2Y', '10Y']) expect(FREQUENCIES).toHaveProperty(c);

@@ -1,10 +1,10 @@
 # Site facts needed from William
 
-Compliance Watch (6 Dec 2026, Australia/Brisbane) confirmed 116 seed rows and corrected 29. **35 rows** still need a site-specific fact before the app can treat them as applicable or configured. These are not hard-coded legal values — they are per-site `SiteSetting` entries (see the data model in the specs).
+Compliance Watch (6 Dec 2026, Australia/Brisbane) confirmed 116 seed rows and corrected 29. **34 rows** still need a site-specific fact before the app can treat them as applicable or configured. These are not hard-coded legal values — they are per-site `SiteSetting` entries (see the data model in the specs).
 
 Please answer each question for the site it sits under. One answer can cover several task IDs. Unanswered facts show as an amber **Site fact needed** badge and those tasks stay in 'Pending configuration' (excluded from on-time compliance %) until you answer or mark the task not applicable.
 
-**35 task IDs** across **32 questions** (some questions serve more than one task; some apply to more than one site).
+**34 task IDs** across **31 questions** (some questions serve more than one task; some apply to more than one site).
 
 ## Company-level (answer once)
 
@@ -51,8 +51,8 @@ Please answer each question for the site it sits under. One answer can cover sev
 
 - **workers_comp_status** — Is the El Paso establishment a Texas workers' compensation subscriber? If yes, attach the broker certificate. (AU sites: keep the relevant WorkCover/icare certificate current.)
   - Tasks: HS-012
-  - Texas private employers may be non-subscribers. William has said ELP is likely a subscriber but will confirm. CA and CO require coverage. AU: Qld Workers' Compensation and Rehabilitation Act 2003; NSW icare; WA Workers' Compensation and Injury Management Act 2023.
-  - Suggested answers: ELP subscriber; ELP non-subscriber; AU/CA/CO certificate on file
+  - Texas private employers may be non-subscribers. William has said ELP is likely a subscriber but will confirm. AU: Qld Workers' Compensation and Rehabilitation Act 2003; NSW icare; WA Workers' Compensation and Injury Management Act 2023.
+  - Suggested answers: ELP subscriber; ELP non-subscriber; AU certificate on file
 
 - **env_licence_or_conditioned_emp** — Does this site hold an environment-protection licence, or is a statutory environmental management plan required by a licence, development approval or authority condition? If yes, give the licence number and annual-return due date.
   - Tasks: HS-023, HS-032
@@ -138,8 +138,8 @@ Please answer each question for the site it sits under. One answer can cover sev
 
 - **workers_comp_status** — Is the El Paso establishment a Texas workers' compensation subscriber? If yes, attach the broker certificate. (AU sites: keep the relevant WorkCover/icare certificate current.)
   - Tasks: HS-012
-  - Texas private employers may be non-subscribers. William has said ELP is likely a subscriber but will confirm. CA and CO require coverage. AU: Qld Workers' Compensation and Rehabilitation Act 2003; NSW icare; WA Workers' Compensation and Injury Management Act 2023.
-  - Suggested answers: ELP subscriber; ELP non-subscriber; AU/CA/CO certificate on file
+  - Texas private employers may be non-subscribers. William has said ELP is likely a subscriber but will confirm. AU: Qld Workers' Compensation and Rehabilitation Act 2003; NSW icare; WA Workers' Compensation and Injury Management Act 2023.
+  - Suggested answers: ELP subscriber; ELP non-subscriber; AU certificate on file
 
 - **env_licence_or_conditioned_emp** — Does this site hold an environment-protection licence, or is a statutory environmental management plan required by a licence, development approval or authority condition? If yes, give the licence number and annual-return due date.
   - Tasks: HS-023, HS-032
@@ -207,8 +207,8 @@ Please answer each question for the site it sits under. One answer can cover sev
 
 - **workers_comp_status** — Is the El Paso establishment a Texas workers' compensation subscriber? If yes, attach the broker certificate. (AU sites: keep the relevant WorkCover/icare certificate current.)
   - Tasks: HS-012
-  - Texas private employers may be non-subscribers. William has said ELP is likely a subscriber but will confirm. CA and CO require coverage. AU: Qld Workers' Compensation and Rehabilitation Act 2003; NSW icare; WA Workers' Compensation and Injury Management Act 2023.
-  - Suggested answers: ELP subscriber; ELP non-subscriber; AU/CA/CO certificate on file
+  - Texas private employers may be non-subscribers. William has said ELP is likely a subscriber but will confirm. AU: Qld Workers' Compensation and Rehabilitation Act 2003; NSW icare; WA Workers' Compensation and Injury Management Act 2023.
+  - Suggested answers: ELP subscriber; ELP non-subscriber; AU certificate on file
 
 - **env_licence_or_conditioned_emp** — Does this site hold an environment-protection licence, or is a statutory environmental management plan required by a licence, development approval or authority condition? If yes, give the licence number and annual-return due date.
   - Tasks: HS-023, HS-032
@@ -281,8 +281,8 @@ Please answer each question for the site it sits under. One answer can cover sev
 
 - **workers_comp_status** — Is the El Paso establishment a Texas workers' compensation subscriber? If yes, attach the broker certificate. (AU sites: keep the relevant WorkCover/icare certificate current.)
   - Tasks: HS-012
-  - Texas private employers may be non-subscribers. William has said ELP is likely a subscriber but will confirm. CA and CO require coverage. AU: Qld Workers' Compensation and Rehabilitation Act 2003; NSW icare; WA Workers' Compensation and Injury Management Act 2023.
-  - Suggested answers: ELP subscriber; ELP non-subscriber; AU/CA/CO certificate on file
+  - Texas private employers may be non-subscribers. William has said ELP is likely a subscriber but will confirm. AU: Qld Workers' Compensation and Rehabilitation Act 2003; NSW icare; WA Workers' Compensation and Injury Management Act 2023.
+  - Suggested answers: ELP subscriber; ELP non-subscriber; AU certificate on file
 
 - **env_licence_or_conditioned_emp** — Does this site hold an environment-protection licence, or is a statutory environmental management plan required by a licence, development approval or authority condition? If yes, give the licence number and annual-return due date.
   - Tasks: HS-023, HS-032
@@ -345,8 +345,8 @@ Please answer each question for the site it sits under. One answer can cover sev
   - Suggested answers: Total evacuation (1910.157(b) exemption may apply if EAP/FPP meet 1910.38/39); Employees expected to use extinguishers (1910.157(g) annual training applies); Designated fire-fighters only (g)(3)–(4)
 
 - **adopted_fire_code_and_drill_rule** — What fire-code edition has the city adopted, and what evacuation-drill frequency does the AHJ require?
-  - Tasks: FS-065, FS-086, FS-087
-  - OSHA 1910.38 does not set a drill frequency. Annual is a reasonable default until the AHJ rule is confirmed. El Paso: confirm IFC year and operational permits. Denver: Denver Fire Code (typically IFC-based). LA and San Francisco: California Fire Code plus city amendments. California is a Cal/OSHA state-plan state.
+  - Tasks: FS-065, FS-086
+  - OSHA 1910.38 does not set a drill frequency. Annual is a reasonable default until the AHJ rule is confirmed. El Paso: confirm IFC year and operational permits.
 
 - **operational_permits** — Which El Paso Fire Department operational permits and inspection certificates does the site need, and are they current?
   - Tasks: FS-086
@@ -378,8 +378,8 @@ Please answer each question for the site it sits under. One answer can cover sev
 
 - **workers_comp_status** — Is the El Paso establishment a Texas workers' compensation subscriber? If yes, attach the broker certificate. (AU sites: keep the relevant WorkCover/icare certificate current.)
   - Tasks: HS-012
-  - Texas private employers may be non-subscribers. William has said ELP is likely a subscriber but will confirm. CA and CO require coverage. AU: Qld Workers' Compensation and Rehabilitation Act 2003; NSW icare; WA Workers' Compensation and Injury Management Act 2023.
-  - Suggested answers: ELP subscriber; ELP non-subscriber; AU/CA/CO certificate on file
+  - Texas private employers may be non-subscribers. William has said ELP is likely a subscriber but will confirm. AU: Qld Workers' Compensation and Rehabilitation Act 2003; NSW icare; WA Workers' Compensation and Injury Management Act 2023.
+  - Suggested answers: ELP subscriber; ELP non-subscriber; AU certificate on file
 
 - **rcra_generator_category** — What is the El Paso RCRA hazardous-waste generator category (VSQG, SQG or LQG)? Is any AU site a licensed waste facility?
   - Tasks: HS-025
@@ -439,66 +439,6 @@ Please answer each question for the site it sits under. One answer can cover sev
   - Company-wide peak was 24 in 2025, which may include the offices. Confirm the El Paso establishment figure. If ≥20, the 2 March 2027 300A ITA filing stands.
   - Suggested answers: Fewer than 20; 20–99; 100–249; 250 or more
 
-## Denver (DEN) — office, Colorado (federal OSHA)
-
-- **adopted_fire_code_and_drill_rule** — What fire-code edition has the city adopted, and what evacuation-drill frequency does the AHJ require?
-  - Tasks: FS-065, FS-086, FS-087
-  - OSHA 1910.38 does not set a drill frequency. Annual is a reasonable default until the AHJ rule is confirmed. El Paso: confirm IFC year and operational permits. Denver: Denver Fire Code (typically IFC-based). LA and San Francisco: California Fire Code plus city amendments. California is a Cal/OSHA state-plan state.
-
-- **landlord_fire_certificate** — Does the landlord hold the annual fire/life-safety inspection certificate, and is the legal duty on the building owner or on Aletek as tenant?
-  - Tasks: FS-087
-  - Landlord certificates are a practical control; in many multi-tenant offices the legal duty sits with the building owner.
-  - Suggested answers: Landlord holds certificate; owner duty; Aletek must obtain/hold it; Shared / other
-
-- **alarm_monitoring_interval** — What signal-transmission / central-station test interval is required by the monitoring contract and the adopted NFPA 72 edition?
-  - Tasks: FS-070
-  - Quarterly is a common industry interval but was not verified from the current NFPA 72 table. Confirm against the contract and adopted edition.
-
-- **workers_comp_status** — Is the El Paso establishment a Texas workers' compensation subscriber? If yes, attach the broker certificate. (AU sites: keep the relevant WorkCover/icare certificate current.)
-  - Tasks: HS-012
-  - Texas private employers may be non-subscribers. William has said ELP is likely a subscriber but will confirm. CA and CO require coverage. AU: Qld Workers' Compensation and Rehabilitation Act 2003; NSW icare; WA Workers' Compensation and Injury Management Act 2023.
-  - Suggested answers: ELP subscriber; ELP non-subscriber; AU/CA/CO certificate on file
-
-## Los Angeles (LAX) — office, California (Cal/OSHA state plan)
-
-- **adopted_fire_code_and_drill_rule** — What fire-code edition has the city adopted, and what evacuation-drill frequency does the AHJ require?
-  - Tasks: FS-065, FS-086, FS-087
-  - OSHA 1910.38 does not set a drill frequency. Annual is a reasonable default until the AHJ rule is confirmed. El Paso: confirm IFC year and operational permits. Denver: Denver Fire Code (typically IFC-based). LA and San Francisco: California Fire Code plus city amendments. California is a Cal/OSHA state-plan state.
-
-- **landlord_fire_certificate** — Does the landlord hold the annual fire/life-safety inspection certificate, and is the legal duty on the building owner or on Aletek as tenant?
-  - Tasks: FS-087
-  - Landlord certificates are a practical control; in many multi-tenant offices the legal duty sits with the building owner.
-  - Suggested answers: Landlord holds certificate; owner duty; Aletek must obtain/hold it; Shared / other
-
-- **alarm_monitoring_interval** — What signal-transmission / central-station test interval is required by the monitoring contract and the adopted NFPA 72 edition?
-  - Tasks: FS-070
-  - Quarterly is a common industry interval but was not verified from the current NFPA 72 table. Confirm against the contract and adopted edition.
-
-- **workers_comp_status** — Is the El Paso establishment a Texas workers' compensation subscriber? If yes, attach the broker certificate. (AU sites: keep the relevant WorkCover/icare certificate current.)
-  - Tasks: HS-012
-  - Texas private employers may be non-subscribers. William has said ELP is likely a subscriber but will confirm. CA and CO require coverage. AU: Qld Workers' Compensation and Rehabilitation Act 2003; NSW icare; WA Workers' Compensation and Injury Management Act 2023.
-  - Suggested answers: ELP subscriber; ELP non-subscriber; AU/CA/CO certificate on file
-
-## San Francisco (SFO) — office, California (Cal/OSHA state plan)
-
-- **adopted_fire_code_and_drill_rule** — What fire-code edition has the city adopted, and what evacuation-drill frequency does the AHJ require?
-  - Tasks: FS-065, FS-086, FS-087
-  - OSHA 1910.38 does not set a drill frequency. Annual is a reasonable default until the AHJ rule is confirmed. El Paso: confirm IFC year and operational permits. Denver: Denver Fire Code (typically IFC-based). LA and San Francisco: California Fire Code plus city amendments. California is a Cal/OSHA state-plan state.
-
-- **landlord_fire_certificate** — Does the landlord hold the annual fire/life-safety inspection certificate, and is the legal duty on the building owner or on Aletek as tenant?
-  - Tasks: FS-087
-  - Landlord certificates are a practical control; in many multi-tenant offices the legal duty sits with the building owner.
-  - Suggested answers: Landlord holds certificate; owner duty; Aletek must obtain/hold it; Shared / other
-
-- **alarm_monitoring_interval** — What signal-transmission / central-station test interval is required by the monitoring contract and the adopted NFPA 72 edition?
-  - Tasks: FS-070
-  - Quarterly is a common industry interval but was not verified from the current NFPA 72 table. Confirm against the contract and adopted edition.
-
-- **workers_comp_status** — Is the El Paso establishment a Texas workers' compensation subscriber? If yes, attach the broker certificate. (AU sites: keep the relevant WorkCover/icare certificate current.)
-  - Tasks: HS-012
-  - Texas private employers may be non-subscribers. William has said ELP is likely a subscriber but will confirm. CA and CO require coverage. AU: Qld Workers' Compensation and Rehabilitation Act 2003; NSW icare; WA Workers' Compensation and Injury Management Act 2023.
-  - Suggested answers: ELP subscriber; ELP non-subscriber; AU/CA/CO certificate on file
-
 ## Related settings from corrected rows (not in the 35)
 
 These came up in Compliance Watch's corrections as 'only if installed' or 'interval depends on site type'. They are also `SiteSetting` / `asset_flags` values, not hard-coded, but they were not counted in the 35.
@@ -510,6 +450,6 @@ These came up in Compliance Watch's corrections as 'only if installed' or 'inter
 - **has_fire_generator** (BDG, MKY, RUT, PER) — Is there a standby generator for fire systems? Tasks: FS-040. Corrected row. Do not cite AS 1851 for generator tests; use AS 3010. Interval not verified from the Standard text.
 - **has_emergency_lift** (BDG, MKY, RUT, PER) — Is there an emergency lift with fire-service control? Tasks: FS-041. Corrected row. Outside AS 1851; use AS 1735 series. 6-monthly interval not verified from AS 1735.
 - **has_fire_pump_elp** (ELP) — Is there a fire pump at El Paso, and is the driver diesel or electric? Tasks: FS-075. Corrected row. Diesel: weekly no-flow; electric: monthly no-flow; annual flow test (NFPA 25).
-- **alarm_supervised** (ELP, DEN, LAX, SFO) — Is the employee alarm system supervised under OSHA 1910.165(d)(4)? Tasks: FS-068. Corrected row. Non-supervised systems: test every two months. Supervised circuitry: (d)(4) does not set an annual OSHA test interval.
+- **alarm_supervised** (ELP) — Is the employee alarm system supervised under OSHA 1910.165(d)(4)? Tasks: FS-068. Corrected row. Non-supervised systems: test every two months. Supervised circuitry: (d)(4) does not set an annual OSHA test interval.
 - **has_asbestos** (BDG, MKY, RUT, PER) — Does this building contain, or is it likely to contain, asbestos or ACM? Tasks: HS-039. Corrected row. Asbestos management plan: review at least every 5 years and on r 430 triggers. Register review is event-based (r 426).
 - **electrical_environment** (BDG, MKY, RUT, PER) — What is the electrical environment for test-and-tag (construction, factory/workshop, or office/low-risk)? Tasks: HS-057. Corrected row. Typical intervals: 3 months construction; 6 months factory/workshop; 5 years many offices. Not a uniform 6 months.

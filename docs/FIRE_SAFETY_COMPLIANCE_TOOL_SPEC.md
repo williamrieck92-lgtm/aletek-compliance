@@ -25,7 +25,7 @@ Roles are assigned per site (a user can be SITE_LEAD at MKY and VIEWER elsewhere
 
 ## 2. Multi-site setup and jurisdiction tags
 
-Each site has a `jurisdiction` tag that selects which legal references apply. Tags: **QLD**, **NSW**, **WA**, **TX_US_FED** (Texas, federal OSHA). Denver, Los Angeles and San Francisco are tagged **US_FED** with a state note: California is a Cal/OSHA state-plan state (California Fire Code plus city amendments; state posters). Colorado and Texas are federal-OSHA states for private employers; Colorado still requires state labour and workers' compensation posters in addition to the federal OSHA poster.
+Each site has a `jurisdiction` tag that selects which legal references apply. Tags: **QLD**, **NSW**, **WA**, **TX_US_FED** (Texas, federal OSHA). El Paso is the only US site; Texas is a federal-OSHA state for private employers.
 
 | Site ID | Site | Country | Jurisdiction tag | Type |
 |---|---|---|---|---|
@@ -34,9 +34,6 @@ Each site has a `jurisdiction` tag that selects which legal references apply. Ta
 | RUT | Rutherford | AU | NSW | Operations |
 | PER | Perth | AU | WA | Operations |
 | ELP | El Paso | US | TX_US_FED | Only US manufacturing site |
-| DEN | Denver | US | US_FED | Office (Colorado; federal OSHA plus state labour/workers' compensation posters) |
-| LAX | Los Angeles | US | US_FED | Office (California; Cal/OSHA state plan) |
-| SFO | San Francisco | US | US_FED | Office (California; Cal/OSHA state plan) |
 
 Rules: (1) A library task has a `sites` list; instances are generated only for sites in that list **and** where the site's `asset_flags` allow it (e.g. `has_sprinklers`, `has_hydrants`, `has_fire_pump`, `has_generator`, `has_lift`, `has_stairwell_pressurisation`, `has_ewis`). Tasks marked "where installed" must be gated by an asset flag. (2) Site addresses and building classes are TBC and must be captured on onboarding (building class, floor area, accommodation units Y/N, FDAS monitored Y/N). (3) Every task shows its jurisdiction badge and reference text.
 
@@ -112,7 +109,7 @@ Use these entities (relational; SQL Server/Azure SQL or SQLite for the first pha
 
 ## 4. Compliance task library
 
-**88 tasks.** Seed files: `seed/fire_tasks.json` and `seed/fire_tasks.csv` (identical content to the table below). Frequency codes are in section 3. Sites use the Site IDs above. Compliance Watch reviewed the library on 6 Dec 2026 (see `VERIFY_RESULTS.md`): 116 rows confirmed, 29 corrected, 35 need a site fact from William. Confirmed items no longer carry a verify flag. Rows flagged **site fact needed** are driven by `SiteSetting` values (keys listed in the Flag column) — do not hard-code those values. A frequency shown as `M +6M,A,5Y` means generate the additional intervals as well.
+**87 tasks.** Seed files: `seed/fire_tasks.json` and `seed/fire_tasks.csv` (identical content to the table below). Frequency codes are in section 3. Sites use the Site IDs above. Compliance Watch reviewed the library on 6 Dec 2026 (see `VERIFY_RESULTS.md`): 116 rows confirmed, 29 corrected, 34 need a site fact from William. Confirmed items no longer carry a verify flag. Rows flagged **site fact needed** are driven by `SiteSetting` values (keys listed in the Flag column) — do not hard-code those values. A frequency shown as `M +6M,A,5Y` means generate the additional intervals as well.
 
 | ID | Task | Freq | Legal / standard ref | Role | Evidence | Sites | Flag |
 |---|---|---|---|---|---|---|---|
@@ -179,19 +176,19 @@ Use these entities (relational; SQL Server/Azure SQL or SQLite for the first pha
 | FS-056 | ECO roster/contact list reviewed after staff changes | Q | AS 3745 | CHIEF_WARDEN | Updated roster | BDG,MKY,RUT,PER |  |
 | FS-057 | Fire-brigade liaison / pre-incident plan and site plan provided | A | No general statutory duty was confirmed requiring every occupier to lodge a pre-incident plan with the brigade in Qld, NSW or WA. Some AHJs or monitored-alarm contracts request a site plan. | SITE_LEAD | Plan and confirmation | BDG,MKY,RUT,PER | site fact needed (pre_incident_plan_required) |
 | FS-058 | Fire safety installations register and schedule updated | A | AS 1851; state requirements | FIRE_SAFETY_ADVISER | Register export | BDG,MKY,RUT,PER |  |
-| | **F. El Paso TX and US sites – OSHA / NFPA** | | | | | | |
-| FS-059 | Portable extinguishers – monthly visual inspection | M | OSHA 1910.157(e); NFPA 10 | FIRE_WARDEN | Checklist + tag | ELP,DEN,LAX,SFO |  |
-| FS-060 | Portable extinguishers – annual maintenance check with tag | A | OSHA 1910.157(e); NFPA 10 | FIRE_CONTRACTOR | Maintenance tag and report | ELP,DEN,LAX,SFO |  |
-| FS-061 | Portable extinguishers – 6-year maintenance (stored-pressure dry chemical) and hydrostatic tests | 6Y | NFPA 10; OSHA 1910.157(f) | FIRE_CONTRACTOR | Test record by serial | ELP,DEN,LAX,SFO |  |
+| | **F. El Paso TX – OSHA / NFPA** | | | | | | |
+| FS-059 | Portable extinguishers – monthly visual inspection | M | OSHA 1910.157(e); NFPA 10 | FIRE_WARDEN | Checklist + tag | ELP |  |
+| FS-060 | Portable extinguishers – annual maintenance check with tag | A | OSHA 1910.157(e); NFPA 10 | FIRE_CONTRACTOR | Maintenance tag and report | ELP |  |
+| FS-061 | Portable extinguishers – 6-year maintenance (stored-pressure dry chemical) and hydrostatic tests | 6Y | NFPA 10; OSHA 1910.157(f) | FIRE_CONTRACTOR | Test record by serial | ELP |  |
 | FS-062 | Extinguisher placement and travel-distance review | A | OSHA 1910.157(d); NFPA 10 | PROD_SUPERVISOR | Floor plan markup | ELP |  |
 | FS-063 | Employee extinguisher training (on hire and annually) where employees are expected to use extinguishers | A | OSHA 1910.157(g): if extinguishers are provided for employee use, educational program on hire and at least annually; designated fire-fighters also need equipment training on assignment and annually (g)(3)–(4). If a written total-evacuation policy applies and an EAP/FPP meeting 1910.38/39 exists, 1910.157(b) exemptions can remove some distribution, inspection and training duties. | PROD_SUPERVISOR | Training roster | ELP | site fact needed (extinguisher_policy) |
-| FS-064 | Emergency Action Plan written, reviewed and communicated | A | OSHA 1910.38 | HSEQ_MANAGER | EAP document, employee acknowledgement | ELP,DEN,LAX,SFO |  |
-| FS-065 | Evacuation drill conducted and recorded | A | OSHA 1910.38 does not set a drill frequency. NFPA 101 typically requires at least annual drills in business occupancies (paywalled). The binding frequency is the local fire code / AHJ (El Paso, Denver, Los Angeles, San Francisco). Annual is a reasonable default until the AHJ is confirmed. | PROD_SUPERVISOR | Drill record, times, debrief | ELP,DEN,LAX,SFO | site fact needed (adopted_fire_code_and_drill_rule) |
-| FS-066 | Fire Prevention Plan reviewed (hazards, housekeeping, maintenance of heat-producing equipment) | A | OSHA 1910.39 | HSEQ_MANAGER | Plan document | ELP,DEN,LAX,SFO |  |
-| FS-067 | Exit routes: clear, unlocked, lit, marked | M | OSHA 1910.37; NFPA 101 | PROD_SUPERVISOR | Checklist + photos | ELP,DEN,LAX,SFO |  |
-| FS-068 | Employee alarm system – test every two months if the system is not supervised (rotate actuation devices); supervised systems follow 1910.165(d)(4) and the adopted NFPA 72 schedule, not a default annual OSHA test | 2M | OSHA 1910.165(d)(2) (non-supervised: every two months, different actuation device each time); 1910.165(d)(4) (supervision of supervised circuitry installed after 1 Jan 1981 — does not set an annual test); NFPA 72 if adopted by the AHJ | FACILITIES | Test record | ELP,DEN,LAX,SFO |  |
-| FS-069 | Fire detection system – inspection, test and maintenance | A | OSHA 1910.164; NFPA 72 | FIRE_CONTRACTOR | ITM report | ELP,DEN,LAX,SFO |  |
-| FS-070 | Fire alarm monitoring – signal transmission test to central station | Q | NFPA 72 (paywalled) and the central-station contract. Quarterly is a common industry interval but was not verified from the current NFPA 72 table. | FIRE_CONTRACTOR | Test record | ELP,DEN,LAX,SFO | site fact needed (alarm_monitoring_interval) |
+| FS-064 | Emergency Action Plan written, reviewed and communicated | A | OSHA 1910.38 | HSEQ_MANAGER | EAP document, employee acknowledgement | ELP |  |
+| FS-065 | Evacuation drill conducted and recorded | A | OSHA 1910.38 does not set a drill frequency. NFPA 101 typically requires at least annual drills in business occupancies (paywalled). The binding frequency is the local fire code / AHJ (El Paso). Annual is a reasonable default until the AHJ is confirmed. | PROD_SUPERVISOR | Drill record, times, debrief | ELP | site fact needed (adopted_fire_code_and_drill_rule) |
+| FS-066 | Fire Prevention Plan reviewed (hazards, housekeeping, maintenance of heat-producing equipment) | A | OSHA 1910.39 | HSEQ_MANAGER | Plan document | ELP |  |
+| FS-067 | Exit routes: clear, unlocked, lit, marked | M | OSHA 1910.37; NFPA 101 | PROD_SUPERVISOR | Checklist + photos | ELP |  |
+| FS-068 | Employee alarm system – test every two months if the system is not supervised (rotate actuation devices); supervised systems follow 1910.165(d)(4) and the adopted NFPA 72 schedule, not a default annual OSHA test | 2M | OSHA 1910.165(d)(2) (non-supervised: every two months, different actuation device each time); 1910.165(d)(4) (supervision of supervised circuitry installed after 1 Jan 1981 — does not set an annual test); NFPA 72 if adopted by the AHJ | FACILITIES | Test record | ELP |  |
+| FS-069 | Fire detection system – inspection, test and maintenance | A | OSHA 1910.164; NFPA 72 | FIRE_CONTRACTOR | ITM report | ELP |  |
+| FS-070 | Fire alarm monitoring – signal transmission test to central station | Q | NFPA 72 (paywalled) and the central-station contract. Quarterly is a common industry interval but was not verified from the current NFPA 72 table. | FIRE_CONTRACTOR | Test record | ELP | site fact needed (alarm_monitoring_interval) |
 | FS-071 | Automatic sprinkler system – weekly/monthly gauge, valve and control inspection | M | NFPA 25 (paywalled) is the correct sprinkler ITM standard; OSHA 1910.159 is the OSHA sprinkler section. Weekly vs monthly gauge/valve checks depend on system type (wet/dry) in NFPA 25. Only if a sprinkler system exists. | FACILITIES | Inspection record | ELP | site fact needed (has_sprinklers) |
 | FS-072 | Sprinkler – quarterly alarm/waterflow device test | Q | NFPA 25 (quarterly waterflow/alarm-device testing is the standard item; paywalled). Only if installed. | FIRE_CONTRACTOR | Test record | ELP | site fact needed (has_sprinklers) |
 | FS-073 | Sprinkler – annual inspection and main drain test | A | NFPA 25 (annual inspection and main-drain test; paywalled). Only if installed. | FIRE_CONTRACTOR | Inspection report | ELP | site fact needed (has_sprinklers) |
@@ -199,17 +196,16 @@ Use these entities (relational; SQL Server/Azure SQL or SQLite for the first pha
 | FS-075 | Fire pump – no-flow run test (weekly if diesel, monthly if electric) and annual flow test | W +M,A | NFPA 25 (diesel fire pumps — weekly no-flow run; electric fire pumps — monthly; annual flow test). Official NFPA/AHJ summaries; Standard is paywalled. | FIRE_CONTRACTOR | Run log; flow test report | ELP |  |
 | FS-076 | Standpipe and hose systems – inspection and test | A | OSHA 1910.158; hose test/inspection intervals in NFPA 25 (paywalled). Only if installed. | FIRE_CONTRACTOR | Report | ELP | site fact needed (has_standpipe) |
 | FS-077 | Private fire hydrants – annual operation and flow check | A | NFPA 25 (annual private-hydrant operation/flow; paywalled). Only if private hydrants exist. | FIRE_CONTRACTOR | Report | ELP | site fact needed (has_private_hydrants) |
-| FS-078 | Emergency lighting – monthly 30-second functional test | M | NFPA 101 7.9.3 (monthly 30-second functional test). OSHA 1910.36/.37 require exit-route lighting but not these test intervals. | FACILITIES | Test log | ELP,DEN,LAX,SFO |  |
-| FS-079 | Fire doors – annual inspection | A | NFPA 80 | FIRE_CONTRACTOR | Inspection report | ELP,DEN,LAX,SFO |  |
+| FS-078 | Emergency lighting – monthly 30-second functional test | M | NFPA 101 7.9.3 (monthly 30-second functional test). OSHA 1910.36/.37 require exit-route lighting but not these test intervals. | FACILITIES | Test log | ELP |  |
+| FS-079 | Fire doors – annual inspection | A | NFPA 80 | FIRE_CONTRACTOR | Inspection report | ELP |  |
 | FS-080 | Emergency/standby generator – weekly inspection, monthly load run | M | NFPA 110 | FACILITIES | Run log | ELP |  |
 | FS-081 | Fixed extinguishing systems (paint booth/kitchen hood/clean agent) – semi-annual service | 6M | OSHA 1910.160 (general rule for fixed extinguishing systems). Matching NFPA standard depends on the system: NFPA 17/17A (dry/wet chemical), NFPA 96 (kitchen hood), NFPA 2001 (clean agent). Interval is typically semi-annual for many of these (paywalled). | FIRE_CONTRACTOR | Service tag + report | ELP | site fact needed (fixed_extinguishing_systems) |
 | FS-082 | Hot work permit program | EVENT | OSHA 1910.252(a); NFPA 51B | PROD_SUPERVISOR | Permit + fire watch sign-off | ELP |  |
 | FS-083 | Flammable liquid storage and handling inspection | M | OSHA 1910.106; NFPA 30 | PROD_SUPERVISOR | Inspection sheet | ELP |  |
 | FS-084 | Powered industrial truck battery charging area inspection (fire/ventilation/eyewash) | M | OSHA 1910.178(g) | PROD_SUPERVISOR | Checklist | ELP |  |
-| FS-085 | Fire risk assessment / insurer loss-control survey actions reviewed | A | Insurer survey; NFPA 101 | HSEQ_MANAGER | Report, action list | ELP,DEN,LAX,SFO |  |
+| FS-085 | Fire risk assessment / insurer loss-control survey actions reviewed | A | Insurer survey; NFPA 101 | HSEQ_MANAGER | Report, action list | ELP |  |
 | FS-086 | Local fire code (AHJ) – El Paso Fire Department inspection, operational permits and certificates current | A | Fire code edition adopted by the City of El Paso and any operational permits the Fire Department requires (typically an IFC-based adoption — confirm the year). | HSEQ_MANAGER | Permit/inspection reports | ELP | site fact needed (adopted_fire_code_and_drill_rule, operational_permits) |
-| FS-087 | Office sites: obtain landlord's annual fire/life-safety inspection certificates and run building evacuation drill | A | California offices: California Fire Code and city amendments for Los Angeles and San Francisco (Cal/OSHA is a state plan). Denver: Denver Fire Code (typically based on the IFC). Landlord certificates are a practical control; the legal duty often sits with the building owner in multi-tenant offices. | SITE_LEAD | Landlord certificate copies | DEN,LAX,SFO | site fact needed (adopted_fire_code_and_drill_rule, landlord_fire_certificate) |
-| FS-088 | Emergency lighting – annual 90-minute full-duration test | A | NFPA 101 7.9.3 (annual 90-minute full-duration test). Companion to the FS-078 monthly 30-second test. OSHA 1910.36/.37 require exit-route lighting but not these test intervals. | FACILITIES | Test log | ELP,DEN,LAX,SFO |  |
+| FS-088 | Emergency lighting – annual 90-minute full-duration test | A | NFPA 101 7.9.3 (annual 90-minute full-duration test). Companion to the FS-078 monthly 30-second test. OSHA 1910.36/.37 require exit-route lighting but not these test intervals. | FACILITIES | Test log | ELP |  |
 
 
 The app must show **site fact needed** tasks with an amber badge and a link to the unanswered SiteSetting keys. Only HSEQ_MANAGER (or a nominated admin) can set or change a site fact, with the source recorded. Do not silently treat an unanswered fact as 'not applicable'.
@@ -271,7 +267,7 @@ Provided as files (also described above): `seed/sites.json`, `seed/fire_tasks.js
 
 Sites seed (JSON):
 ```json
-[{"id": "BDG", "name": "Bundaberg (Head Office)", "country": "AU", "jurisdiction": "QLD"}, {"id": "MKY", "name": "Mackay", "country": "AU", "jurisdiction": "QLD"}, {"id": "RUT", "name": "Rutherford", "country": "AU", "jurisdiction": "NSW"}, {"id": "PER", "name": "Perth", "country": "AU", "jurisdiction": "WA"}, {"id": "ELP", "name": "El Paso", "country": "US", "jurisdiction": "TX_US_FED"}, {"id": "DEN", "name": "Denver", "country": "US", "jurisdiction": "US_FED"}, {"id": "LAX", "name": "Los Angeles", "country": "US", "jurisdiction": "US_FED"}, {"id": "SFO", "name": "San Francisco", "country": "US", "jurisdiction": "US_FED"}]
+[{"id": "BDG", "name": "Bundaberg (Head Office)", "country": "AU", "jurisdiction": "QLD"}, {"id": "MKY", "name": "Mackay", "country": "AU", "jurisdiction": "QLD"}, {"id": "RUT", "name": "Rutherford", "country": "AU", "jurisdiction": "NSW"}, {"id": "PER", "name": "Perth", "country": "AU", "jurisdiction": "WA"}, {"id": "ELP", "name": "El Paso", "country": "US", "jurisdiction": "TX_US_FED"}]
 ```
 First task seed entry (shape):
 ```json
@@ -296,7 +292,7 @@ First task seed entry (shape):
 
 ## 10. Acceptance criteria
 
-1. Admin can create all 8 sites with jurisdiction tags and asset flags; the library loads from seed with 88 tasks.
+1. Admin can create all 5 sites with jurisdiction tags and asset flags; the library loads from seed with 87 tasks.
 2. "Generate year" for a site creates the correct instances (right frequency, anchor and due date) and re-running creates no duplicates.
 3. A task for a jurisdiction/site not in its `sites` list, or with an asset flag off, never appears.
 4. Status moves to Overdue the day after the due date; statutory due dates cannot be edited without a reason; overdue statutory tasks escalate to HSEQ_MANAGER after 7 days.
@@ -314,7 +310,7 @@ First task seed entry (shape):
 
 | Phase | Scope | Exit check |
 |---|---|---|
-| 0 Setup (1 wk) | Repo, Entra SSO, DB, seed load (including `site_facts.json`), CI | Seed loads 88 tasks, 8 sites and the site-fact catalogue |
+| 0 Setup (1 wk) | Repo, Entra SSO, DB, seed load (including `site_facts.json`), CI | Seed loads 87 tasks, 5 sites and the site-fact catalogue |
 | 1 Core (3 wks) | Sites/roles, task library admin, recurrence engine, task list, evidence upload, status/overdue logic | Acceptance 1–5 |
 | 2 Actions & inspections (2 wks) | Checklist runner with scoring and photos, action register, repeat findings | Acceptance 6–7 |
 | 3 Calendar & dashboards (2 wks) | Year grid, month view, KPIs, site and global dashboards | Acceptance 8 |
@@ -348,4 +344,4 @@ First task seed entry (shape):
 - AS 3745 ECO skills-retention “at least every 6 months” is from industry summaries, not the Standard text (FS-055).
 - Several NFPA 25 / 72 intervals are from official or AHJ summaries because the Standards are paywalled.
 - WA has no direct statutory equivalent of the Qld occupier statement or NSW AFSS (FS-022); flag any residual legal-review item with the adviser rather than inventing a WA annual statement.
-- Site/AHJ facts still needed: Fire Safety Adviser applicability, occupier identity, installed systems, El Paso / Denver / LA / SF adopted fire-code editions, drill rules, and extinguisher-use policy — see `SITE_FACTS_NEEDED.md`.
+- Site/AHJ facts still needed: Fire Safety Adviser applicability, occupier identity, installed systems, El Paso adopted fire-code edition, drill rules, and extinguisher-use policy — see `SITE_FACTS_NEEDED.md`.

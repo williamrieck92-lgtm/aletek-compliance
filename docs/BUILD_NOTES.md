@@ -9,9 +9,9 @@ Automated tests: `npm test` → 51 passed (`server/test/phase1.test.ts`, `server
 
 | # | Criterion | Result | How it was checked |
 |---|---|---|---|
-| 1 | 8 sites with tags and asset flags; library loads 88 fire / 95 HSE and the site-fact catalogue | Pass | Tests AC1 and "v0.2 seed" |
+| 1 | Sites with tags and asset flags; library loads 87 fire / 95 HSE and the site-fact catalogue | Pass | Tests AC1 and "v0.2 seed" |
 | 2 | Generate year: right frequency, anchor, due date; no duplicates on re-run | Pass | Test AC2 (monthly, quarterly, weekly, annual AU vs US, fixed statutory, service roll and re-roll, re-run) plus v0.2 tests for additional intervals (FS-035, FS-036, HS-058), site-setting frequencies (HS-057, FS-075, FS-068) and 2M/2Y/10Y |
-| 3 | Not in site list or asset flag off → never appears | Pass | Test AC3 across all 8 sites; site-fact "off" answers tested in v0.2 tests |
+| 3 | Not in site list or asset flag off → never appears | Pass | Test AC3 across all sites; site-fact "off" answers tested in v0.2 tests |
 | 4 | Overdue the day after due; statutory dates need a reason; escalation after 7 days | Pass | Test AC4 |
 | 5 | No Done without minimum evidence; certificate expiry + 60/30-day reminders | Pass | Test AC5 |
 | 6 | Fail / No raises action with owner, priority, due; closure needs evidence + independent verifier | Pass | Test AC6 (plus repeat finding) |
@@ -32,7 +32,7 @@ These live in `config/template_rules.json` and `config/sites_onboarding.json` so
 3. **Service anchor** (roll from last completion) is set where the ref cites AS 1851, NFPA, AS/NZS 3760, AS/NZS 3017, AS 2550, AS 4991, AS/NZS 3788, or the title mentions AFSS. Load each site's last service dates through `PUT /api/baselines` (or I can add a screen) so the first due dates are right; without history they fall due at the end of the current period.
 4. **First due date with no history** = end of the current period: month end, quarter end, half-year end, and for annual and multi-year tasks the end of the site's compliance year (AU 30 June, US 31 Dec).
 5. **Window open** = one interval before due, capped at 90 days (weekly 6 days, daily same day).
-6. **HSEQ approval to close**: FS-001, FS-017, FS-018, HS-084, HS-085. **Certificate with expiry required**: HS-012, HS-052, FS-001, FS-017, FS-086, FS-087.
+6. **HSEQ approval to close**: FS-001, FS-017, FS-018, HS-084, HS-085. **Certificate with expiry required**: HS-012, HS-052, FS-001, FS-017, FS-086.
 7. **Example scoring quirks.** To get 42/45 from the Bundaberg data, 9.1, 10.1 and one maintenance-records line must be unscored (the report shows no score against them), and blank 5.3 counts against the score. I assumed the unscored records line is "Evacuation systems" – the report doesn't say which. Duplicate "23.15" became 23.15b. Question 2.3 ("Are there any outstanding actions?") scores Yes as compliant – the wording is backwards and worth fixing.
 8. **Mackay 2026 audit**: 18 actions sit on 16 questions all answered Yes – the app now reports these as "Yes with action" (16), which is the score-masking the spec called out.
 9. **Imported example actions** are owned by the HSEQ Manager and marked "Recorded as Done in the imported report (not independently verified)".
@@ -75,7 +75,7 @@ These live in `config/template_rules.json` and `config/sites_onboarding.json` so
 7. **Bundaberg hydrants.** The FCFC000073 audit answered hydrants Yes, but I haven't pre-filled `has_hydrants_au`: the spec says only HSEQ sets facts, with a source. FS-036 at BDG is pending until you answer it (cite the audit).
 8. **Company-level facts** (`nger_thresholds_met`, `osha_300a_certifier`) are answered per site as the catalogue lists them. If you'd rather answer once for the company, that's a small change.
 
-**Out of the box:** 135 unanswered site/question pairs and 136 pending task placeholders across the 8 sites (134 and 135 after the browser test answers the BDG occupier). Work through the Site facts screen site by site; the schedule fills in as you go.
+**Out of the box:** 135 unanswered site/question pairs and 136 pending task placeholders across the original 8 sites (134 and 135 after the browser test answers the BDG occupier). Work through the Site facts screen site by site; the schedule fills in as you go.
 
 ## iPhone / iPad and inspection photos (6 Dec 2026)
 
@@ -110,7 +110,7 @@ You asked for a tool that runs on its own, needs no login, is yours only, and ru
 
 - The whole app runs in Safari on the device. The database is SQLite compiled to WebAssembly (sql.js); it saves to the device's storage (IndexedDB) a moment after every change and when you leave the app. Photos and certificates are stored on the device too.
 - The business rules are the same code as the server build: one route table (`server/src/routes.ts`) serves both. The full acceptance suite runs on both database drivers (`npm test` and `npm run test:sqljs`, 52/52 each).
-- **First run:** enter your name, optionally load the two example audits. It loads the task library and 8 sites and builds 12 months of tasks (under a second in testing). You hold every role, so nothing is blocked.
+- **First run:** enter your name, optionally load the two example audits. It loads the task library and 5 sites and builds 12 months of tasks (under a second in testing). You hold every role, so nothing is blocked.
 - **Each day you open it:** it rolls the 12-month schedule forward and raises due/overdue reminders (in-app; no email from the device).
 - **Offline:** a service worker keeps the app files on the device. After the first open with signal, it opens and works with none, photos included.
 - **Reports:** *View / print report* opens the report in the app (photos embedded). *Print / PDF* → iOS print sheet → pinch out or Save to Files gives a PDF. *Share report file* sends the standalone HTML.
@@ -153,18 +153,9 @@ Optional, off until you connect a device (Backup → Cloud sync). Set-up steps: 
 
 **Limits.** No merge: if you edit on two devices before either syncs, you choose one copy and the other device's edits since its last sync are dropped (they're still in the safety backup or a recovery point). Free tier: 1 GB files (~1,500–2,500 photos), project pauses after 7 days idle (restore it in the dashboard; devices keep working meanwhile).
 
-## US offices update (Dec 2026)
-
-From the US team: California is one shared serviced office (San Ramon, also the registered legal address), Ohio is a shared serviced office (Columbus), and Colorado (Centennial) is mainly storage with weekly visits.
-
-- Sites: DEN renamed Centennial, SFO renamed San Ramon, LAX retired (inactive, hidden), CMH Columbus added (federal OSHA, America/New_York). Site codes are kept so existing records stay linked.
-- New asset flag `landlord_maintains_building` (on for San Ramon and Columbus) switches off FS-060, FS-061, FS-068, FS-078, FS-088 and HS-038. FS-087 (collect the landlord's fire/life-safety certificates) and the team's own checks stay on.
-- Existing devices get this through `server/src/data-updates.ts`, run once at start-up and recorded in the `data_updates` setting, which syncs with the database.
-- Street addresses are not in this repository. The US team doesn't publish them and this repository is public. Enter them on the Sites page; they stay on the device and in the private cloud copy.
-
 ## US offices removed (Dec 2026)
 
-The app now covers El Paso and the four Australian sites only. San Ramon (SFO), Columbus (CMH), Centennial (DEN) and Los Angeles (LAX) are out of the seed. On existing devices the data update `2026-12-us-offices-removed` sets them inactive (hidden), supersedes their untouched planned tasks and keeps anything with work or evidence on it as a record. FS-087 (landlord certificates for office sites) now has no sites; the `landlord_maintains_building` flag stays available on the Sites page.
+The app covers El Paso and the four Australian sites only. The former US office sites, FS-087 (office landlord certificates), the `landlord_fire_certificate` site fact, the office-only asset flag and the California/Colorado wording in FS-065, HS-012 and the site-fact notes are gone from the seed and docs. Devices that had them are cleaned by the one-off update in `server/src/data-updates.ts` (`2026-12-us-office-references-removed`); a site with recorded work is kept hidden so the record isn't lost. Library is now 87 fire + 95 HSE tasks.
 
 ## Clean up test data (Dec 2026)
 

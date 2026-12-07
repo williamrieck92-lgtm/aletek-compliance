@@ -18,11 +18,11 @@ afterEach(() => { delete process.env.TODAY; });
 const inst = (site: string, tpl: string, today = FROM) => listInstances(db, null, { site, templateId: tpl }, today);
 
 describe('AC1 sites and library seed', () => {
-  it('loads 8 sites with jurisdiction tags and 88 fire + 95 HSE tasks', () => {
+  it('loads 5 sites with jurisdiction tags and 87 fire + 95 HSE tasks', () => {
     const sites = db.prepare('SELECT id, jurisdiction FROM site ORDER BY id').all() as any[];
     expect(sites.map((s) => `${s.id}:${s.jurisdiction}`)).toEqual(['BDG:QLD', 'ELP:TX_US_FED', 'MKY:QLD', 'PER:WA', 'RUT:NSW']);
     const c = db.prepare('SELECT module, COUNT(*) AS n FROM task_template GROUP BY module ORDER BY module').all() as any[];
-    expect(c).toEqual([{ module: 'fire', n: 88 }, { module: 'hse', n: 95 }]);
+    expect(c).toEqual([{ module: 'fire', n: 87 }, { module: 'hse', n: 95 }]);
   });
   it('admin can create a site with jurisdiction tag and asset flags; non-admin cannot', () => {
     createSite(db, ctxFor(db, HSEQ), { id: 'TST', name: 'Test', country: 'AU', jurisdiction: 'NSW', asset_flags: { has_sprinklers: true } });
@@ -157,7 +157,7 @@ describe('AC5 evidence before Done; certificate expiry', () => {
   });
   it('certificates must carry an expiry; certificate-required tasks need one; expiry reminders fire at 60/30 days', async () => {
     const hseq = ctxFor(db, HSEQ);
-    setSiteFact(db, hseq, 'BDG', 'workers_comp_status', 'AU/CA/CO certificate on file', 'Test fixture');
+    setSiteFact(db, hseq, 'BDG', 'workers_comp_status', 'AU certificate on file', 'Test fixture');
     generateForSite(db, 'BDG', { from: FROM });
     const t = inst('BDG', 'HS-012')[0]; // workers comp certificate
     await expect(addEvidence(db, memStorage(), hseq, { task_instance_id: t.id }, file('cert.pdf', 'application/pdf'), { type: 'certificate' })).rejects.toThrow(/expiry/);

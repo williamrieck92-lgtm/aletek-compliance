@@ -136,11 +136,10 @@
       ],
       "tasks": [
         "FS-065",
-        "FS-086",
-        "FS-087"
+        "FS-086"
       ],
       "options": [],
-      "notes": "OSHA 1910.38 does not set a drill frequency. Annual is a reasonable default until the AHJ rule is confirmed. El Paso: confirm IFC year and operational permits. Denver: Denver Fire Code (typically IFC-based). LA and San Francisco: California Fire Code plus city amendments. California is a Cal/OSHA state-plan state."
+      "notes": "OSHA 1910.38 does not set a drill frequency. Annual is a reasonable default until the AHJ rule is confirmed. El Paso: confirm IFC year and operational permits."
     },
     {
       "key": "operational_permits",
@@ -153,20 +152,6 @@
       ],
       "options": [],
       "notes": "Binding document is the fire code edition adopted by the City of El Paso."
-    },
-    {
-      "key": "landlord_fire_certificate",
-      "question": "Does the landlord hold the annual fire/life-safety inspection certificate, and is the legal duty on the building owner or on Aletek as tenant?",
-      "sites": [],
-      "tasks": [
-        "FS-087"
-      ],
-      "options": [
-        "Landlord holds certificate; owner duty",
-        "Aletek must obtain/hold it",
-        "Shared / other"
-      ],
-      "notes": "Landlord certificates are a practical control; in many multi-tenant offices the legal duty sits with the building owner."
     },
     {
       "key": "alarm_monitoring_interval",
@@ -264,9 +249,9 @@
       "options": [
         "ELP subscriber",
         "ELP non-subscriber",
-        "AU/CA/CO certificate on file"
+        "AU certificate on file"
       ],
-      "notes": "Texas private employers may be non-subscribers. William has said ELP is likely a subscriber but will confirm. CA and CO require coverage. AU: Qld Workers' Compensation and Rehabilitation Act 2003; NSW icare; WA Workers' Compensation and Injury Management Act 2023."
+      "notes": "Texas private employers may be non-subscribers. William has said ELP is likely a subscriber but will confirm. AU: Qld Workers' Compensation and Rehabilitation Act 2003; NSW icare; WA Workers' Compensation and Injury Management Act 2023."
     },
     {
       "key": "env_licence_or_conditioned_emp",

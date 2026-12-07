@@ -929,7 +929,7 @@
  },
  {
   "id": "FS-059",
-  "category": "F. El Paso TX and US sites \u2013 OSHA / NFPA",
+  "category": "F. El Paso TX \u2013 OSHA / NFPA",
   "title": "Portable extinguishers \u2013 monthly visual inspection",
   "frequency": "M",
   "additional_intervals": "",
@@ -945,7 +945,7 @@
  },
  {
   "id": "FS-060",
-  "category": "F. El Paso TX and US sites \u2013 OSHA / NFPA",
+  "category": "F. El Paso TX \u2013 OSHA / NFPA",
   "title": "Portable extinguishers \u2013 annual maintenance check with tag",
   "frequency": "A",
   "additional_intervals": "",
@@ -961,7 +961,7 @@
  },
  {
   "id": "FS-061",
-  "category": "F. El Paso TX and US sites \u2013 OSHA / NFPA",
+  "category": "F. El Paso TX \u2013 OSHA / NFPA",
   "title": "Portable extinguishers \u2013 6-year maintenance (stored-pressure dry chemical) and hydrostatic tests",
   "frequency": "6Y",
   "additional_intervals": "",
@@ -977,7 +977,7 @@
  },
  {
   "id": "FS-062",
-  "category": "F. El Paso TX and US sites \u2013 OSHA / NFPA",
+  "category": "F. El Paso TX \u2013 OSHA / NFPA",
   "title": "Extinguisher placement and travel-distance review",
   "frequency": "A",
   "additional_intervals": "",
@@ -993,7 +993,7 @@
  },
  {
   "id": "FS-063",
-  "category": "F. El Paso TX and US sites \u2013 OSHA / NFPA",
+  "category": "F. El Paso TX \u2013 OSHA / NFPA",
   "title": "Employee extinguisher training (on hire and annually) where employees are expected to use extinguishers",
   "frequency": "A",
   "additional_intervals": "",
@@ -1009,7 +1009,7 @@
  },
  {
   "id": "FS-064",
-  "category": "F. El Paso TX and US sites \u2013 OSHA / NFPA",
+  "category": "F. El Paso TX \u2013 OSHA / NFPA",
   "title": "Emergency Action Plan written, reviewed and communicated",
   "frequency": "A",
   "additional_intervals": "",
@@ -1025,11 +1025,11 @@
  },
  {
   "id": "FS-065",
-  "category": "F. El Paso TX and US sites \u2013 OSHA / NFPA",
+  "category": "F. El Paso TX \u2013 OSHA / NFPA",
   "title": "Evacuation drill conducted and recorded",
   "frequency": "A",
   "additional_intervals": "",
-  "legal_ref": "OSHA 1910.38 does not set a drill frequency. NFPA 101 typically requires at least annual drills in business occupancies (paywalled). The binding frequency is the local fire code / AHJ (El Paso, Denver, Los Angeles, San Francisco). Annual is a reasonable default until the AHJ is confirmed.",
+  "legal_ref": "OSHA 1910.38 does not set a drill frequency. NFPA 101 typically requires at least annual drills in business occupancies (paywalled). The binding frequency is the local fire code / AHJ (El Paso). Annual is a reasonable default until the AHJ is confirmed.",
   "role": "PROD_SUPERVISOR",
   "evidence": "Drill record, times, debrief",
   "sites": "ELP",
@@ -1041,7 +1041,7 @@
  },
  {
   "id": "FS-066",
-  "category": "F. El Paso TX and US sites \u2013 OSHA / NFPA",
+  "category": "F. El Paso TX \u2013 OSHA / NFPA",
   "title": "Fire Prevention Plan reviewed (hazards, housekeeping, maintenance of heat-producing equipment)",
   "frequency": "A",
   "additional_intervals": "",
@@ -1057,7 +1057,7 @@
  },
  {
   "id": "FS-067",
-  "category": "F. El Paso TX and US sites \u2013 OSHA / NFPA",
+  "category": "F. El Paso TX \u2013 OSHA / NFPA",
   "title": "Exit routes: clear, unlocked, lit, marked",
   "frequency": "M",
   "additional_intervals": "",
@@ -1073,7 +1073,7 @@
  },
  {
   "id": "FS-068",
-  "category": "F. El Paso TX and US sites \u2013 OSHA / NFPA",
+  "category": "F. El Paso TX \u2013 OSHA / NFPA",
   "title": "Employee alarm system \u2013 test every two months if the system is not supervised (rotate actuation devices); supervised systems follow 1910.165(d)(4) and the adopted NFPA 72 schedule, not a default annual OSHA test",
   "frequency": "2M",
   "additional_intervals": "",
@@ -1089,7 +1089,7 @@
  },
  {
   "id": "FS-069",
-  "category": "F. El Paso TX and US sites \u2013 OSHA / NFPA",
+  "category": "F. El Paso TX \u2013 OSHA / NFPA",
   "title": "Fire detection system \u2013 inspection, test and maintenance",
   "frequency": "A",
   "additional_intervals": "",
@@ -1105,7 +1105,7 @@
  },
  {
   "id": "FS-070",
-  "category": "F. El Paso TX and US sites \u2013 OSHA / NFPA",
+  "category": "F. El Paso TX \u2013 OSHA / NFPA",
   "title": "Fire alarm monitoring \u2013 signal transmission test to central station",
   "frequency": "Q",
   "additional_intervals": "",
@@ -1121,7 +1121,7 @@
  },
  {
   "id": "FS-071",
-  "category": "F. El Paso TX and US sites \u2013 OSHA / NFPA",
+  "category": "F. El Paso TX \u2013 OSHA / NFPA",
   "title": "Automatic sprinkler system \u2013 weekly/monthly gauge, valve and control inspection",
   "frequency": "M",
   "additional_intervals": "",
@@ -1137,7 +1137,7 @@
  },
  {
   "id": "FS-072",
-  "category": "F. El Paso TX and US sites \u2013 OSHA / NFPA",
+  "category": "F. El Paso TX \u2013 OSHA / NFPA",
   "title": "Sprinkler \u2013 quarterly alarm/waterflow device test",
   "frequency": "Q",
   "additional_intervals": "",
@@ -1153,7 +1153,7 @@
  },
  {
   "id": "FS-073",
-  "category": "F. El Paso TX and US sites \u2013 OSHA / NFPA",
+  "category": "F. El Paso TX \u2013 OSHA / NFPA",
   "title": "Sprinkler \u2013 annual inspection and main drain test",
   "frequency": "A",
   "additional_intervals": "",
@@ -1169,7 +1169,7 @@
  },
  {
   "id": "FS-074",
-  "category": "F. El Paso TX and US sites \u2013 OSHA / NFPA",
+  "category": "F. El Paso TX \u2013 OSHA / NFPA",
   "title": "Sprinkler \u2013 5-year internal pipe/ check valve inspection",
   "frequency": "5Y",
   "additional_intervals": "",
@@ -1185,7 +1185,7 @@
  },
  {
   "id": "FS-075",
-  "category": "F. El Paso TX and US sites \u2013 OSHA / NFPA",
+  "category": "F. El Paso TX \u2013 OSHA / NFPA",
   "title": "Fire pump \u2013 no-flow run test (weekly if diesel, monthly if electric) and annual flow test",
   "frequency": "W",
   "additional_intervals": "M,A",
@@ -1201,7 +1201,7 @@
  },
  {
   "id": "FS-076",
-  "category": "F. El Paso TX and US sites \u2013 OSHA / NFPA",
+  "category": "F. El Paso TX \u2013 OSHA / NFPA",
   "title": "Standpipe and hose systems \u2013 inspection and test",
   "frequency": "A",
   "additional_intervals": "",
@@ -1217,7 +1217,7 @@
  },
  {
   "id": "FS-077",
-  "category": "F. El Paso TX and US sites \u2013 OSHA / NFPA",
+  "category": "F. El Paso TX \u2013 OSHA / NFPA",
   "title": "Private fire hydrants \u2013 annual operation and flow check",
   "frequency": "A",
   "additional_intervals": "",
@@ -1233,7 +1233,7 @@
  },
  {
   "id": "FS-078",
-  "category": "F. El Paso TX and US sites \u2013 OSHA / NFPA",
+  "category": "F. El Paso TX \u2013 OSHA / NFPA",
   "title": "Emergency lighting \u2013 monthly 30-second functional test",
   "frequency": "M",
   "additional_intervals": "",
@@ -1249,7 +1249,7 @@
  },
  {
   "id": "FS-079",
-  "category": "F. El Paso TX and US sites \u2013 OSHA / NFPA",
+  "category": "F. El Paso TX \u2013 OSHA / NFPA",
   "title": "Fire doors \u2013 annual inspection",
   "frequency": "A",
   "additional_intervals": "",
@@ -1265,7 +1265,7 @@
  },
  {
   "id": "FS-080",
-  "category": "F. El Paso TX and US sites \u2013 OSHA / NFPA",
+  "category": "F. El Paso TX \u2013 OSHA / NFPA",
   "title": "Emergency/standby generator \u2013 weekly inspection, monthly load run",
   "frequency": "M",
   "additional_intervals": "",
@@ -1281,7 +1281,7 @@
  },
  {
   "id": "FS-081",
-  "category": "F. El Paso TX and US sites \u2013 OSHA / NFPA",
+  "category": "F. El Paso TX \u2013 OSHA / NFPA",
   "title": "Fixed extinguishing systems (paint booth/kitchen hood/clean agent) \u2013 semi-annual service",
   "frequency": "6M",
   "additional_intervals": "",
@@ -1297,7 +1297,7 @@
  },
  {
   "id": "FS-082",
-  "category": "F. El Paso TX and US sites \u2013 OSHA / NFPA",
+  "category": "F. El Paso TX \u2013 OSHA / NFPA",
   "title": "Hot work permit program",
   "frequency": "EVENT",
   "additional_intervals": "",
@@ -1313,7 +1313,7 @@
  },
  {
   "id": "FS-083",
-  "category": "F. El Paso TX and US sites \u2013 OSHA / NFPA",
+  "category": "F. El Paso TX \u2013 OSHA / NFPA",
   "title": "Flammable liquid storage and handling inspection",
   "frequency": "M",
   "additional_intervals": "",
@@ -1329,7 +1329,7 @@
  },
  {
   "id": "FS-084",
-  "category": "F. El Paso TX and US sites \u2013 OSHA / NFPA",
+  "category": "F. El Paso TX \u2013 OSHA / NFPA",
   "title": "Powered industrial truck battery charging area inspection (fire/ventilation/eyewash)",
   "frequency": "M",
   "additional_intervals": "",
@@ -1345,7 +1345,7 @@
  },
  {
   "id": "FS-085",
-  "category": "F. El Paso TX and US sites \u2013 OSHA / NFPA",
+  "category": "F. El Paso TX \u2013 OSHA / NFPA",
   "title": "Fire risk assessment / insurer loss-control survey actions reviewed",
   "frequency": "A",
   "additional_intervals": "",
@@ -1361,7 +1361,7 @@
  },
  {
   "id": "FS-086",
-  "category": "F. El Paso TX and US sites \u2013 OSHA / NFPA",
+  "category": "F. El Paso TX \u2013 OSHA / NFPA",
   "title": "Local fire code (AHJ) \u2013 El Paso Fire Department inspection, operational permits and certificates current",
   "frequency": "A",
   "additional_intervals": "",
@@ -1376,24 +1376,8 @@
   "active": "true"
  },
  {
-  "id": "FS-087",
-  "category": "F. El Paso TX and US sites \u2013 OSHA / NFPA",
-  "title": "Office sites: obtain landlord's annual fire/life-safety inspection certificates and run building evacuation drill",
-  "frequency": "A",
-  "additional_intervals": "",
-  "legal_ref": "California offices: California Fire Code and city amendments for Los Angeles and San Francisco (Cal/OSHA is a state plan). Denver: Denver Fire Code (typically based on the IFC). Landlord certificates are a practical control; the legal duty often sits with the building owner in multi-tenant offices.",
-  "role": "SITE_LEAD",
-  "evidence": "Landlord certificate copies",
-  "sites": "",
-  "flag": "site_fact_needed",
-  "site_fact_keys": "adopted_fire_code_and_drill_rule,landlord_fire_certificate",
-  "frequency_from_site_setting": "",
-  "notes": "Applicability or a site-specific value is a configurable SiteSetting (adopted_fire_code_and_drill_rule, landlord_fire_certificate) \u2014 do not hard-code it.",
-  "active": "true"
- },
- {
   "id": "FS-088",
-  "category": "F. El Paso TX and US sites \u2013 OSHA / NFPA",
+  "category": "F. El Paso TX \u2013 OSHA / NFPA",
   "title": "Emergency lighting \u2013 annual 90-minute full-duration test",
   "frequency": "A",
   "additional_intervals": "",

@@ -1,6 +1,6 @@
 # Aletek Compliance – Fire Safety and HSE
 
-One multi-site web app with two modules, **Fire Safety** (88 tasks) and **HSE** (95 tasks), sharing sites, users and roles, actions, evidence, inspections and the audit log. Built from `docs/FIRE_SAFETY_COMPLIANCE_TOOL_SPEC.md` and `docs/HSE_COMPLIANCE_TOOL_SPEC.md`.
+One multi-site web app with two modules, **Fire Safety** (87 tasks) and **HSE** (95 tasks), sharing sites, users and roles, actions, evidence, inspections and the audit log. Built from `docs/FIRE_SAFETY_COMPLIANCE_TOOL_SPEC.md` and `docs/HSE_COMPLIANCE_TOOL_SPEC.md`.
 
 > **Pack v0.2 (Compliance Watch review, 6 Dec 2026).** No task carries a verify flag now. 35 tasks (18 fire, 17 HSE) are flagged **site fact needed** and are driven by per-site answers on the **Site facts** screen (`docs/SITE_FACTS_NEEDED.md`). Out of the box nothing is answered, so 136 task/site combinations sit in **Pending configuration**: amber badge, can't be worked, not counted in compliance %. Only the HSEQ Manager (or a user given `SITE_FACT_ADMIN`) answers a fact, and every answer needs a source.
 
@@ -31,7 +31,7 @@ See `docs/BUILD_NOTES.md` → "On-device, no-login build" for how it works and t
 
 ```bash
 npm run build:server          # front end that talks to the API
-npm run seed -- --demo        # loads seeds, generates 12 months for all 8 sites, imports the two example audits
+npm run seed -- --demo        # loads seeds, generates 12 months for all 5 sites, imports the two example audits
 npm start                     # http://localhost:3001  (API + front end)
 ```
 
@@ -43,7 +43,7 @@ For front-end work against the API run `VITE_BACKEND=server npm run dev` (API on
 |---|---|
 | Library | 183 tasks loaded from `docs/seed/*.json`, with flag, site-fact keys, additional intervals and compliance notes. HSEQ-only edits, each edit saves a version snapshot. Verify flags (none in v0.2) still supported; clearing needs a source. |
 | Site facts | Catalogue from `docs/seed/site_facts.json` (32 site facts + 10 related settings, 135 site/question pairs). Answer per site with a source; the schedule regenerates straight away. Option answers can carry detail after a colon ("Other (name): J Smith"). "Not yet checked" / "Unknown" count as unanswered. |
-| Sites | 8 sites with jurisdiction tags (QLD, NSW, WA, TX_US_FED, US_FED), time zone, compliance-year start, building details and asset flags. |
+| Sites | 5 sites with jurisdiction tags (QLD, NSW, WA, TX_US_FED), time zone, compliance-year start, building details and asset flags. |
 | Recurrence engine | `due = anchor + n × interval`. Frequencies D, W, M, 2M, Q, 3M, 6M, A, 2Y, 3Y, 5Y, 6Y, 10Y, EVENT. `additional_intervals` (e.g. FS-035 `M +6M,A,5Y`) generate as separate series. `frequency_from_site_setting` picks the cadence from a site fact (HS-057 by electrical environment 3M/6M/5Y; FS-075 diesel weekly or electric monthly, plus annual flow; FS-068 non-supervised every 2 months). Calendar tasks fall due at period end (month, quarter, half, AU 30 Jun / US 31 Dec). Service tasks (AS 1851, NFPA, test-and-tag…) roll from the last completion. Fixed statutory dates (OSHA 300A 1 Feb, ITA 2 Mar, EPCRA 1 Mar, TRI 1 Jul, NPI 30 Sep, NGER 31 Oct). EVENT tasks raised on demand. Idempotent "Generate 12 months" + nightly job. |
 | Applicability | Instances only for sites in the task's list, where the asset condition is true (e.g. `has_fdas && fdas_monitored`), and where the site facts say it applies. An unanswered fact gives one **Pending configuration** placeholder per task and site, never a silent N/A. Changing a flag or fact retires untouched future instances and re-plans. |
 | Tasks | Pending configuration / Not started / Open / Due soon / In progress / Awaiting evidence / Awaiting approval / Overdue / Done / N/A. Overdue the day after due. Statutory due dates locked unless a reason is given. Statutory tasks escalate to HSEQ after 7 days overdue. |

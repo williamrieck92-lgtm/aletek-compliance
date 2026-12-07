@@ -122,7 +122,7 @@ describe('AC9 exports', () => {
     const wb = new ExcelJS.Workbook();
     await wb.xlsx.load(buf as any);
     expect(wb.worksheets.map((w) => w.name)).toEqual(['Task library', 'Task instances', 'Action register', 'Annual schedule grid', 'Evidence index']);
-    expect(wb.getWorksheet('Task library')!.rowCount).toBe(184); // 183 tasks + header
+    expect(wb.getWorksheet('Task library')!.rowCount).toBe(183); // 182 tasks + header
     const hdr = (n: string) => (wb.getWorksheet(n)!.getRow(1).values as any[]).filter(Boolean);
     expect(hdr('Task instances')).toEqual(expect.arrayContaining(['Site', 'Task ID', 'Due', 'Status', 'Assigned to', 'Evidence files', 'Legal ref']));
     expect(hdr('Action register')).toEqual(expect.arrayContaining(['Priority', 'Status', 'Assignee', 'Due', 'Root cause', 'Closure evidence', 'Repeat of']));

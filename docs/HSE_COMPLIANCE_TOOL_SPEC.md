@@ -25,7 +25,7 @@ Roles are assigned per site (a user can be SITE_LEAD at MKY and VIEWER elsewhere
 
 ## 2. Multi-site setup and jurisdiction tags
 
-Each site has a `jurisdiction` tag that selects which legal references apply. Tags: **QLD**, **NSW**, **WA**, **TX_US_FED** (Texas, federal OSHA). Denver, Los Angeles and San Francisco are tagged **US_FED** with a state note: California is a Cal/OSHA state-plan state (California Fire Code plus city amendments; state posters). Colorado and Texas are federal-OSHA states for private employers; Colorado still requires state labour and workers' compensation posters in addition to the federal OSHA poster.
+Each site has a `jurisdiction` tag that selects which legal references apply. Tags: **QLD**, **NSW**, **WA**, **TX_US_FED** (Texas, federal OSHA). El Paso is the only US site; Texas is a federal-OSHA state for private employers.
 
 | Site ID | Site | Country | Jurisdiction tag | Type |
 |---|---|---|---|---|
@@ -34,9 +34,6 @@ Each site has a `jurisdiction` tag that selects which legal references apply. Ta
 | RUT | Rutherford | AU | NSW | Operations |
 | PER | Perth | AU | WA | Operations |
 | ELP | El Paso | US | TX_US_FED | Only US manufacturing site |
-| DEN | Denver | US | US_FED | Office (Colorado; federal OSHA plus state labour/workers' compensation posters) |
-| LAX | Los Angeles | US | US_FED | Office (California; Cal/OSHA state plan) |
-| SFO | San Francisco | US | US_FED | Office (California; Cal/OSHA state plan) |
 
 Rules: (1) A library task has a `sites` list; instances are generated only for sites in that list **and** where the site's `asset_flags` allow it (e.g. `has_sprinklers`, `has_hydrants`, `has_fire_pump`, `has_generator`, `has_lift`, `has_stairwell_pressurisation`, `has_ewis`). Tasks marked "where installed" must be gated by an asset flag. (2) Site addresses and building classes are TBC and must be captured on onboarding (building class, floor area, accommodation units Y/N, FDAS monitored Y/N). (3) Every task shows its jurisdiction badge and reference text.
 
@@ -109,33 +106,33 @@ Use these entities (relational; SQL Server/Azure SQL or SQLite for the first pha
 |---|---|---|---|---|---|---|---|
 | | **01 Safety inspection & actions** | | | | | | |
 | HS-001 | Monthly site safety inspection completed using checklist | M | WHS Act 2011 (Qld/NSW) / WHS Act 2020 (WA) primary duty; OSHA General Duty Clause | SITE_LEAD | Completed inspection with score and photos | BDG,MKY,RUT,PER,ELP |  |
-| HS-002 | Previous inspection reviewed and outstanding actions closed or re-planned | M | ISO 45001 clause 10.2 (verify numbering); company AIMS | SITE_LEAD | Action register status | BDG,MKY,RUT,PER,ELP,DEN,LAX,SFO |  |
-| HS-003 | Full annual HSE compliance audit (all 14 sections) | A | Company programme; ISO 19011 (independence) | INTERNAL_AUDITOR | Audit report with score and actions | BDG,MKY,RUT,PER,ELP,DEN,LAX,SFO |  |
-| HS-004 | Repeat-finding review: items open or recurring from last audit escalated | A | Company programme | HSEQ_MANAGER | Repeat finding report | BDG,MKY,RUT,PER,ELP,DEN,LAX,SFO |  |
+| HS-002 | Previous inspection reviewed and outstanding actions closed or re-planned | M | ISO 45001 clause 10.2 (verify numbering); company AIMS | SITE_LEAD | Action register status | BDG,MKY,RUT,PER,ELP |  |
+| HS-003 | Full annual HSE compliance audit (all 14 sections) | A | Company programme; ISO 19011 (independence) | INTERNAL_AUDITOR | Audit report with score and actions | BDG,MKY,RUT,PER,ELP |  |
+| HS-004 | Repeat-finding review: items open or recurring from last audit escalated | A | Company programme | HSEQ_MANAGER | Repeat finding report | BDG,MKY,RUT,PER,ELP |  |
 | | **02 Site signage** | | | | | | |
 | HS-005 | Signage: visitor directions, no-entry, high-risk area (forklift, mobile plant, cranes), mandatory PPE, entry warnings | Q | WHS Regulation; AS 1319; OSHA 1910.145 | SITE_LEAD | Photos | BDG,MKY,RUT,PER,ELP |  |
-| HS-006 | Visitor induction and sign-in process; PPE available for visitors | Q | WHS Act duty to non-workers; OSHA General Duty | SITE_LEAD | Visitor register; PPE stock check | BDG,MKY,RUT,PER,ELP,DEN,LAX,SFO |  |
+| HS-006 | Visitor induction and sign-in process; PPE available for visitors | Q | WHS Act duty to non-workers; OSHA General Duty | SITE_LEAD | Visitor register; PPE stock check | BDG,MKY,RUT,PER,ELP |  |
 | | **03 Safety management system** | | | | | | |
-| HS-007 | Safety & Health Policy reviewed, signed and displayed | A | WHS Act 2011/2020; ISO 45001 clause 5.2 | HSEQ_MANAGER | Signed policy, photo of display | BDG,MKY,RUT,PER,ELP,DEN,LAX,SFO |  |
-| HS-008 | Safety management plan / SMS management review | A | ISO 45001 clause 9.3 | HSEQ_MANAGER | Management review minutes | BDG,MKY,RUT,PER,ELP,DEN,LAX,SFO |  |
-| HS-009 | Document control: current versions in use (AIMS) | Q | ISO 45001 clause 7.5 | DOC_CONTROLLER | Document register extract | BDG,MKY,RUT,PER,ELP,DEN,LAX,SFO |  |
-| HS-010 | Safe work procedures / JSA reviewed for high-risk tasks; SWMS in place only for high-risk construction work | A | WHS Regulation r 299 (Qld; NSW WHS Regulation 2025 r 299; WA model equivalent) — a SWMS is legally required only for high-risk construction work. Other high-risk tasks need risk-managed procedures (Part 3.1), not a statutory SWMS. OSHA 1910.132(d) is a PPE hazard assessment, not a SWMS equivalent. | SITE_LEAD | Reviewed procedures | BDG,MKY,RUT,PER,ELP,DEN,LAX,SFO |  |
-| HS-011 | Incident and hazard reporting process tested; open reports reviewed | M | WHS Act; ISO 45001 | SITE_LEAD | Incident register extract | BDG,MKY,RUT,PER,ELP,DEN,LAX,SFO |  |
-| HS-012 | Workers' compensation insurance certificate current | A | Qld Workers' Compensation and Rehabilitation Act 2003; NSW workers compensation (icare); WA Workers' Compensation and Injury Management Act 2023. Texas: private employers may be non-subscribers — confirm ELP status. California and Colorado require coverage. | FINANCE | Certificate copy | BDG,MKY,RUT,PER,ELP,DEN,LAX,SFO | site fact needed (workers_comp_status) |
+| HS-007 | Safety & Health Policy reviewed, signed and displayed | A | WHS Act 2011/2020; ISO 45001 clause 5.2 | HSEQ_MANAGER | Signed policy, photo of display | BDG,MKY,RUT,PER,ELP |  |
+| HS-008 | Safety management plan / SMS management review | A | ISO 45001 clause 9.3 | HSEQ_MANAGER | Management review minutes | BDG,MKY,RUT,PER,ELP |  |
+| HS-009 | Document control: current versions in use (AIMS) | Q | ISO 45001 clause 7.5 | DOC_CONTROLLER | Document register extract | BDG,MKY,RUT,PER,ELP |  |
+| HS-010 | Safe work procedures / JSA reviewed for high-risk tasks; SWMS in place only for high-risk construction work | A | WHS Regulation r 299 (Qld; NSW WHS Regulation 2025 r 299; WA model equivalent) — a SWMS is legally required only for high-risk construction work. Other high-risk tasks need risk-managed procedures (Part 3.1), not a statutory SWMS. OSHA 1910.132(d) is a PPE hazard assessment, not a SWMS equivalent. | SITE_LEAD | Reviewed procedures | BDG,MKY,RUT,PER,ELP |  |
+| HS-011 | Incident and hazard reporting process tested; open reports reviewed | M | WHS Act; ISO 45001 | SITE_LEAD | Incident register extract | BDG,MKY,RUT,PER,ELP |  |
+| HS-012 | Workers' compensation insurance certificate current | A | Qld Workers' Compensation and Rehabilitation Act 2003; NSW workers compensation (icare); WA Workers' Compensation and Injury Management Act 2023. Texas: private employers may be non-subscribers — confirm ELP status. | FINANCE | Certificate copy | BDG,MKY,RUT,PER,ELP | site fact needed (workers_comp_status) |
 | HS-013 | Toolbox / pre-start meetings held and recorded | W | WHS Act consultation duty | SITE_LEAD | Toolbox register | BDG,MKY,RUT,PER,ELP |  |
 | HS-014 | Health and safety committee / representatives – meeting and consultation | Q | WHS Act Part 5 (Qld/NSW/WA); OSHA (no federal HSC mandate) | HSEQ_MANAGER | Minutes | BDG,MKY,RUT,PER |  |
-| HS-015 | Legal and other requirements register reviewed | A | ISO 45001 clause 6.1.3; ISO 14001 clause 6.1.3 | COMPLIANCE_WATCH | Updated legal register | BDG,MKY,RUT,PER,ELP,DEN,LAX,SFO |  |
-| HS-016 | Risk register reviewed (including psychosocial hazards) | A | WHS Regulation risk management; psychosocial hazards code (state) | HSEQ_MANAGER | Reviewed register | BDG,MKY,RUT,PER,ELP,DEN,LAX,SFO |  |
-| HS-017 | Contractor prequalification and induction currency | A | WHS Act s 19 (primary duty of a PCBU — Qld and NSW WHS Act 2011; WA WHS Act 2020). s 20 is the duty of a person with management or control of a workplace (entry/exit, fixtures, workplace conditions), not the primary PCBU duty. | SITE_LEAD | Contractor register | BDG,MKY,RUT,PER,ELP,DEN,LAX,SFO |  |
+| HS-015 | Legal and other requirements register reviewed | A | ISO 45001 clause 6.1.3; ISO 14001 clause 6.1.3 | COMPLIANCE_WATCH | Updated legal register | BDG,MKY,RUT,PER,ELP |  |
+| HS-016 | Risk register reviewed (including psychosocial hazards) | A | WHS Regulation risk management; psychosocial hazards code (state) | HSEQ_MANAGER | Reviewed register | BDG,MKY,RUT,PER,ELP |  |
+| HS-017 | Contractor prequalification and induction currency | A | WHS Act s 19 (primary duty of a PCBU — Qld and NSW WHS Act 2011; WA WHS Act 2020). s 20 is the duty of a person with management or control of a workplace (entry/exit, fixtures, workplace conditions), not the primary PCBU duty. | SITE_LEAD | Contractor register | BDG,MKY,RUT,PER,ELP |  |
 | HS-018 | Training matrix and competency/licence expiry review (including high-risk work licences) | Q | WHS Regulation Ch 4 (licensing); OSHA 1910.30 | SITE_LEAD | Matrix export | BDG,MKY,RUT,PER,ELP |  |
-| HS-019 | Internal audit of management system (independent of authors) | A | ISO 19011; ISO 45001 clause 9.2 | INTERNAL_AUDITOR | Audit report | BDG,MKY,RUT,PER,ELP,DEN,LAX,SFO |  |
-| HS-020 | Notifiable incident notification to regulator (event) | EVENT | WHS Act 2011 s 38 (Qld/NSW) / WA equivalent; OSHA 1904.39 (8 hr fatality; 24 hr in-patient hospitalisation/ amputation/ eye loss) | HSEQ_MANAGER | Notification record + reference number | BDG,MKY,RUT,PER,ELP,DEN,LAX,SFO |  |
+| HS-019 | Internal audit of management system (independent of authors) | A | ISO 19011; ISO 45001 clause 9.2 | INTERNAL_AUDITOR | Audit report | BDG,MKY,RUT,PER,ELP |  |
+| HS-020 | Notifiable incident notification to regulator (event) | EVENT | WHS Act 2011 s 38 (Qld/NSW) / WA equivalent; OSHA 1904.39 (8 hr fatality; 24 hr in-patient hospitalisation/ amputation/ eye loss) | HSEQ_MANAGER | Notification record + reference number | BDG,MKY,RUT,PER,ELP |  |
 | | **04 Traffic management** | | | | | | |
 | HS-021 | Traffic management plan reviewed (vehicle/pedestrian segregation, speed, visitor/driver awareness) | A | WHS Regulation plant/traffic duties; OSHA 1910.176; 1910.178 | SITE_LEAD | Plan, site layout markup | BDG,MKY,RUT,PER,ELP |  |
 | HS-022 | Traffic management signs and markings inspected | Q | AS 1742 (verify applicability on private sites) | SITE_LEAD | Photos | BDG,MKY,RUT,PER,ELP |  |
 | | **05 Environment** | | | | | | |
 | HS-023 | Environmental Management Plan and Environmental Policy reviewed | A | Environmental Protection Act 1994 (Qld) and current EP Regulation 2019 / current EPPs (not repealed 2008/2009 instruments); Protection of the Environment Operations Act 1997 (NSW); Environmental Protection Act 1986 (WA); ISO 14001. A statutory EMP is usually required only if a licence, development approval or authority condition says so. | HSEQ_MANAGER | EMP, policy | BDG,MKY,RUT,PER | site fact needed (env_licence_or_conditioned_emp) |
-| HS-024 | Environmental aspects and impacts register reviewed | A | ISO 14001 clause 6.1.2 | HSEQ_MANAGER | Register | BDG,MKY,RUT,PER,ELP,DEN,LAX,SFO |  |
+| HS-024 | Environmental aspects and impacts register reviewed | A | ISO 14001 clause 6.1.2 | HSEQ_MANAGER | Register | BDG,MKY,RUT,PER,ELP |  |
 | HS-025 | Waste management and recycling procedures checked (battery, oily waste, packaging) | Q | Waste Reduction and Recycling Act 2011 (Qld); NSW Protection of the Environment Operations Act 1997 / Waste Regulation; WA Waste Avoidance and Resource Recovery Act 2007 / Controlled Waste Regulations 2004; RCRA 40 CFR 262 (US generator category VSQG/SQG/LQG drives the duties). | SITE_LEAD | Waste dockets | BDG,MKY,RUT,PER,ELP | site fact needed (rcra_generator_category) |
 | HS-026 | Stormwater / water discharge inspection | Q | If ELP needs industrial stormwater coverage, the Texas general permit is TXR050000. AU stormwater duties depend on local licences/approvals. Not every office or light site needs a permit. | SITE_LEAD | Inspection record | BDG,MKY,RUT,PER,ELP | site fact needed (tpdes_status) |
 | HS-027 | Air emissions and fume management monitoring (welding, coating, testing) | A | Texas air authorisation, if needed, is under 30 TAC Chapter 116 and Chapter 106. OSHA 1910.1000 is an occupational exposure table, not an air-permit condition. AU fume/air conditions come from any environmental licence. | HSEQ_MANAGER | Monitoring report | BDG,MKY,RUT,PER,ELP | site fact needed (air_authorisation) |
@@ -145,13 +142,13 @@ Use these entities (relational; SQL Server/Azure SQL or SQLite for the first pha
 | HS-031 | EPA TRI Form R if thresholds exceeded (US) | A | EPCRA §313; 40 CFR 372. TRI Form R / Form A due 1 July. Manufacturing NAICS 31–33 is generally in sector scope; chemical thresholds (25,000 lb manufactured/processed, 10,000 lb otherwise used; lower for PBTs) still have to be checked. | HSEQ_MANAGER | Submission | ELP | site fact needed (tri_thresholds_met) |
 | HS-032 | Environment protection licence annual return, where a licence is held | A | Annual returns apply only where a licence is held. Protection of the Environment Operations Act 1997 (NSW); Environmental Protection Act 1994 (Qld); Environmental Protection Act 1986 (WA). | HSEQ_MANAGER | Annual return | BDG,MKY,RUT,PER | site fact needed (env_licence_or_conditioned_emp) |
 | | **06 Emergency management (fire is in the Fire tool)** | | | | | | |
-| HS-033 | Emergency contact list current and displayed | Q | WHS Regulation – emergency plans (clause 43 in model regs; verify per state); OSHA 1910.38 | SITE_LEAD | Photo of list | BDG,MKY,RUT,PER,ELP,DEN,LAX,SFO |  |
-| HS-034 | Emergency Management Plan reviewed and tested (drill) | A | WHS Regulation emergency plans; OSHA 1910.38 | SITE_LEAD | Plan; drill record | BDG,MKY,RUT,PER,ELP,DEN,LAX,SFO |  |
-| HS-035 | Emergency wardens appointed and trained | A | AS 3745; OSHA 1910.38 | CHIEF_WARDEN | Roster; certificates | BDG,MKY,RUT,PER,ELP,DEN,LAX,SFO |  |
-| HS-036 | Fire safety compliance status reviewed (link to Fire tool) | M | Company programme | HSEQ_MANAGER | Dashboard snapshot | BDG,MKY,RUT,PER,ELP,DEN,LAX,SFO |  |
+| HS-033 | Emergency contact list current and displayed | Q | WHS Regulation – emergency plans (clause 43 in model regs; verify per state); OSHA 1910.38 | SITE_LEAD | Photo of list | BDG,MKY,RUT,PER,ELP |  |
+| HS-034 | Emergency Management Plan reviewed and tested (drill) | A | WHS Regulation emergency plans; OSHA 1910.38 | SITE_LEAD | Plan; drill record | BDG,MKY,RUT,PER,ELP |  |
+| HS-035 | Emergency wardens appointed and trained | A | AS 3745; OSHA 1910.38 | CHIEF_WARDEN | Roster; certificates | BDG,MKY,RUT,PER,ELP |  |
+| HS-036 | Fire safety compliance status reviewed (link to Fire tool) | M | Company programme | HSEQ_MANAGER | Dashboard snapshot | BDG,MKY,RUT,PER,ELP |  |
 | | **07 Lighting & building** | | | | | | |
 | HS-037 | Lighting survey / adequacy check, fittings clean, glare controlled | A | WHS Regulation r 40(d) (lighting must enable work, movement and safe evacuation); AS/NZS 1680. US: no general OSHA illuminance table for ordinary workplaces — use OSHA 1910.37(b) for exit-route lighting and 1910.22 for walking-working surfaces; IES recommendations are guidance only. | SITE_LEAD | Lux readings | BDG,MKY,RUT,PER,ELP |  |
-| HS-038 | Building safety inspection: floors, walkways, stairs, railings, footpaths, loading area, external areas | M | WHS Regulation workplaces; OSHA 1910.22, 1910.28 | SITE_LEAD | Checklist + photos | BDG,MKY,RUT,PER,ELP,DEN,LAX,SFO |  |
+| HS-038 | Building safety inspection: floors, walkways, stairs, railings, footpaths, loading area, external areas | M | WHS Regulation workplaces; OSHA 1910.22, 1910.28 | SITE_LEAD | Checklist + photos | BDG,MKY,RUT,PER,ELP |  |
 | HS-039 | Asbestos management plan reviewed at least every 5 years and on the event triggers in r 430; asbestos register updated when the plan is reviewed, when further asbestos is identified, or when asbestos is removed, disturbed, sealed or enclosed | 5Y | WHS Regulation Chapter 8: plan review r 430 (at least once every 5 years, plus event triggers); register r 426 (event-based — no standalone 5-year register interval); applies only if asbestos or ACM is identified or likely (rr 425, 429) | SITE_LEAD | Register | BDG,MKY,RUT,PER |  |
 | | **08 Work areas, storage, rubbish** | | | | | | |
 | HS-040 | Work area housekeeping, damaged hand/power tools removed, work heights, sharp edges | M | WHS Regulation; OSHA 1910.22 | SITE_LEAD | Checklist | BDG,MKY,RUT,PER,ELP |  |
@@ -175,12 +172,12 @@ Use these entities (relational; SQL Server/Azure SQL or SQLite for the first pha
 | | **10 Electrical safety** | | | | | | |
 | HS-057 | Portable electrical equipment test and tag — interval set by the site's electrical environment (typically 3 months construction/demolition, 6 months factory/workshop/manufacture, 5 years many offices and other low-risk environments) | 6M | AS/NZS 3760; AS/NZS 3012 (additional on construction sites); Queensland Electrical Safety Regulation 2013 and equivalent state regulations. There is no single 6-month interval. | ELECTRICIAN | Test register | BDG,MKY,RUT,PER |  |
 | HS-058 | Fixed RCD (safety switch): 6-monthly push-button test and annual trip-time test; portable RCD: push-button before use (daily on construction) plus periodic operating-time test at the AS/NZS 3760 interval | 6M +A | AS/NZS 3017; AS/NZS 3760; state electrical safety regulations. A single annual row understates the push-button duty. | ELECTRICIAN | Test record | BDG,MKY,RUT,PER |  |
-| HS-059 | Electrical safety program: switchboards, leads, double adaptors, damaged plugs | M | OSHA 1910.303–.305; NFPA 70E | SITE_LEAD | Checklist + photos | BDG,MKY,RUT,PER,ELP,DEN,LAX,SFO |  |
+| HS-059 | Electrical safety program: switchboards, leads, double adaptors, damaged plugs | M | OSHA 1910.303–.305; NFPA 70E | SITE_LEAD | Checklist + photos | BDG,MKY,RUT,PER,ELP |  |
 | HS-060 | Emergency shutdown procedure and isolation knowledge | A | WHS Regulation; OSHA 1910.333 | SITE_LEAD | Procedure; drill note | BDG,MKY,RUT,PER,ELP |  |
 | HS-061 | Arc flash / electrical safety program review | 5Y | NFPA 70E (arc flash assessment) – verify | ELECTRICIAN | Study | ELP |  |
 | | **11 Chemical safety** | | | | | | |
-| HS-062 | Hazardous chemicals register complete and current | A | WHS Regulation Ch 7 (register); OSHA 1910.1200 | HSEQ_MANAGER | Register | BDG,MKY,RUT,PER,ELP,DEN,LAX,SFO |  |
-| HS-063 | Current Safety Data Sheets available for every chemical and accessible to workers (workplace duty). Check that each SDS was prepared or reviewed by the manufacturer or importer within 5 years (AU r 330 is their duty, not the workplace PCBU's) | A | WHS Regulation r 344 (workplace must obtain and give access to the current SDS); r 330 (5-year SDS review is a manufacturer/importer duty). OSHA 1910.1200(g): manufacturers update the SDS when they learn of new information — no 5-year cycle. | SITE_LEAD | SDS index | BDG,MKY,RUT,PER,ELP,DEN,LAX,SFO |  |
+| HS-062 | Hazardous chemicals register complete and current | A | WHS Regulation Ch 7 (register); OSHA 1910.1200 | HSEQ_MANAGER | Register | BDG,MKY,RUT,PER,ELP |  |
+| HS-063 | Current Safety Data Sheets available for every chemical and accessible to workers (workplace duty). Check that each SDS was prepared or reviewed by the manufacturer or importer within 5 years (AU r 330 is their duty, not the workplace PCBU's) | A | WHS Regulation r 344 (workplace must obtain and give access to the current SDS); r 330 (5-year SDS review is a manufacturer/importer duty). OSHA 1910.1200(g): manufacturers update the SDS when they learn of new information — no 5-year cycle. | SITE_LEAD | SDS index | BDG,MKY,RUT,PER,ELP |  |
 | HS-064 | Chemical labelling, decanting and container checks | M | WHS Regulation Ch 7; OSHA 1910.1200(f) | SITE_LEAD | Checklist + photos | BDG,MKY,RUT,PER,ELP |  |
 | HS-065 | Chemical storage conditions (segregation, cabinet signage, quantities and manifest thresholds) | M | WHS Regulation r 347 and Schedule 11 (a manifest is required only if a Schedule 11 hazardous chemical exceeds the manifest quantity). AS 1940; AS 3780 remain relevant below manifest level. OSHA 1910.106. | SITE_LEAD | Inspection sheet | BDG,MKY,RUT,PER,ELP | site fact needed (schedule11_manifest) |
 | HS-066 | Risk assessments for hazardous chemicals / air monitoring and health monitoring where required | A | WHS Regulation Ch 7; OSHA 1910.1000, 1910.134 | HSEQ_MANAGER | Assessment, monitoring results | BDG,MKY,RUT,PER,ELP |  |
@@ -192,15 +189,15 @@ Use these entities (relational; SQL Server/Azure SQL or SQLite for the first pha
 | HS-071 | Ladder inspection – pre-use and documented periodic check (industrial rated, non-conductive where needed) | Q | AS/NZS 1892; OSHA 1910.23 | SITE_LEAD | Inspection log | BDG,MKY,RUT,PER,ELP |  |
 | HS-072 | Working at height controls and harness/lanyard inspection | 6M | AS/NZS 1891.4; WHS Regulation Ch 4 Part 4.4; OSHA 1910.28 | SITE_LEAD | Inspection tags | BDG,MKY,RUT,PER,ELP |  |
 | | **13 First aid** | | | | | | |
-| HS-073 | First aid kits checked and stocked | M | First Aid Code of Practice 2021 (Qld, NSW, WA – verify); OSHA 1910.151 | FIRST_AID_OFFICER | Checklist | BDG,MKY,RUT,PER,ELP,DEN,LAX,SFO |  |
-| HS-074 | First aider training current (CPR annual; first aid certificate every 3 years) and details displayed | A | First Aid Code of Practice; HLTAID009/HLTAID011; OSHA 1910.151 | FIRST_AID_OFFICER | Certificates | BDG,MKY,RUT,PER,ELP,DEN,LAX,SFO |  |
-| HS-075 | First aid needs assessment reviewed | A | WHS Regulation first aid | HSEQ_MANAGER | Assessment | BDG,MKY,RUT,PER,ELP,DEN,LAX,SFO |  |
-| HS-076 | AED check (where provided) | M | Manufacturer; Code of Practice | FIRST_AID_OFFICER | Check log | BDG,MKY,RUT,PER,ELP,DEN,LAX,SFO |  |
+| HS-073 | First aid kits checked and stocked | M | First Aid Code of Practice 2021 (Qld, NSW, WA – verify); OSHA 1910.151 | FIRST_AID_OFFICER | Checklist | BDG,MKY,RUT,PER,ELP |  |
+| HS-074 | First aider training current (CPR annual; first aid certificate every 3 years) and details displayed | A | First Aid Code of Practice; HLTAID009/HLTAID011; OSHA 1910.151 | FIRST_AID_OFFICER | Certificates | BDG,MKY,RUT,PER,ELP |  |
+| HS-075 | First aid needs assessment reviewed | A | WHS Regulation first aid | HSEQ_MANAGER | Assessment | BDG,MKY,RUT,PER,ELP |  |
+| HS-076 | AED check (where provided) | M | Manufacturer; Code of Practice | FIRST_AID_OFFICER | Check log | BDG,MKY,RUT,PER,ELP |  |
 | HS-077 | Bloodborne pathogens exposure control plan reviewed and training (US) | A | OSHA 1910.1030 applies only if employees have occupational exposure to blood or other potentially infectious materials (e.g. designated first-aid providers, clinic staff). Not automatic for every factory. | HSEQ_MANAGER | Plan; training roster | ELP | site fact needed (bbp_occupational_exposure) |
 | | **14 Office hazards** | | | | | | |
-| HS-078 | Workstation ergonomic assessments | A | WHS Regulation manual tasks; OSHA General Duty | SITE_LEAD | Assessments | BDG,MKY,RUT,PER,ELP,DEN,LAX,SFO |  |
-| HS-079 | Office hazards walk (floor coverings, cords, storage, seating) | Q | WHS Regulation; OSHA 1910.22 | SITE_LEAD | Checklist | BDG,MKY,RUT,PER,ELP,DEN,LAX,SFO |  |
-| HS-080 | Remote/mobile worker check-in and home-office assessment | A | WHS Act; psychosocial codes | HSEQ_MANAGER | Records | BDG,MKY,RUT,PER,ELP,DEN,LAX,SFO |  |
+| HS-078 | Workstation ergonomic assessments | A | WHS Regulation manual tasks; OSHA General Duty | SITE_LEAD | Assessments | BDG,MKY,RUT,PER,ELP |  |
+| HS-079 | Office hazards walk (floor coverings, cords, storage, seating) | Q | WHS Regulation; OSHA 1910.22 | SITE_LEAD | Checklist | BDG,MKY,RUT,PER,ELP |  |
+| HS-080 | Remote/mobile worker check-in and home-office assessment | A | WHS Act; psychosocial codes | HSEQ_MANAGER | Records | BDG,MKY,RUT,PER,ELP |  |
 | | **15 Vehicles** | | | | | | |
 | HS-081 | Delivery / company vehicle pre-trip inspection and condition check | M | State road rules and the WHS Act. FMCSA (49 CFR 390–396, including pre-trip 396.13 / 392.7) applies to commercial motor vehicles in interstate (and, in some cases, certain intrastate) commerce, generally 10,001 lb GVWR and other CMV definitions. Local light vehicles are usually outside FMCSA. | SITE_LEAD | Vehicle inspection | BDG,MKY,RUT,PER,ELP | site fact needed (cmv_vehicles) |
 | HS-082 | Vehicle registration, service and licence checks | A | State transport law | SITE_LEAD | Register | BDG,MKY,RUT,PER,ELP |  |
@@ -209,7 +206,7 @@ Use these entities (relational; SQL Server/Azure SQL or SQLite for the first pha
 | HS-084 | OSHA 300A annual summary reviewed, certified by a 1904.32(b)(4) company executive, and posted 1 February–30 April | A | OSHA 1904.32: a company executive must certify; post 1 February–30 April. A company executive is only: owner (sole trader/partnership), an officer of the corporation, the highest-ranking official at the establishment, or that official's immediate supervisor (1904.32(b)(4)). 1904.35 is employee involvement, not the certifier rule. Global HSEQ Manager does not automatically qualify; the COO would usually qualify as an officer. | HSEQ_MANAGER | Signed 300A, photo of posting | ELP | site fact needed (osha_300a_certifier) |
 | HS-085 | Electronic submission of 300A by 2 March if the El Paso establishment itself had 20 or more employees in a listed industry (or 250+ in any industry); 300/301 case data only if 100+ in an Appendix B industry | A | OSHA 1904.41(c): due 2 March. 300A e-file is required for an establishment with 20–249 employees in a listed industry (Appendix A includes manufacturing NAICS 31–33) or 250+ in any industry. 300/301 case data is only for 100+ in Appendix B industries. ELP is confirmed manufacturing; e-file applies if the El Paso establishment itself had 20 or more employees in the reporting year. | HSEQ_MANAGER | ITA confirmation | ELP | site fact needed (elp_peak_employment) |
 | HS-086 | Retain records five years | A | OSHA 1904.33 | HSEQ_MANAGER | Retention index | ELP |  |
-| HS-087 | OSHA/ workplace posters displayed | A | OSHA 29 CFR 1903.2 | SITE_LEAD | Photo | ELP,DEN,LAX,SFO |  |
+| HS-087 | OSHA/ workplace posters displayed | A | OSHA 29 CFR 1903.2 | SITE_LEAD | Photo | ELP |  |
 | | **17 Respiratory, noise, health** | | | | | | |
 | HS-088 | Respiratory protection program: medical evaluation, fit test, program review | A | OSHA 1910.134; AS/NZS 1715/1716 | HSEQ_MANAGER | Fit test records | BDG,MKY,RUT,PER,ELP |  |
 | HS-089 | Hearing conservation: audiometric testing for workers at or above the 85 dBA action level — baseline, then annual (US) | A | OSHA 1910.95(g) (workers at or above the 85 dBA action level — baseline then annual) | HSEQ_MANAGER | Audiogram records | ELP |  |
@@ -283,7 +280,7 @@ Provided as files (also described above): `seed/sites.json`, `seed/hse_tasks.jso
 
 Sites seed (JSON):
 ```json
-[{"id": "BDG", "name": "Bundaberg (Head Office)", "country": "AU", "jurisdiction": "QLD"}, {"id": "MKY", "name": "Mackay", "country": "AU", "jurisdiction": "QLD"}, {"id": "RUT", "name": "Rutherford", "country": "AU", "jurisdiction": "NSW"}, {"id": "PER", "name": "Perth", "country": "AU", "jurisdiction": "WA"}, {"id": "ELP", "name": "El Paso", "country": "US", "jurisdiction": "TX_US_FED"}, {"id": "DEN", "name": "Denver", "country": "US", "jurisdiction": "US_FED"}, {"id": "LAX", "name": "Los Angeles", "country": "US", "jurisdiction": "US_FED"}, {"id": "SFO", "name": "San Francisco", "country": "US", "jurisdiction": "US_FED"}]
+[{"id": "BDG", "name": "Bundaberg (Head Office)", "country": "AU", "jurisdiction": "QLD"}, {"id": "MKY", "name": "Mackay", "country": "AU", "jurisdiction": "QLD"}, {"id": "RUT", "name": "Rutherford", "country": "AU", "jurisdiction": "NSW"}, {"id": "PER", "name": "Perth", "country": "AU", "jurisdiction": "WA"}, {"id": "ELP", "name": "El Paso", "country": "US", "jurisdiction": "TX_US_FED"}]
 ```
 First task seed entry (shape):
 ```json
@@ -309,7 +306,7 @@ First task seed entry (shape):
 
 ## 10. Acceptance criteria
 
-1. Admin can create all 8 sites with jurisdiction tags and asset flags; the library loads from seed with 95 tasks.
+1. Admin can create all 5 sites with jurisdiction tags and asset flags; the library loads from seed with 95 tasks.
 2. "Generate year" for a site creates the correct instances (right frequency, anchor and due date) and re-running creates no duplicates.
 3. A task for a jurisdiction/site not in its `sites` list, or with an asset flag off, never appears.
 4. Status moves to Overdue the day after the due date; statutory due dates cannot be edited without a reason; overdue statutory tasks escalate to HSEQ_MANAGER after 7 days.
@@ -327,7 +324,7 @@ First task seed entry (shape):
 
 | Phase | Scope | Exit check |
 |---|---|---|
-| 0 Setup (1 wk) | Repo, Entra SSO, DB, seed load (including `site_facts.json`), CI | Seed loads 95 tasks, 8 sites and the site-fact catalogue |
+| 0 Setup (1 wk) | Repo, Entra SSO, DB, seed load (including `site_facts.json`), CI | Seed loads 95 tasks, 5 sites and the site-fact catalogue |
 | 1 Core (3 wks) | Sites/roles, task library admin, recurrence engine, task list, evidence upload, status/overdue logic | Acceptance 1–5 |
 | 2 Actions & inspections (2 wks) | Checklist runner with scoring and photos, action register, repeat findings | Acceptance 6–7 |
 | 3 Calendar & dashboards (2 wks) | Year grid, month view, KPIs, site and global dashboards | Acceptance 8 |
