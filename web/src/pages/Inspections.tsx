@@ -46,6 +46,7 @@ export function InspectionRunner() {
   const [d, reload, err] = useLoad<any>(() => api(`/api/inspections/${id}`), [id]);
   const [run, msg] = useRun();
   const [rep, setRep] = useState('');
+  const nav = useNavigate();
   if (err) return <main><div className="err">{err}</div></main>;
   if (!d) return <main>Loading…</main>;
   const locked = d.status === 'Complete';
@@ -68,6 +69,10 @@ export function InspectionRunner() {
         <button onClick={() => run(() => openFile(`/api/inspections/${id}/report.html`))}>View / print report</button>
         <button onClick={() => run(async () => { const f = await getFile(`/api/inspections/${id}/report.html`); await saveFile({ ...f, name: `${d.doc_no}.html` }); })}>Share report file</button>
         {!LOCAL && <button onClick={() => run(() => download(`/api/inspections/${id}/report.pdf`))}>Download PDF</button>}
+        {me.hseq && <button className="danger" onClick={() => {
+          if (!confirm(`Delete ${d.doc_no} for good?\n\nThis removes the inspection, its answers, the ${d.actions.length} action(s) raised from it and their photos. It can't be undone (except by restoring a backup). Use this for test or mistaken audits only.`)) return;
+          run(async () => { await api(`/api/inspections/${id}`, { method: 'DELETE' }); nav('/inspections'); });
+        }}>Delete inspection</button>}
       </div>
       {d.consistency.map((c: any) => <div key={c.code} className="warn">{c.code}: {c.message}</div>)}
       {msg}

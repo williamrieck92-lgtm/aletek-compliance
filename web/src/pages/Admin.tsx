@@ -10,13 +10,14 @@ export function Admin() {
     <main>
       <h1>Admin</h1>
       <div className="row" style={{ marginBottom: 12 }}>
-        {me.hseq && (LOCAL ? ['exports', 'notifications'] : ['exports', 'notifications', 'users']).map((t) => <button key={t} className={tab === t ? 'primary' : ''} onClick={() => setTab(t)}>{t[0].toUpperCase() + t.slice(1)}</button>)}
+        {me.hseq && (LOCAL ? ['exports', 'notifications', 'clean up'] : ['exports', 'notifications', 'users', 'clean up']).map((t) => <button key={t} className={tab === t ? 'primary' : ''} onClick={() => setTab(t)}>{t[0].toUpperCase() + t.slice(1)}</button>)}
         <button className={tab === 'audit' ? 'primary' : ''} onClick={() => setTab('audit')}>Audit log</button>
       </div>
       {tab === 'exports' && <Exports site={site} module={module} />}
       {tab === 'notifications' && <Notifications />}
       {tab === 'users' && <Users />}
       {tab === 'audit' && <AuditLog />}
+      {tab === 'clean up' && <CleanUp />}
     </main>
   );
 }
@@ -92,5 +93,29 @@ function AuditLog() {
       <div className="wrap"><table className="t"><thead><tr><th>When (UTC)</th><th>User</th><th>Entity</th><th>Change</th></tr></thead>
         <tbody>{(rows ?? []).map((r) => <tr key={r.id}><td className="small" style={{ whiteSpace: 'nowrap' }}>{r.timestamp.slice(0, 19).replace('T', ' ')}</td><td className="small">{r.user_name ?? 'system'}</td><td className="small">{r.entity} {r.entity_id}</td><td className="small" style={{ wordBreak: 'break-word' }}>{r.change}</td></tr>)}</tbody></table></div>
     </>
+  );
+}
+
+function CleanUp() {
+  const [run, msg] = useRun();
+  const [word, setWord] = useState('');
+  const [done, setDone] = useState('');
+  return (
+    <div className="card">
+      <b>Clear the task list</b>
+      <p className="muted small">Deletes every task (done, in progress and planned), the photos and files attached to them, and their reminders, then builds a fresh 12 months from today. Sites, the task library, site details, inspections and actions are kept. Use this to wipe test entries before you start for real.</p>
+      <p className="muted small"><b>Make a backup first</b> (Backup page). With cloud sync on, the change goes to your other devices too.</p>
+      <div className="row">
+        <div><label>Type CLEAR to confirm</label><input value={word} onChange={(e) => setWord(e.target.value)} autoCapitalize="characters" /></div>
+        <button className="danger" disabled={word.trim().toUpperCase() !== 'CLEAR'} onClick={() => run(async () => {
+          const r = await post<{ tasks: number; files: number; created: number }>('/api/tasks/clear');
+          setWord('');
+          setDone(`Cleared ${r.tasks} tasks and ${r.files} files. ${r.created} new tasks scheduled from today.`);
+        })}>Clear task list</button>
+      </div>
+      {msg}
+      {done && <div className="ok">{done}</div>}
+      <p className="muted small" style={{ marginTop: 12 }}>To delete a test inspection, open it (Inspections → History) and press <b>Delete inspection</b>.</p>
+    </div>
   );
 }

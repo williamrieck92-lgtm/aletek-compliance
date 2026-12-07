@@ -15,6 +15,7 @@ import { excelWorkbook, inspectionHtml } from './exports.js';
 import { scanNotifications, sendDigests, weeklySummary, type MailTransport } from './notifications.js';
 import { FREQUENCIES } from './recurrence.js';
 import { todayISO } from './dates.js';
+import { clearTasks, deleteInspection } from './cleanup.js';
 
 export interface UploadFile { originalname: string; mimetype: string; buffer: Uint8Array; size: number }
 export interface RouteReq {
@@ -155,6 +156,8 @@ export const ROUTES: Route[] = [
   { method: 'get', path: '/api/inspections/:id', handler: ({ db, ctx, params }) => getInspection(db, ctx, num(params.id)) },
   { method: 'put', path: '/api/questions/:id', handler: ({ db, ctx, params, body }) => answerQuestion(db, ctx, num(params.id), body) },
   { method: 'post', path: '/api/questions/:id/actions', handler: ({ db, ctx, params, body }) => raiseQuestionAction(db, ctx, num(params.id), body) },
+  { method: 'delete', path: '/api/inspections/:id', handler: ({ db, ctx, params }) => deleteInspection(db, ctx, num(params.id)) },
+  { method: 'post', path: '/api/tasks/clear', handler: ({ db, ctx }) => clearTasks(db, ctx) },
   { method: 'post', path: '/api/inspections/:id/complete', handler: ({ db, ctx, params, body }) => completeInspection(db, ctx, num(params.id), body) },
   { method: 'get', path: '/api/inspections/:id/report.html', handler: async ({ db, ctx, storage, params }) => {
     const id = num(params.id);

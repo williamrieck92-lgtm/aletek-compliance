@@ -165,3 +165,9 @@ From the US team: California is one shared serviced office (San Ramon, also the 
 ## US offices removed (Dec 2026)
 
 The app now covers El Paso and the four Australian sites only. San Ramon (SFO), Columbus (CMH), Centennial (DEN) and Los Angeles (LAX) are out of the seed. On existing devices the data update `2026-12-us-offices-removed` sets them inactive (hidden), supersedes their untouched planned tasks and keeps anything with work or evidence on it as a record. FS-087 (landlord certificates for office sites) now has no sites; the `landlord_maintains_building` flag stays available on the Sites page.
+
+## Clean up test data (Dec 2026)
+
+- **Delete inspection** (HSEQ only, on the inspection page): removes the inspection, its answers, the actions raised from it and their photos. Logged in the audit log.
+- **Admin → Clean up → Clear task list** (HSEQ only, type CLEAR): deletes every task, its files and reminders, then rebuilds 12 months from today. Keeps sites, library, site details, last-service baselines, inspections and actions (task links on those are cleared).
+- Code: `server/src/cleanup.ts`, routes `DELETE /api/inspections/:id` and `POST /api/tasks/clear`, tests in `server/test/cleanup.test.ts`.
