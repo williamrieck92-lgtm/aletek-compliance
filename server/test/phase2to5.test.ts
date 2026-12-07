@@ -23,7 +23,7 @@ const fixture = (f: string) => JSON.parse(fs.readFileSync(path.join(__dirname, '
 let db: DB;
 beforeEach(() => { db = freshDb(); process.env.TODAY = FROM; });
 afterEach(() => { delete process.env.TODAY; });
-const allSites = () => { for (const s of ['BDG', 'MKY', 'RUT', 'PER', 'ELP', 'DEN', 'SFO', 'CMH']) generateForSite(db, s, { from: FROM }); };
+const allSites = () => { for (const s of ['BDG', 'MKY', 'RUT', 'PER', 'ELP']) generateForSite(db, s, { from: FROM }); };
 
 describe('AC6 actions from failures and No answers; independent closure', () => {
   it('a failed task result raises an Action with owner, priority and due date', async () => {

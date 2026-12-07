@@ -1,4 +1,4 @@
-// US offices update (Dec 2026): an existing copy built from the old seed (Denver, Los Angeles, San Francisco) is brought in line.
+// Dec 2026: an existing copy built from the old seed (Denver, Los Angeles, San Francisco) drops the US offices; El Paso stays.
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { freshDb } from './helpers.js';
 import { generateForSite } from '../src/schedule.js';
@@ -7,82 +7,59 @@ import { getSetting } from '../src/db.js';
 import type { DB } from '../src/db.js';
 
 const FROM = '2026-12-07';
+const OLD = ['DEN', 'LAX', 'SFO'];
 let db: DB;
 beforeEach(() => { process.env.TODAY = FROM; db = freshDb(); });
 afterEach(() => { delete process.env.TODAY; });
 
 const site = (id: string) => db.prepare('SELECT * FROM site WHERE id = ?').get(id) as any;
-const open = (s: string, tpl?: string) => (db.prepare(`SELECT COUNT(*) n FROM task_instance WHERE site_id = ? AND state <> 'Superseded' ${tpl ? 'AND template_id = ?' : ''}`)
-  .get(...(tpl ? [s, tpl] : [s])) as { n: number }).n;
+const open = (s: string) => (db.prepare("SELECT COUNT(*) n FROM task_instance WHERE site_id = ? AND state <> 'Superseded'").get(s) as { n: number }).n;
 
-/** Put the database back the way the old seed left it. */
+/** Put back the three US offices the old seed had, on the same office tasks El Paso shares. */
 function oldLayout() {
-  db.prepare("UPDATE site SET name = 'Denver', type = 'Office (Colorado)' WHERE id = 'DEN'").run();
-  db.prepare("UPDATE site SET name = 'San Francisco', type = 'Office (California)', asset_flags = '{}' WHERE id = 'SFO'").run();
-  db.prepare(`INSERT INTO site(id, name, country, jurisdiction, type, address, timezone, compliance_year_start_month, asset_flags, onboarding_complete)
-    VALUES ('LAX', 'Los Angeles', 'US', 'US_FED', 'Office (California)', 'TBC', 'America/Los_Angeles', 1, '{}', 0)`).run();
-  db.prepare("DELETE FROM site_setting WHERE site_id = 'CMH'").run();
-  db.prepare("DELETE FROM site_role WHERE site_id = 'CMH'").run();
-  db.prepare("DELETE FROM site WHERE id = 'CMH'").run();
-  for (const t of db.prepare('SELECT id, sites, asset_condition FROM task_template').all() as any[]) {
-    const s = (JSON.parse(t.sites) as string[]).map((x) => (x === 'CMH' ? 'LAX' : x));
-    const c = t.asset_condition === '!landlord_maintains_building' ? null : t.asset_condition;
-    db.prepare('UPDATE task_template SET sites = ?, asset_condition = ? WHERE id = ?').run(JSON.stringify(s), c, t.id);
+  const ins = db.prepare(`INSERT INTO site(id, name, country, jurisdiction, type, address, timezone, compliance_year_start_month, asset_flags, onboarding_complete)
+    VALUES (?, ?, 'US', 'US_FED', 'Office', 'TBC', 'America/Denver', 1, '{}', 0)`);
+  ins.run('DEN', 'Denver'); ins.run('LAX', 'Los Angeles'); ins.run('SFO', 'San Francisco');
+  for (const t of db.prepare("SELECT id, sites FROM task_template WHERE sites LIKE '%ELP%'").all() as any[]) {
+    db.prepare('UPDATE task_template SET sites = ? WHERE id = ?').run(JSON.stringify([...JSON.parse(t.sites), ...OLD]), t.id);
   }
-  for (const s of ['DEN', 'SFO', 'LAX']) generateForSite(db, s, { from: FROM });
+  for (const s of ['ELP', ...OLD]) generateForSite(db, s, { from: FROM });
 }
 
-describe('US offices data update', () => {
-  it('renames Denver and San Francisco, retires Los Angeles, adds Columbus', () => {
+describe('US offices removed', () => {
+  it('retires Denver, Los Angeles and San Francisco and keeps El Paso', () => {
     oldLayout();
-    expect(open('LAX')).toBeGreaterThan(0);
-    expect(open('SFO', 'FS-078')).toBeGreaterThan(0);
+    const elp = open('ELP');
+    for (const s of OLD) expect(open(s)).toBeGreaterThan(0);
 
-    expect(applyDataUpdates(db)).toEqual(['2026-12-us-offices']);
+    expect(applyDataUpdates(db)).toEqual(['2026-12-us-offices', '2026-12-us-offices-removed']);
 
-    expect(site('DEN').name).toBe('Centennial');
-    expect(site('SFO').name).toBe('San Ramon');
-    expect(JSON.parse(site('SFO').asset_flags).landlord_maintains_building).toBe(true);
-    expect(site('LAX').active).toBe(0);
-    expect(open('LAX')).toBe(0); // untouched planned tasks superseded
-    const cmh = site('CMH');
-    expect([cmh.name, cmh.jurisdiction, cmh.timezone, cmh.address]).toEqual(['Columbus', 'US_FED', 'America/New_York', 'TBC']);
+    for (const s of OLD) { expect(site(s).active).toBe(0); expect(open(s)).toBe(0); }
+    expect(site('CMH')).toBeUndefined();
+    expect(site('ELP').active).toBe(1);
+    expect(open('ELP')).toBe(elp);
+    expect((db.prepare('SELECT COUNT(*) n FROM site WHERE active = 1').get() as any).n).toBe(5);
 
-    // Columbus gets the same task list as San Ramon
-    const sfo = db.prepare("SELECT template_id FROM task_instance WHERE site_id = 'SFO' AND state <> 'Superseded' GROUP BY template_id ORDER BY template_id").all();
-    const col = db.prepare("SELECT template_id FROM task_instance WHERE site_id = 'CMH' AND state <> 'Superseded' GROUP BY template_id ORDER BY template_id").all();
-    expect(col.length).toBeGreaterThan(20);
-    expect(col).toEqual(sfo);
-
-    // landlord-run building systems are off at the serviced offices, still on at Centennial
-    for (const t of ['FS-060', 'FS-078', 'HS-038']) {
-      expect(open('SFO', t)).toBe(0);
-      expect(open('CMH', t)).toBe(0);
-      expect(open('DEN', t)).toBeGreaterThan(0);
-    }
-    expect(open('SFO', 'FS-087')).toBeGreaterThan(0); // landlord's certificates still collected
-    expect(open('SFO', 'FS-059')).toBeGreaterThan(0); // monthly extinguisher look still done by the team
-
-    // runs once
-    expect(applyDataUpdates(db)).toEqual([]);
-    expect(getSetting(db, 'data_updates', [])).toEqual(['2026-12-us-offices']);
+    expect(applyDataUpdates(db)).toEqual([]); // runs once
+    expect(getSetting(db, 'data_updates', [])).toEqual(['2026-12-us-offices', '2026-12-us-offices-removed']);
   });
 
-  it('keeps a site name changed by hand, and keeps LA tasks that have work on them', () => {
+  it('keeps US office tasks that have work on them, as records', () => {
     oldLayout();
-    db.prepare("UPDATE site SET name = 'Denver storage' WHERE id = 'DEN'").run();
-    const one = db.prepare("SELECT id FROM task_instance WHERE site_id = 'LAX' AND state = 'Planned' LIMIT 1").get() as { id: number };
+    const one = db.prepare("SELECT id FROM task_instance WHERE site_id = 'SFO' AND state = 'Planned' LIMIT 1").get() as { id: number };
     db.prepare("UPDATE task_instance SET state = 'In progress' WHERE id = ?").run(one.id);
     applyDataUpdates(db);
-    expect(site('DEN').name).toBe('Denver storage');
     expect((db.prepare('SELECT state FROM task_instance WHERE id = ?').get(one.id) as any).state).toBe('In progress');
   });
 
-  it('does nothing harmful on a copy built from the new seed', () => {
-    for (const s of ['DEN', 'SFO', 'CMH']) generateForSite(db, s, { from: FROM });
-    const before = open('CMH');
-    expect(applyDataUpdates(db)).toEqual(['2026-12-us-offices']);
-    expect(open('CMH')).toBe(before);
-    expect(site('LAX')).toBeUndefined();
+  it('a device that already had San Ramon and Columbus retires them too', () => {
+    oldLayout();
+    applyDataUpdates(db);
+    db.prepare("UPDATE setting SET value = '[\"2026-12-us-offices\"]' WHERE key = 'data_updates'").run();
+    db.prepare("UPDATE site SET active = 1, name = 'San Ramon' WHERE id = 'SFO'").run();
+    generateForSite(db, 'SFO', { from: FROM });
+    expect(applyDataUpdates(db)).toEqual(['2026-12-us-offices-removed']);
+    expect(site('SFO').active).toBe(0);
+    expect(open('SFO')).toBe(0);
   });
 });

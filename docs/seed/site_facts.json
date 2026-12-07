@@ -132,10 +132,7 @@
       "key": "adopted_fire_code_and_drill_rule",
       "question": "What fire-code edition has the city adopted, and what evacuation-drill frequency does the AHJ require?",
       "sites": [
-        "ELP",
-        "DEN",
-        "SFO",
-        "CMH"
+        "ELP"
       ],
       "tasks": [
         "FS-065",
@@ -160,11 +157,7 @@
     {
       "key": "landlord_fire_certificate",
       "question": "Does the landlord hold the annual fire/life-safety inspection certificate, and is the legal duty on the building owner or on Aletek as tenant?",
-      "sites": [
-        "DEN",
-        "SFO",
-        "CMH"
-      ],
+      "sites": [],
       "tasks": [
         "FS-087"
       ],
@@ -179,10 +172,7 @@
       "key": "alarm_monitoring_interval",
       "question": "What signal-transmission / central-station test interval is required by the monitoring contract and the adopted NFPA 72 edition?",
       "sites": [
-        "ELP",
-        "DEN",
-        "SFO",
-        "CMH"
+        "ELP"
       ],
       "tasks": [
         "FS-070"
@@ -266,10 +256,7 @@
         "BDG",
         "MKY",
         "RUT",
-        "PER",
-        "DEN",
-        "SFO",
-        "CMH"
+        "PER"
       ],
       "tasks": [
         "HS-012"
@@ -661,10 +648,7 @@
       "key": "alarm_supervised",
       "question": "Is the employee alarm system supervised under OSHA 1910.165(d)(4)?",
       "sites": [
-        "ELP",
-        "DEN",
-        "SFO",
-        "CMH"
+        "ELP"
       ],
       "tasks": [
         "FS-068"

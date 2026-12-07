@@ -36,23 +36,5 @@
   "compliance_year_start_month": 1,
   "asset_flags": {},
   "onboarding_complete": false
- },
- "DEN": {
-  "timezone": "America/Denver",
-  "compliance_year_start_month": 1,
-  "asset_flags": {},
-  "onboarding_complete": false
- },
- "SFO": {
-  "timezone": "America/Los_Angeles",
-  "compliance_year_start_month": 1,
-  "asset_flags": {},
-  "onboarding_complete": false
- },
- "CMH": {
-  "timezone": "America/New_York",
-  "compliance_year_start_month": 1,
-  "asset_flags": {},
-  "onboarding_complete": false
  }
 }

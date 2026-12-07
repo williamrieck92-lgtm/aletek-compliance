@@ -159,11 +159,11 @@ describe('frequency_from_site_setting', () => {
     expect(inst('ELP', 'FS-075')).toHaveLength(0);
   });
   it('FS-068 employee alarm: not supervised = every 2 months; supervised = no OSHA default interval', () => {
-    answer('DEN', 'alarm_supervised', 'No — not supervised');
-    generateForSite(db, 'DEN', { from: FROM });
-    expect(inst('DEN', 'FS-068').map((i) => i.due_date)).toEqual(['2026-12-31', '2027-02-28', '2027-04-30', '2027-06-30', '2027-08-31', '2027-10-31']);
-    answer('DEN', 'alarm_supervised', 'Yes — supervised (1910.165(d)(4))');
-    generateForSite(db, 'DEN', { from: FROM });
-    expect(inst('DEN', 'FS-068')).toHaveLength(0);
+    answer('ELP', 'alarm_supervised', 'No — not supervised');
+    generateForSite(db, 'ELP', { from: FROM });
+    expect(inst('ELP', 'FS-068').map((i) => i.due_date)).toEqual(['2026-12-31', '2027-02-28', '2027-04-30', '2027-06-30', '2027-08-31', '2027-10-31']);
+    answer('ELP', 'alarm_supervised', 'Yes — supervised (1910.165(d)(4))');
+    generateForSite(db, 'ELP', { from: FROM });
+    expect(inst('ELP', 'FS-068')).toHaveLength(0);
   });
 });

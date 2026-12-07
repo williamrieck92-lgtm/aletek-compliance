@@ -161,3 +161,7 @@ From the US team: California is one shared serviced office (San Ramon, also the 
 - New asset flag `landlord_maintains_building` (on for San Ramon and Columbus) switches off FS-060, FS-061, FS-068, FS-078, FS-088 and HS-038. FS-087 (collect the landlord's fire/life-safety certificates) and the team's own checks stay on.
 - Existing devices get this through `server/src/data-updates.ts`, run once at start-up and recorded in the `data_updates` setting, which syncs with the database.
 - Street addresses are not in this repository. The US team doesn't publish them and this repository is public. Enter them on the Sites page; they stay on the device and in the private cloud copy.
+
+## US offices removed (Dec 2026)
+
+The app now covers El Paso and the four Australian sites only. San Ramon (SFO), Columbus (CMH), Centennial (DEN) and Los Angeles (LAX) are out of the seed. On existing devices the data update `2026-12-us-offices-removed` sets them inactive (hidden), supersedes their untouched planned tasks and keeps anything with work or evidence on it as a record. FS-087 (landlord certificates for office sites) now has no sites; the `landlord_maintains_building` flag stays available on the Sites page.

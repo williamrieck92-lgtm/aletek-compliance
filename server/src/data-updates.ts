@@ -62,6 +62,21 @@ const UPDATES: DataUpdate[] = [
       if (lax) reconcileSite(db, 'LAX', null, false);
     },
   },
+  {
+    // Dec 2026: the app covers El Paso and the Australian sites only. The US offices are retired (kept as records, hidden).
+    id: '2026-12-us-offices-removed',
+    run(db) {
+      for (const id of ['DEN', 'SFO', 'CMH', 'LAX']) {
+        const s = db.prepare('SELECT active FROM site WHERE id = ?').get(id) as { active: number } | undefined;
+        if (!s) continue;
+        if (s.active) {
+          db.prepare('UPDATE site SET active = 0 WHERE id = ?').run(id);
+          audit(db, null, 'site', id, { before: { active: 1 }, after: { active: 0 }, reason: 'US offices removed from the app; El Paso is the only US site covered' });
+        }
+        reconcileSite(db, id, null, false);
+      }
+    },
+  },
 ];
 
 /** Run any updates this database hasn't had. Returns the ids applied (empty if nothing changed). */

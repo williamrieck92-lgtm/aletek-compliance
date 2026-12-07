@@ -21,7 +21,6 @@ export const DEMO_USERS: { name: string; email: string; guest?: boolean; roles: 
   { name: 'Rutherford Site Lead', email: 'rut.lead@example.com', roles: [['RUT', 'SITE_LEAD']] },
   { name: 'Perth Site Lead', email: 'per.lead@example.com', roles: [['PER', 'SITE_LEAD']] },
   { name: 'El Paso Production Supervisor', email: 'elp.supervisor@example.com', roles: [['ELP', 'PROD_SUPERVISOR']] },
-  { name: 'US Offices Lead', email: 'us.offices@example.com', roles: [['DEN', 'SITE_LEAD'], ['SFO', 'SITE_LEAD'], ['CMH', 'SITE_LEAD']] },
   { name: 'Fire Contractor (guest)', email: 'fire.contractor@example.com', guest: true, roles: [['BDG', 'FIRE_CONTRACTOR'], ['MKY', 'FIRE_CONTRACTOR']] },
   { name: 'Electrician (guest)', email: 'electrician@example.com', guest: true, roles: [['BDG', 'ELECTRICIAN'], ['MKY', 'ELECTRICIAN'], ['RUT', 'ELECTRICIAN'], ['PER', 'ELECTRICIAN']] },
   { name: 'Internal Auditor', email: 'internal.auditor@example.com', roles: [['*', 'INTERNAL_AUDITOR']] },
