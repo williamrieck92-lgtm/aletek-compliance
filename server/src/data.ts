@@ -5,6 +5,7 @@ import sites from '../../docs/seed/sites.json' with { type: 'json' };
 import siteFacts from '../../docs/seed/site_facts.json' with { type: 'json' };
 import fireChecklist from '../../docs/seed/fire_checklist.json' with { type: 'json' };
 import hseChecklist from '../../docs/seed/hse_checklist.json' with { type: 'json' };
+import imsAuditChecklist from '../../docs/seed/ims_audit_checklist.json' with { type: 'json' };
 import templateRules from '../../config/template_rules.json' with { type: 'json' };
 import sitesOnboarding from '../../config/sites_onboarding.json' with { type: 'json' };
 import siteFactRules from '../../config/site_fact_rules.json' with { type: 'json' };
@@ -18,6 +19,7 @@ export const DATA: Record<string, any> = {
   'docs/seed/site_facts.json': siteFacts,
   'docs/seed/fire_checklist.json': fireChecklist,
   'docs/seed/hse_checklist.json': hseChecklist,
+  'docs/seed/ims_audit_checklist.json': imsAuditChecklist,
   'config/template_rules.json': templateRules,
   'config/sites_onboarding.json': sitesOnboarding,
   'config/site_fact_rules.json': siteFactRules,

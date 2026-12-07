@@ -162,3 +162,14 @@ The app covers El Paso and the four Australian sites only. The former US office 
 - **Delete inspection** (HSEQ only, on the inspection page): removes the inspection, its answers, the actions raised from it and their photos. Logged in the audit log.
 - **Admin → Clean up → Clear task list** (HSEQ only, type CLEAR): deletes every task, its files and reminders, then rebuilds 12 months from today. Keeps sites, library, site details, last-service baselines, inspections and actions (task links on those are cleared).
 - Code: `server/src/cleanup.ts`, routes `DELETE /api/inspections/:id` and `POST /api/tasks/clear`, tests in `server/test/cleanup.test.ts`.
+
+## Internal audits (IMS, Dec 2026)
+
+New **Internal audits** screen built on ALK-FRM-116 V3 (IMS Internal Audit Checklist and Report, draft WP-08-D04), used with ALK-STD-017.
+
+- Parts A–H as tabs: plan and team, conflict-of-interest declarations, opening meeting, checklist (D1 ISO 9001:2026, D2 ISO 14001:2026, D3 ISO 45001:2018, D4 legal and other requirements, D5 previous findings), findings register, report and distribution, closing meeting and sign-off, follow-up and close-out.
+- Checklist rows come from `docs/seed/ims_audit_checklist.json` (61 rows, criteria summarised as in the form). Rows are scoped by the standards picked and, for jurisdiction rows, by site country (AU rows for Australian sites, USA rows for El Paso). The form's California row (D4.9) and the Cal/OSHA wording are left out; D4 is renumbered.
+- Rating a row OFI, Minor NC or Major NC opens a finding (F1, F2…) with the form's default severity. Corrective actions are not kept here: the NCR (ALK-FRM-052) and CAR (ALK-FRM-128) numbers are recorded, with the next-step dates from the rating table (working days, Mon–Fri; public holidays not known).
+- Status: Planned → In progress → Reported → Closed. Issuing the report needs every in-scope row rated (or "Not audited"), evidence for rated rows, a statement for every finding and a conclusion. Closing needs NCR numbers for every NC, CAR numbers for High severity and a follow-up result. After the report is issued the checklist and finding text are fixed; NCR/CAR numbers, dates and follow-up still change. HSEQ can reopen or delete.
+- HSEQ Manager and internal auditors run audits; whole-company viewers can read them. Branded printable report in the FRM-116 layout (A4 landscape). Names and dates stand in for signatures.
+- Code: `server/src/ims-audit.ts`, tables `ims_audit`, `ims_audit_item`, `ims_audit_finding`, screen `web/src/pages/Audits.tsx`, tests `server/test/ims_audit.test.ts`.

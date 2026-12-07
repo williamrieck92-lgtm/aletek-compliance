@@ -156,3 +156,12 @@ header.top .brand { padding: 8px 0; }
 }
 .sync-chip { color: #ddd; text-decoration: none; font-size: 12px; font-weight: 600; white-space: nowrap; padding: 4px 8px; border: 1px solid #5c5c5c; border-radius: 12px; }
 .sync-chip.bad { color: #fff; background: var(--brand); border-color: var(--brand); }
+
+/* internal audits */
+label.chk { display: inline-flex; gap: 6px; align-items: center; color: var(--ink); font-size: 13.5px; margin: 2px 10px 2px 0; }
+label.chk input { min-height: 0; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+.q .ans button.rate-Conforms { background: var(--green); color: #fff; }
+.q .ans button.rate-OFI { background: #3b6ea5; color: #fff; }
+.q .ans button.rate-MinorNC { background: var(--amber); color: #fff; }
+.q .ans button.rate-MajorNC { background: var(--red); color: #fff; }

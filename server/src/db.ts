@@ -276,6 +276,54 @@ BEGIN SELECT RAISE(ABORT, 'audit_log is append-only'); END;
 CREATE TRIGGER IF NOT EXISTS audit_log_no_delete BEFORE DELETE ON audit_log
 BEGIN SELECT RAISE(ABORT, 'audit_log is append-only'); END;
 
+-- IMS internal audits (ALK-FRM-116): plan, team, independence, meetings and report kept as JSON parts
+CREATE TABLE IF NOT EXISTS ims_audit (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  audit_no TEXT NOT NULL UNIQUE,
+  title TEXT NOT NULL,
+  sites TEXT NOT NULL DEFAULT '[]',
+  standards TEXT NOT NULL DEFAULT '[]',
+  start_date TEXT,
+  end_date TEXT,
+  status TEXT NOT NULL DEFAULT 'Planned' CHECK (status IN ('Planned','In progress','Reported','Closed')),
+  parts TEXT NOT NULL DEFAULT '{}',
+  task_instance_id INTEGER REFERENCES task_instance(id),
+  created_by INTEGER REFERENCES app_user(id),
+  created_on TEXT NOT NULL,
+  report_issued_on TEXT,
+  closed_on TEXT
+);
+CREATE TABLE IF NOT EXISTS ims_audit_item (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  audit_id INTEGER NOT NULL REFERENCES ims_audit(id),
+  section_id TEXT NOT NULL,
+  seq INTEGER NOT NULL,
+  ref TEXT NOT NULL,
+  clause TEXT,
+  criteria TEXT,
+  look_for TEXT,
+  evidence TEXT,
+  rating TEXT CHECK (rating IN ('Conforms','OFI','Minor NC','Major NC')),
+  in_scope INTEGER NOT NULL DEFAULT 1,
+  custom INTEGER NOT NULL DEFAULT 0,
+  UNIQUE (audit_id, ref)
+);
+CREATE TABLE IF NOT EXISTS ims_audit_finding (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  audit_id INTEGER NOT NULL REFERENCES ims_audit(id),
+  finding_no TEXT NOT NULL,
+  item_id INTEGER REFERENCES ims_audit_item(id),
+  ref TEXT,
+  statement TEXT,
+  rating TEXT NOT NULL CHECK (rating IN ('OFI','Minor NC','Major NC')),
+  severity TEXT CHECK (severity IN ('High','Medium','Low','N/A')),
+  ncr_no TEXT, car_no TEXT, process_owner TEXT, due_date TEXT,
+  impl_verified TEXT, eff_verified TEXT,
+  result TEXT CHECK (result IN ('Closed','Re-raised','Extended')),
+  verified_by TEXT,
+  UNIQUE (audit_id, finding_no)
+);
+
 CREATE TABLE IF NOT EXISTS setting (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 
 CREATE TABLE IF NOT EXISTS frequency (

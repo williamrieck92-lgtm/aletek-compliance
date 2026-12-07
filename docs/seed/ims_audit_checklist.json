@@ -1,0 +1,430 @@
+{
+ "_note": "From ALK-FRM-116 V3 (IMS Internal Audit Checklist and Report, DRAFT Dec 2026, WP-08-D04). Criteria are summarised, not quoted. The California row (former D4.9) and Cal/OSHA wording are left out: the app covers El Paso and the Australian sites only.",
+ "form": "ALK-FRM-116",
+ "version": "V3 draft",
+ "ratings": [
+  {
+   "rating": "Major NC",
+   "definition": "Required process or control absent or broken down; actual or likely serious harm, legal breach or nonconforming product reaching a customer; Minor NCs together showing a system failure; or repeat NC after ineffective corrective action.",
+   "next_step": "ALK-FRM-052 NCR within 2 working days of the closing meeting; High severity; CAR on ALK-FRM-128 within 10 working days."
+  },
+  {
+   "rating": "Minor NC",
+   "definition": "Single or isolated failure to meet a requirement that does not on its own stop the process or system achieving its intended results.",
+   "next_step": "ALK-FRM-052 NCR within 5 working days of report issue; Medium severity (Low only if all ALK-STD-011 Low criteria are met)."
+  },
+  {
+   "rating": "OFI",
+   "definition": "Requirement met; effectiveness could be improved or an NC could develop.",
+   "next_step": "Process owner response within 30 days; optional ALK-FRM-114."
+  },
+  {
+   "rating": "Conforms",
+   "definition": "Requirement met; objective evidence sighted and recorded.",
+   "next_step": "Record the evidence."
+  }
+ ],
+ "sections": [
+  {
+   "id": "D1",
+   "title": "ISO 9001:2026 – Quality management system",
+   "standard": "ISO 9001",
+   "items": [
+    {
+     "ref": "D1.1",
+     "clause": "4.1–4.4",
+     "criteria": "Context, interested parties, AIMS scope and processes defined (ALK-MNL-001 sections 1–4; ALK-REG-027).",
+     "look_for": "Current issues and interested-party needs reviewed; climate change relevance decided; process interactions shown."
+    },
+    {
+     "ref": "D1.2",
+     "clause": "5.1–5.3",
+     "criteria": "Leadership commitment, quality policy (ALK-POL-005), roles and authorities assigned.",
+     "look_for": "Policy communicated and understood; roles match ALK-DOC-007; responsibilities known."
+    },
+    {
+     "ref": "D1.3",
+     "clause": "6.1.1–6.1.3",
+     "criteria": "Risks and opportunities determined and actions planned (ALK-REG-026).",
+     "look_for": "Risk actions owned and reviewed; effectiveness evaluated."
+    },
+    {
+     "ref": "D1.4",
+     "clause": "6.2",
+     "criteria": "Quality objectives set, measured and planned (ALK-DOC-001).",
+     "look_for": "Targets, owners, progress records."
+    },
+    {
+     "ref": "D1.5",
+     "clause": "6.3",
+     "criteria": "Changes to the AIMS planned (ALK-STD-004, ALK-FRM-003).",
+     "look_for": "Sampled changes assessed for consequences and resources."
+    },
+    {
+     "ref": "D1.6",
+     "clause": "7.1.5",
+     "criteria": "Monitoring and measuring resources controlled and calibrated.",
+     "look_for": "Calibration status, traceability, out-of-tolerance action."
+    },
+    {
+     "ref": "D1.7",
+     "clause": "7.2–7.3",
+     "criteria": "Competence determined and evidenced; awareness of policy, objectives and contribution.",
+     "look_for": "Training and competence records for sampled roles; interview results."
+    },
+    {
+     "ref": "D1.8",
+     "clause": "7.4",
+     "criteria": "Internal and external communication arrangements.",
+     "look_for": "What, when, with whom, how."
+    },
+    {
+     "ref": "D1.9",
+     "clause": "7.5",
+     "criteria": "Documented information created, controlled and retained (ALK-STD-012).",
+     "look_for": "Current versions in use; records legible and retrievable; obsolete documents controlled."
+    },
+    {
+     "ref": "D1.10",
+     "clause": "8.1",
+     "criteria": "Operational planning and control of processes.",
+     "look_for": "Criteria and controls for sampled jobs or orders."
+    },
+    {
+     "ref": "D1.11",
+     "clause": "8.2",
+     "criteria": "Customer requirements determined and reviewed before commitment.",
+     "look_for": "Contract or order review records; changes communicated."
+    },
+    {
+     "ref": "D1.12",
+     "clause": "8.3",
+     "criteria": "Design and development controlled (inputs, reviews, verification, validation, changes).",
+     "look_for": "Design records for a sampled project."
+    },
+    {
+     "ref": "D1.13",
+     "clause": "8.4",
+     "criteria": "External providers evaluated, selected and monitored (ALK-STD-005).",
+     "look_for": "Approved supplier evidence; performance monitoring; SCARs (ALK-FRM-073)."
+    },
+    {
+     "ref": "D1.14",
+     "clause": "8.5",
+     "criteria": "Production and service provision controlled; identification, traceability, preservation, post-delivery, control of changes.",
+     "look_for": "Work instructions in use; traceability for sampled product; field service records."
+    },
+    {
+     "ref": "D1.15",
+     "clause": "8.6",
+     "criteria": "Release of products and services after planned verification.",
+     "look_for": "Release records and authorised releaser identified."
+    },
+    {
+     "ref": "D1.16",
+     "clause": "8.7",
+     "criteria": "Nonconforming outputs identified and controlled.",
+     "look_for": "Quarantine, disposition and NCR records."
+    },
+    {
+     "ref": "D1.17",
+     "clause": "9.1",
+     "criteria": "Monitoring, measurement, customer satisfaction, analysis and evaluation.",
+     "look_for": "KPIs, customer feedback, data analysis used."
+    },
+    {
+     "ref": "D1.18",
+     "clause": "9.2",
+     "criteria": "Internal audit programme implemented (ALK-STD-017, ALK-REG-011).",
+     "look_for": "Audits done as planned; independent auditors; reports distributed. (Audit only with an auditor independent of Quality & CI.)"
+    },
+    {
+     "ref": "D1.19",
+     "clause": "9.3",
+     "criteria": "Management review held with required inputs and results (ALK-FRM-004).",
+     "look_for": "Minutes show inputs, decisions and actions. (Independent auditor.)"
+    },
+    {
+     "ref": "D1.20",
+     "clause": "10.1–10.2",
+     "criteria": "Continual improvement; nonconformity and corrective action (ALK-STD-011).",
+     "look_for": "Sampled NCRs: severity, root cause, effectiveness, timeframes met."
+    }
+   ]
+  },
+  {
+   "id": "D2",
+   "title": "ISO 14001:2026 – Environmental management system",
+   "standard": "ISO 14001",
+   "items": [
+    {
+     "ref": "D2.1",
+     "clause": "4.1–4.4",
+     "criteria": "Environmental context (including climate change), interested parties and EMS scope.",
+     "look_for": "Environmental conditions and compliance obligations considered in scope."
+    },
+    {
+     "ref": "D2.2",
+     "clause": "5.1–5.3",
+     "criteria": "Leadership, environmental policy (ALK-POL-004) and roles.",
+     "look_for": "Policy commitments to protection of the environment and compliance; roles assigned."
+    },
+    {
+     "ref": "D2.3",
+     "clause": "6.1.2",
+     "criteria": "Environmental aspects and impacts determined with a life-cycle perspective; significant aspects identified (AUS-ALK-REG-008; El Paso equivalent).",
+     "look_for": "Register current for the site; significance criteria applied; new activities included."
+    },
+    {
+     "ref": "D2.4",
+     "clause": "6.1.3",
+     "criteria": "Compliance obligations identified and accessible (ALK-REG-010).",
+     "look_for": "Site environmental obligations listed; access and updates. (Detail in D4.)"
+    },
+    {
+     "ref": "D2.5",
+     "clause": "6.1.4–6.1.5",
+     "criteria": "Environmental risks and opportunities determined; actions planned.",
+     "look_for": "Actions linked to aspects and obligations."
+    },
+    {
+     "ref": "D2.6",
+     "clause": "6.2",
+     "criteria": "Environmental objectives and plans (ALK-PLN-006).",
+     "look_for": "Objectives set, measured and resourced."
+    },
+    {
+     "ref": "D2.7",
+     "clause": "6.3",
+     "criteria": "Planning of changes affecting the EMS.",
+     "look_for": "Environmental review of sampled changes."
+    },
+    {
+     "ref": "D2.8",
+     "clause": "7.2–7.4",
+     "criteria": "Competence, awareness and communication for environmental matters.",
+     "look_for": "Spill response and waste training; awareness of significant aspects."
+    },
+    {
+     "ref": "D2.9",
+     "clause": "8.1",
+     "criteria": "Operational control of significant aspects, including outsourced processes and life-cycle controls.",
+     "look_for": "Waste segregation and disposal records, chemical storage and bunding, emissions and discharges, resource use."
+    },
+    {
+     "ref": "D2.10",
+     "clause": "8.2",
+     "criteria": "Environmental emergency preparedness and response.",
+     "look_for": "Spill kits, drills, test records, response plans."
+    },
+    {
+     "ref": "D2.11",
+     "clause": "9.1.1",
+     "criteria": "Environmental monitoring and measurement.",
+     "look_for": "Monitoring data, calibrated equipment, analysis."
+    },
+    {
+     "ref": "D2.12",
+     "clause": "9.1.2",
+     "criteria": "Evaluation of compliance performed at the set frequency and recorded.",
+     "look_for": "Evaluation records; action on non-compliance. (Detail in D4.)"
+    },
+    {
+     "ref": "D2.13",
+     "clause": "9.2–9.3",
+     "criteria": "Internal audit and management review cover the EMS.",
+     "look_for": "Environmental audit results and compliance evaluation reported to management review."
+    },
+    {
+     "ref": "D2.14",
+     "clause": "10.1–10.2",
+     "criteria": "Environmental nonconformities and incidents corrected; consequences mitigated.",
+     "look_for": "Sampled environmental NCRs and incident records."
+    }
+   ]
+  },
+  {
+   "id": "D3",
+   "title": "ISO 45001:2018 (AS/NZS ISO 45001:2018) – OH&S management system",
+   "standard": "ISO 45001",
+   "items": [
+    {
+     "ref": "D3.1",
+     "clause": "4.1–4.4",
+     "criteria": "OH&S context, needs of workers and interested parties, scope.",
+     "look_for": "Workers’ needs considered; scope includes all sites and activities."
+    },
+    {
+     "ref": "D3.2",
+     "clause": "5.1–5.3",
+     "criteria": "Leadership, OH&S policy (ALK-POL-003), roles, responsibilities and authorities.",
+     "look_for": "Policy commitments; managers know their OH&S duties; officers’ due diligence."
+    },
+    {
+     "ref": "D3.3",
+     "clause": "5.4",
+     "criteria": "Consultation and participation of non-managerial workers (HSRs, HSE Committees).",
+     "look_for": "Committee minutes; worker interviews; consultation on hazards, controls, changes and the audit programme."
+    },
+    {
+     "ref": "D3.4",
+     "clause": "6.1.2",
+     "criteria": "Ongoing hazard identification and assessment of OH&S risks (site safety risk assessment registers).",
+     "look_for": "Register current for site activities; psychosocial hazards included; routine and non-routine work."
+    },
+    {
+     "ref": "D3.5",
+     "clause": "6.1.3",
+     "criteria": "Legal and other requirements determined and accessible (ALK-REG-010).",
+     "look_for": "Site jurisdiction covered. (Detail in D4.)"
+    },
+    {
+     "ref": "D3.6",
+     "clause": "6.1.4, 6.2",
+     "criteria": "Planning action; OH&S objectives set and measured.",
+     "look_for": "Objectives, owners and progress."
+    },
+    {
+     "ref": "D3.7",
+     "clause": "7.2–7.4",
+     "criteria": "Competence, awareness (including right to remove oneself from danger) and communication.",
+     "look_for": "Licences, verification of competency, inductions; interviews."
+    },
+    {
+     "ref": "D3.8",
+     "clause": "8.1.1–8.1.2",
+     "criteria": "Operational control and the hierarchy of controls.",
+     "look_for": "Permits, plant guarding, LOTO, chemicals, working at height, PPE; controls applied in order of the hierarchy."
+    },
+    {
+     "ref": "D3.9",
+     "clause": "8.1.3",
+     "criteria": "Management of change for OH&S.",
+     "look_for": "Risk assessment of sampled changes before implementation."
+    },
+    {
+     "ref": "D3.10",
+     "clause": "8.1.4",
+     "criteria": "Procurement, contractors and outsourcing.",
+     "look_for": "Contractor prequalification, induction and supervision records."
+    },
+    {
+     "ref": "D3.11",
+     "clause": "8.2",
+     "criteria": "Emergency preparedness and response (site emergency response or action plan).",
+     "look_for": "Drills, equipment checks, first aid, emergency contacts."
+    },
+    {
+     "ref": "D3.12",
+     "clause": "9.1.1",
+     "criteria": "OH&S performance monitoring, health monitoring and inspections.",
+     "look_for": "Inspection records (including 5S under ALK-SOP-038), health monitoring, KPIs."
+    },
+    {
+     "ref": "D3.13",
+     "clause": "9.1.2",
+     "criteria": "Evaluation of compliance with legal and other requirements.",
+     "look_for": "Evaluation records and actions. (Detail in D4.)"
+    },
+    {
+     "ref": "D3.14",
+     "clause": "9.2–9.3",
+     "criteria": "Internal audit results reported to workers and representatives; management review OH&S inputs.",
+     "look_for": "Records of communication of OH&S audit results; management review minutes."
+    },
+    {
+     "ref": "D3.15",
+     "clause": "10.2",
+     "criteria": "Incidents, nonconformities and corrective action, with worker participation.",
+     "look_for": "Sampled incident investigations and NCRs; notifications made; actions effective."
+    },
+    {
+     "ref": "D3.16",
+     "clause": "10.3",
+     "criteria": "Continual improvement of OH&S performance.",
+     "look_for": "Improvement actions and trend evidence."
+    }
+   ]
+  },
+  {
+   "id": "D4",
+   "title": "Legal and other requirements (compliance obligations)",
+   "standard": "Legal",
+   "items": [
+    {
+     "ref": "D4.1",
+     "clause": "ISO 14001 6.1.3; ISO 45001 6.1.3",
+     "criteria": "ALK-REG-010 lists the obligations for this site’s jurisdiction and is current.",
+     "look_for": "Qld / NSW / WA WHS Acts and Regulations; US federal OSHA; applicable environmental laws, permits and licences; other requirements (customer, industry)."
+    },
+    {
+     "ref": "D4.2",
+     "clause": "ISO 14001 9.1.2; ISO 45001 9.1.2; ALK-MNL-001 8.5",
+     "criteria": "Evaluation of compliance planned, performed and recorded; non-compliance raised as NCRs.",
+     "look_for": "Evaluation frequency set; latest evaluation for this site; results reported to management review."
+    },
+    {
+     "ref": "D4.3",
+     "clause": "Australia – WHS primary duty and consultation",
+     "criteria": "Primary duty of care, officers’ due diligence, consultation and HSR arrangements under the state WHS Act.",
+     "look_for": "Risk management records; consultation records; HSR elections and training where requested.",
+     "applies_to": "AU"
+    },
+    {
+     "ref": "D4.4",
+     "clause": "Australia – incident notification",
+     "criteria": "Notifiable incidents reported to the regulator and sites preserved as the state WHS Act requires.",
+     "look_for": "Incident register and notification records for sampled incidents.",
+     "applies_to": "AU"
+    },
+    {
+     "ref": "D4.5",
+     "clause": "Australia – workers’ compensation and rehabilitation",
+     "criteria": "Workers’ compensation and return-to-work obligations for the state.",
+     "look_for": "Claims and rehabilitation records (confidential handling).",
+     "applies_to": "AU"
+    },
+    {
+     "ref": "D4.6",
+     "clause": "USA – 29 CFR 1904",
+     "criteria": "OSHA injury and illness recordkeeping: OSHA 300 log, 301 incident reports, annual 300A summary certified and posted.",
+     "look_for": "Log entries for sampled cases; 300A posting records.",
+     "applies_to": "US"
+    },
+    {
+     "ref": "D4.7",
+     "clause": "USA – 29 CFR 1910",
+     "criteria": "Applicable general industry standards, for example 1910.147 lockout/tagout (including annual periodic inspection), 1910.1200 hazard communication, 1910.134 respiratory protection, 1910.38 and 1910.39 emergency action and fire prevention plans.",
+     "look_for": "Written programmes, training and inspection records; ELP-USA-ALK-SOP-042 periodic inspection records.",
+     "applies_to": "US"
+    },
+    {
+     "ref": "D4.8",
+     "clause": "USA – OSH Act s5(a)(1)",
+     "criteria": "General duty to keep the workplace free from recognised serious hazards (for example heat, workplace violence).",
+     "look_for": "Hazard assessment and controls for recognised hazards.",
+     "applies_to": "US"
+    },
+    {
+     "ref": "D4.9",
+     "clause": "USA – environmental (US EPA and state)",
+     "criteria": "Environmental requirements for the site identified in ALK-REG-010 (for example waste, air, stormwater, chemical reporting).",
+     "look_for": "Permits, manifests and reports.",
+     "applies_to": "US"
+    },
+    {
+     "ref": "D4.10",
+     "clause": "Site-specific obligation",
+     "criteria": "",
+     "look_for": ""
+    },
+    {
+     "ref": "D4.11",
+     "clause": "Site-specific obligation",
+     "criteria": "",
+     "look_for": ""
+    }
+   ]
+  }
+ ]
+}

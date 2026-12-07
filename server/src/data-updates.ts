@@ -27,6 +27,7 @@ function dropUntouchedTasks(db: DB, where: string, ...args: unknown[]) {
     AND NOT EXISTS (SELECT 1 FROM evidence e WHERE e.task_instance_id = i.id)`).all(...args) as { id: number }[]).map((r) => r.id);
   for (const id of ids) {
     db.prepare('UPDATE inspection SET task_instance_id = NULL WHERE task_instance_id = ?').run(id);
+    db.prepare('UPDATE ims_audit SET task_instance_id = NULL WHERE task_instance_id = ?').run(id);
     db.prepare('UPDATE action SET task_instance_id = NULL WHERE task_instance_id = ?').run(id);
     db.prepare('DELETE FROM notification WHERE task_instance_id = ?').run(id);
     db.prepare('DELETE FROM task_instance WHERE id = ?').run(id);

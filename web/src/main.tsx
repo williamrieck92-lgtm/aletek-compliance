@@ -10,6 +10,7 @@ import { Dashboard } from './pages/Dashboard';
 import { Tasks } from './pages/Tasks';
 import { YearGrid } from './pages/YearGrid';
 import { Inspections, InspectionRunner } from './pages/Inspections';
+import { Audits, AuditRunner } from './pages/Audits';
 import { Actions } from './pages/Actions';
 import { Library } from './pages/Library';
 import { Sites } from './pages/Sites';
@@ -75,6 +76,7 @@ function Shell() {
           <NavLink to="/tasks">Tasks</NavLink>
           <NavLink to="/grid">Year grid</NavLink>
           <NavLink to="/inspections">Inspections</NavLink>
+          {(canAudit || me.roles.some((r) => r.site_id === '*')) && <NavLink to="/audits">Internal audits</NavLink>}
           <NavLink to="/actions">Actions</NavLink>
           <NavLink to="/library">Library</NavLink>
           <NavLink to="/sites">Sites</NavLink>
@@ -102,6 +104,8 @@ function Shell() {
         <Route path="/grid" element={<YearGrid />} />
         <Route path="/inspections" element={<Inspections />} />
         <Route path="/inspections/:id" element={<InspectionRunner />} />
+        <Route path="/audits" element={<Audits />} />
+        <Route path="/audits/:id" element={<AuditRunner />} />
         <Route path="/actions" element={<Actions />} />
         <Route path="/library" element={<Library />} />
         <Route path="/sites" element={<Sites />} />

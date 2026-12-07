@@ -58,6 +58,7 @@ export function clearTasks(db: DB, ctx: Ctx) {
     const files = dropEvidence(db, 'task_instance_id IS NOT NULL');
     db.prepare('UPDATE action SET task_instance_id = NULL WHERE task_instance_id IS NOT NULL').run();
     db.prepare('UPDATE inspection SET task_instance_id = NULL WHERE task_instance_id IS NOT NULL').run();
+    db.prepare('UPDATE ims_audit SET task_instance_id = NULL WHERE task_instance_id IS NOT NULL').run();
     db.prepare('DELETE FROM notification WHERE task_instance_id IS NOT NULL').run();
     db.prepare('DELETE FROM task_instance').run();
     audit(db, ctx.user.id, 'task_instance', '*', { action: 'cleared', tasks_deleted: tasks, files_deleted: files });

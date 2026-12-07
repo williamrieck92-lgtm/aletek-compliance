@@ -16,6 +16,7 @@ import { scanNotifications, sendDigests, weeklySummary, type MailTransport } fro
 import { FREQUENCIES } from './recurrence.js';
 import { todayISO } from './dates.js';
 import { clearTasks, deleteInspection } from './cleanup.js';
+import { addImsFinding, addImsItem, createImsAudit, deleteImsAudit, deleteImsFinding, deleteImsItem, getImsAudit, imsAuditHtml, listImsAudits, setImsStatus, updateImsAudit, updateImsFinding, updateImsItem } from './ims-audit.js';
 
 export interface UploadFile { originalname: string; mimetype: string; buffer: Uint8Array; size: number }
 export interface RouteReq {
@@ -164,6 +165,25 @@ export const ROUTES: Route[] = [
     const doc = (db.prepare('SELECT doc_no FROM inspection WHERE id = ?').get(id) as any)?.doc_no ?? 'report';
     return fileOut('text/html', `${doc}.html`, await inspectionHtmlInline(db, ctx, storage, id), true);
   } },
+
+  // ---- IMS internal audits (ALK-FRM-116) ----
+  { method: 'get', path: '/api/ims-audits', handler: ({ db, ctx }) => listImsAudits(db, ctx) },
+  { method: 'post', path: '/api/ims-audits', handler: ({ db, ctx, body }) => createImsAudit(db, ctx, body) },
+  { method: 'get', path: '/api/ims-audits/:id', handler: ({ db, ctx, params }) => getImsAudit(db, ctx, num(params.id)) },
+  { method: 'put', path: '/api/ims-audits/:id', handler: ({ db, ctx, params, body }) => updateImsAudit(db, ctx, num(params.id), body) },
+  { method: 'delete', path: '/api/ims-audits/:id', handler: ({ db, ctx, params }) => deleteImsAudit(db, ctx, num(params.id)) },
+  { method: 'post', path: '/api/ims-audits/:id/status', handler: ({ db, ctx, params, body }) => setImsStatus(db, ctx, num(params.id), body?.action) },
+  { method: 'post', path: '/api/ims-audits/:id/items', handler: ({ db, ctx, params, body }) => addImsItem(db, ctx, num(params.id), body) },
+  { method: 'post', path: '/api/ims-audits/:id/findings', handler: ({ db, ctx, params, body }) => addImsFinding(db, ctx, num(params.id), body) },
+  { method: 'get', path: '/api/ims-audits/:id/report.html', handler: ({ db, ctx, params }) => {
+    const id = num(params.id);
+    const no = (db.prepare('SELECT audit_no FROM ims_audit WHERE id = ?').get(id) as any)?.audit_no ?? 'audit';
+    return fileOut('text/html', `${no}.html`, imsAuditHtml(db, ctx, id), true);
+  } },
+  { method: 'put', path: '/api/ims-audit-items/:id', handler: ({ db, ctx, params, body }) => updateImsItem(db, ctx, num(params.id), body) },
+  { method: 'delete', path: '/api/ims-audit-items/:id', handler: ({ db, ctx, params }) => deleteImsItem(db, ctx, num(params.id)) },
+  { method: 'put', path: '/api/ims-audit-findings/:id', handler: ({ db, ctx, params, body }) => updateImsFinding(db, ctx, num(params.id), body) },
+  { method: 'delete', path: '/api/ims-audit-findings/:id', handler: ({ db, ctx, params }) => deleteImsFinding(db, ctx, num(params.id)) },
 
   // ---- dashboards, grid, exports ----
   { method: 'get', path: '/api/dashboard', handler: (r) => dashboard(r.db, r.ctx, { site: q(r, 'site'), module: q(r, 'module') }) },
