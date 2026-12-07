@@ -55,7 +55,8 @@ function Shell() {
   const [err, setErr] = useState('');
   const load = () => {
     api<Me>('/api/me').then(setMe).catch((e) => setErr(e.message));
-    api('/api/sites').then(setSites);
+    // a remembered site that has since been retired falls back to all sites
+    api<any[]>('/api/sites').then((l) => { setSites(l); setSite((cur) => (cur && !l.some((x) => x.id === cur) ? '' : cur)); });
   };
   useEffect(() => { initAuth().then((c) => { setCfg(c); if (c.mode === 'local' ? !c.setup : c.mode === 'entra' || getDevUser()) load(); }).catch((e) => setErr(e.message)); }, []);
   useEffect(() => { localStorage.setItem('site', site); localStorage.setItem('module', module); }, [site, module]);

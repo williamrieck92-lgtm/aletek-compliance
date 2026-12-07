@@ -51,32 +51,36 @@
  },
  {
   "id": "DEN",
-  "name": "Denver",
+  "name": "Centennial",
   "country": "US",
   "jurisdiction": "US_FED",
-  "type": "Office (Colorado; federal OSHA plus state labour/workers' compensation posters)",
-  "address": "TBC",
-  "asset_flags": {},
-  "site_settings": {}
- },
- {
-  "id": "LAX",
-  "name": "Los Angeles",
-  "country": "US",
-  "jurisdiction": "US_FED",
-  "type": "Office (California; Cal/OSHA state plan)",
+  "type": "Storage location with occasional office use (Colorado). Team mostly works from home and attends about weekly. Federal OSHA plus state labour/workers' compensation posters",
   "address": "TBC",
   "asset_flags": {},
   "site_settings": {}
  },
  {
   "id": "SFO",
-  "name": "San Francisco",
+  "name": "San Ramon",
   "country": "US",
   "jurisdiction": "US_FED",
-  "type": "Office (California; Cal/OSHA state plan)",
+  "type": "Shared serviced office (Regus/WeWork), California. Registered legal address, not published. Cal/OSHA state plan. Landlord maintains the building and its fire systems",
   "address": "TBC",
-  "asset_flags": {},
+  "asset_flags": {
+   "landlord_maintains_building": true
+  },
+  "site_settings": {}
+ },
+ {
+  "id": "CMH",
+  "name": "Columbus",
+  "country": "US",
+  "jurisdiction": "US_FED",
+  "type": "Shared serviced office (Regus/WeWork), Ohio. Federal OSHA (private sector). Landlord maintains the building and its fire systems",
+  "address": "TBC",
+  "asset_flags": {
+   "landlord_maintains_building": true
+  },
   "site_settings": {}
  }
 ]

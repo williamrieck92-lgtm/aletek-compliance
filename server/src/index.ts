@@ -3,6 +3,7 @@ import { openDb } from './db-node.js';
 import { seedAll } from './seed.js';
 import { createApp } from './app.js';
 import { generateForSite } from './schedule.js';
+import { applyDataUpdates } from './data-updates.js';
 import { scanNotifications, sendDigests, transportFromEnv, weeklySummary } from './notifications.js';
 import { todayISO } from './dates.js';
 
@@ -12,6 +13,8 @@ if (n === 0) {
   console.log('First run: loading seed data', seedAll(db));
   for (const { id } of db.prepare('SELECT id FROM site WHERE active = 1').all() as { id: string }[]) generateForSite(db, id);
 }
+const updated = applyDataUpdates(db);
+if (updated.length) console.log('Data updates applied:', updated.join(', '));
 const transport = transportFromEnv();
 const app = createApp(db, { transport });
 const port = Number(process.env.PORT ?? 3001);

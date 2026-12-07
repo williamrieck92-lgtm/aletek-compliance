@@ -134,8 +134,8 @@
       "sites": [
         "ELP",
         "DEN",
-        "LAX",
-        "SFO"
+        "SFO",
+        "CMH"
       ],
       "tasks": [
         "FS-065",
@@ -162,8 +162,8 @@
       "question": "Does the landlord hold the annual fire/life-safety inspection certificate, and is the legal duty on the building owner or on Aletek as tenant?",
       "sites": [
         "DEN",
-        "LAX",
-        "SFO"
+        "SFO",
+        "CMH"
       ],
       "tasks": [
         "FS-087"
@@ -181,8 +181,8 @@
       "sites": [
         "ELP",
         "DEN",
-        "LAX",
-        "SFO"
+        "SFO",
+        "CMH"
       ],
       "tasks": [
         "FS-070"
@@ -268,8 +268,8 @@
         "RUT",
         "PER",
         "DEN",
-        "LAX",
-        "SFO"
+        "SFO",
+        "CMH"
       ],
       "tasks": [
         "HS-012"
@@ -663,8 +663,8 @@
       "sites": [
         "ELP",
         "DEN",
-        "LAX",
-        "SFO"
+        "SFO",
+        "CMH"
       ],
       "tasks": [
         "FS-068"

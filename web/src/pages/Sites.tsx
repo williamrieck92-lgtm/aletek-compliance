@@ -6,7 +6,7 @@ import { Juris, SHOW_SITE_FACTS, useRun } from '../ui';
 // Installed-equipment flags used by config/template_rules.json. Systems the v0.2 pack models as site facts
 // (sprinklers, hydrants, pumps, EWIS, lift, generator, asbestos, accommodation units…) are answered on the Site facts screen.
 const FLAGS = ['has_fdas', 'fdas_monitored', 'has_hose_reels', 'has_stairwell_pressurisation', 'has_smoke_exhaust', 'has_fire_doors', 'has_fire_dampers',
-  'has_generator', 'has_forklift', 'has_overhead_crane', 'has_lifting_equipment', 'has_aed'];
+  'has_generator', 'has_forklift', 'has_overhead_crane', 'has_lifting_equipment', 'has_aed', 'landlord_maintains_building'];
 
 export function Sites() {
   const { sites, me, reloadSites } = useApp();

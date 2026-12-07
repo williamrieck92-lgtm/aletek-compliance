@@ -20,7 +20,7 @@ const inst = (site: string, tpl: string, today = FROM) => listInstances(db, null
 describe('AC1 sites and library seed', () => {
   it('loads 8 sites with jurisdiction tags and 88 fire + 95 HSE tasks', () => {
     const sites = db.prepare('SELECT id, jurisdiction FROM site ORDER BY id').all() as any[];
-    expect(sites.map((s) => `${s.id}:${s.jurisdiction}`)).toEqual(['BDG:QLD', 'DEN:US_FED', 'ELP:TX_US_FED', 'LAX:US_FED', 'MKY:QLD', 'PER:WA', 'RUT:NSW', 'SFO:US_FED']);
+    expect(sites.map((s) => `${s.id}:${s.jurisdiction}`)).toEqual(['BDG:QLD', 'CMH:US_FED', 'DEN:US_FED', 'ELP:TX_US_FED', 'MKY:QLD', 'PER:WA', 'RUT:NSW', 'SFO:US_FED']);
     const c = db.prepare('SELECT module, COUNT(*) AS n FROM task_template GROUP BY module ORDER BY module').all() as any[];
     expect(c).toEqual([{ module: 'fire', n: 88 }, { module: 'hse', n: 95 }]);
   });
@@ -83,7 +83,7 @@ describe('AC2 generate year', () => {
 
 describe('AC3 applicability', () => {
   it('tasks only appear for sites in their list', () => {
-    for (const s of ['BDG', 'MKY', 'RUT', 'PER', 'ELP', 'DEN', 'LAX', 'SFO']) generateForSite(db, s, { from: FROM });
+    for (const s of ['BDG', 'MKY', 'RUT', 'PER', 'ELP', 'DEN', 'SFO', 'CMH']) generateForSite(db, s, { from: FROM });
     const rows = listInstances(db, null, {});
     const tpl = new Map((db.prepare('SELECT id, sites FROM task_template').all() as any[]).map((t) => [t.id, JSON.parse(t.sites)]));
     expect(rows.length).toBeGreaterThan(1000);

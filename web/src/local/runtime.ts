@@ -6,6 +6,7 @@ import { idbGet, idbKeys, idbPut, idbReplaceAll } from './idb';
 import { initSchema, getSetting, setSetting, tx } from '../../../server/src/db';
 import { seedAll } from '../../../server/src/seed';
 import { generateForSite } from '../../../server/src/schedule';
+import { applyDataUpdates } from '../../../server/src/data-updates';
 import { scanNotifications, outboxOnly } from '../../../server/src/notifications';
 import { loadCtx } from '../../../server/src/access';
 import { loadDemo } from '../../../server/src/demo';
@@ -130,6 +131,7 @@ export async function setup(name: string, examples: boolean) {
 export function rollForward() {
   const d = db;
   if (!d || !getSetting(d, 'local_user_id', 0)) return;
+  if (applyDataUpdates(d).length) { saveSoon(); sync.noteChange(true); }
   const today = todayISO();
   if (getSetting(d, 'last_generated', '') >= today) return;
   for (const { id } of d.prepare('SELECT id FROM site WHERE active = 1').all() as { id: string }[]) generateForSite(d, id);

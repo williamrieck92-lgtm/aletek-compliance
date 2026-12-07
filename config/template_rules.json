@@ -20,7 +20,13 @@
     "HS-050": "has_forklift",
     "HS-051": "has_forklift",
     "HS-076": "has_aed",
-    "HS-094": "has_forklift"
+    "HS-094": "has_forklift",
+    "FS-060": "!landlord_maintains_building",
+    "FS-061": "!landlord_maintains_building",
+    "FS-068": "!landlord_maintains_building",
+    "FS-078": "!landlord_maintains_building",
+    "FS-088": "!landlord_maintains_building",
+    "HS-038": "!landlord_maintains_building"
   },
   "fixed_due": {
     "_note": "Month-day due dates stated in the spec text. FS-014 is a build placeholder.",

@@ -79,7 +79,7 @@ export const ROUTES: Route[] = [
   } },
 
   // ---- sites ----
-  { method: 'get', path: '/api/sites', handler: ({ db, ctx }) => (db.prepare('SELECT * FROM site ORDER BY country, id').all() as any[]).filter((s) => canReadSite(ctx, s.id)).map((s) => ({ ...s, asset_flags: JSON.parse(s.asset_flags) })) },
+  { method: 'get', path: '/api/sites', handler: ({ db, ctx }) => (db.prepare('SELECT * FROM site WHERE active = 1 ORDER BY country, id').all() as any[]).filter((s) => canReadSite(ctx, s.id)).map((s) => ({ ...s, asset_flags: JSON.parse(s.asset_flags) })) },
   { method: 'post', path: '/api/sites', handler: ({ db, ctx, body }) => createSite(db, ctx, body) },
   { method: 'put', path: '/api/sites/:id', handler: ({ db, ctx, params, body }) => updateSite(db, ctx, params.id, body) },
   { method: 'post', path: '/api/sites/:id/generate', handler: ({ db, ctx, params, body }) => {

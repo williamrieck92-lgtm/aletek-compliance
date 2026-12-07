@@ -152,3 +152,12 @@ Optional, off until you connect a device (Backup → Cloud sync). Set-up steps: 
 **Tested** against a stand-in for the Supabase endpoints (sign-in, refresh, PostgREST, Storage) with two emulated devices: connect, push with photo, new device loads data and photos, edits both ways, offline edit → conflict prompt on reconnect, keep-device and use-cloud paths (use-cloud saves a backup file first), recovery points, backup restore with sync on, wrong password. **Not yet run against a real Supabase project** – do the first connect on your main device and check the cloud version appears (Table Editor → sync_state) before relying on it.
 
 **Limits.** No merge: if you edit on two devices before either syncs, you choose one copy and the other device's edits since its last sync are dropped (they're still in the safety backup or a recovery point). Free tier: 1 GB files (~1,500–2,500 photos), project pauses after 7 days idle (restore it in the dashboard; devices keep working meanwhile).
+
+## US offices update (Dec 2026)
+
+From the US team: California is one shared serviced office (San Ramon, also the registered legal address), Ohio is a shared serviced office (Columbus), and Colorado (Centennial) is mainly storage with weekly visits.
+
+- Sites: DEN renamed Centennial, SFO renamed San Ramon, LAX retired (inactive, hidden), CMH Columbus added (federal OSHA, America/New_York). Site codes are kept so existing records stay linked.
+- New asset flag `landlord_maintains_building` (on for San Ramon and Columbus) switches off FS-060, FS-061, FS-068, FS-078, FS-088 and HS-038. FS-087 (collect the landlord's fire/life-safety certificates) and the team's own checks stay on.
+- Existing devices get this through `server/src/data-updates.ts`, run once at start-up and recorded in the `data_updates` setting, which syncs with the database.
+- Street addresses are not in this repository. The US team doesn't publish them and this repository is public. Enter them on the Sites page; they stay on the device and in the private cloud copy.
